@@ -1,0 +1,26 @@
+{
+  "core-return-debug": {
+    "exit_code": 0,
+    "final_source_snapshot": "MATCH",
+    "tests": 39,
+    "suites": 5
+  },
+  "core-return-release": {
+    "exit_code": 0,
+    "final_source_snapshot": "MATCH",
+    "tests": 39,
+    "suites": 5
+  },
+  "core-address-qualified": {
+    "exit_code": 0,
+    "final_source_snapshot": "MATCH",
+    "tests": 39,
+    "suites": 5
+  },
+  "core-thread-qualified": {
+    "exit_code": 0,
+    "final_source_snapshot": "MATCH",
+    "tests": 39,
+    "suites": 5
+  }
+}

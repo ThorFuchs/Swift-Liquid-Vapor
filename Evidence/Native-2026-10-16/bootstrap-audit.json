@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3",
+    "Scripts/verify_bootstrap.py"
+  ],
+  "shell_command": "python3 Scripts/verify_bootstrap.py",
+  "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor",
+  "started_utc": "2026-10-15T23:50:34.993301+00:00",
+  "ended_utc": "2026-10-15T23:50:35.071051+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 1800,
+  "log": "bootstrap-audit.log"
+}

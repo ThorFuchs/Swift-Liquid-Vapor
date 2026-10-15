@@ -1,0 +1,17 @@
+{
+  "command": [
+    "env",
+    "-u",
+    "SDKROOT",
+    "DEVELOPER_DIR=/Applications/Xcode-beta.app/Contents/Developer",
+    "python3",
+    "Scripts/run_core_qualification.py",
+    "-c",
+    "debug",
+    "--sanitize",
+    "thread"
+  ],
+  "exit_code": null,
+  "log": "core-thread.log",
+  "record_error": "The recorder could not write its terminal JSON because the disk filled. The compiler log reports an out-of-space build failure; terminal status is not independently recorded."
+}

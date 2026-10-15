@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
-import Testing
 import Liquid
+import Testing
+
 @testable import LiquidVapor
 
 @Suite("Checked Encodable to LiquidObject conversion")
@@ -28,9 +29,12 @@ struct ContextEncodingTests {
     @Test func nestedCollections() throws {
         struct Inner: Encodable { let tags: [String: [Int]] }
         let encoded = try LiquidVaporContextEncoder().encode(Inner(tags: ["first": [1, 2]]))
-        #expect(encoded["tags"] == .object(LiquidObject([
-            .init("first", .array([.integer(1), .integer(2)]))
-        ])))
+        #expect(
+            encoded["tags"]
+                == .object(
+                    LiquidObject([
+                        .init("first", .array([.integer(1), .integer(2)]))
+                    ])))
     }
 
     @Test func rejectsNonObjectRoot() {
@@ -106,6 +110,8 @@ struct ContextEncodingTests {
         }
         let result = try LiquidVaporContextEncoder().encode(Keys())
         #expect(result.entries.count == 2)
+        #expect(result["é"] == 1)
+        #expect(result["e\u{301}"] == 2)
         #expect(!result.entries[0].key.utf8.elementsEqual(result.entries[1].key.utf8))
     }
 
@@ -121,9 +127,10 @@ struct ContextEncodingTests {
 
     @Test func invalidLimits() {
         #expect(throws: LiquidVaporError.invalidEncodingConfiguration) {
-            try LiquidVaporContextEncoder(limits: .init(maxNodes: 0)).encode(Customer(
-                id: 0, name: "X", active: true, roles: [], score: 0.0
-            ))
+            try LiquidVaporContextEncoder(limits: .init(maxNodes: 0)).encode(
+                Customer(
+                    id: 0, name: "X", active: true, roles: [], score: 0.0
+                ))
         }
     }
 }

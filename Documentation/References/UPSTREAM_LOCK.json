@@ -21,5 +21,5 @@
     ],
     "license": "MIT"
   },
-  "local_qualification": "Swift 6.2.1 compatibility shims only; native 6.4 pending"
+  "local_qualification": "Native Swift 6.4 core composition tests; full Vapor graph/build stalled, certification PARTIAL. Package.resolved is a candidate."
 }

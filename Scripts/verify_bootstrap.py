@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """Check local bootstrap content and manifest. Does NOT verify Vapor compatibility."""
 from pathlib import Path
-import hashlib, json, sys, re
+import argparse, hashlib, json, os, sys, re
+parser=argparse.ArgumentParser()
+parser.add_argument('--write-manifest', action='store_true', help='Explicitly refresh source checksums before auditing')
+args=parser.parse_args()
 ROOT=Path(__file__).resolve().parents[1]
 problems=[]
 manifest_path=ROOT/'MANIFEST.sha256'
 lock=json.loads((ROOT/'Documentation/References/UPSTREAM_LOCK.json').read_text(encoding='utf8'))
 pkg=(ROOT/'Package.swift').read_text(encoding='utf8')
+if len(re.findall(r'\.package\(url:', pkg)) != 2:
+    problems.append('shipping manifest must have exactly two direct dependencies')
+if len(re.findall(r'\.library\(', pkg)) != 1:
+    problems.append('shipping manifest must export exactly one library product')
 for sha in (lock['swift_liquid']['commit'],lock['vapor']['commit']):
     if sha not in pkg: problems.append('pinned source revision not found in Package.swift: '+sha)
 for t in ['.product(name: "Liquid", package: "Swift-Liquid")','.product(name: "Vapor", package: "vapor")']:
@@ -21,10 +28,20 @@ for p in (ROOT/'Sources/LiquidVapor').glob('*.swift'):
     if not content.startswith('// SPDX-License-Identifier: Apache-2.0'):
         problems.append('missing source SPDX '+p.name)
 expected=[]
-for p in sorted(ROOT.rglob('*')):
-    if not p.is_file() or p==manifest_path or '.build' in p.parts: continue
+paths=[]
+for directory, folders, filenames in os.walk(ROOT):
+    folders[:]=[name for name in folders if name not in {'.git', '.build', '.swiftpm', 'Return', '__pycache__'}]
+    paths.extend(Path(directory)/name for name in filenames)
+for p in sorted(paths):
+    if not p.is_file() or p==manifest_path: continue
+    relative=p.relative_to(ROOT)
+    if any(part in {'.git', '.build', '.swiftpm', 'Return', '__pycache__'} for part in relative.parts): continue
+    if len(relative.parts)>1 and relative.parts[0]=='Evidence' and relative.parts[1].startswith('Native-'): continue
+    if p.suffix in {'.log', '.pyc'}: continue
     if p.name.startswith('.DS_Store'): continue
-    expected.append((p.relative_to(ROOT).as_posix(), hashlib.sha256(p.read_bytes()).hexdigest()))
+    expected.append((relative.as_posix(), hashlib.sha256(p.read_bytes()).hexdigest()))
+if args.write_manifest:
+    manifest_path.write_text(''.join(h+'  '+path+'\n' for path,h in expected),encoding='utf8')
 if manifest_path.exists():
     found={}
     for line in manifest_path.read_text(encoding='utf8').splitlines():

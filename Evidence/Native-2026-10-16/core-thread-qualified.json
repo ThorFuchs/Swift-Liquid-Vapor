@@ -1,0 +1,22 @@
+{
+  "command": [
+    "env",
+    "-u",
+    "SDKROOT",
+    "DEVELOPER_DIR=/Applications/Xcode-beta.app/Contents/Developer",
+    "python3",
+    "Scripts/run_core_qualification.py",
+    "-c",
+    "debug",
+    "--sanitize",
+    "thread"
+  ],
+  "shell_command": "env -u SDKROOT DEVELOPER_DIR=/Applications/Xcode-beta.app/Contents/Developer python3 Scripts/run_core_qualification.py -c debug --sanitize thread",
+  "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor",
+  "started_utc": "2026-10-15T23:49:42.992353+00:00",
+  "ended_utc": "2026-10-15T23:49:52.514456+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 600,
+  "log": "core-thread-qualified.log"
+}

@@ -25,7 +25,7 @@ Swift `String` canonical equality is not strict Unicode scalar identity. The enc
 
 ## Implementation and caveats
 
-The starter uses private invocation-local reference boxes to support `Encoder`'s nonthrowing `nestedContainer` methods. Such methods cannot report errors directly; the state captures a typed first failure and throws it at final admission. No unfinished tree escapes. Primitive and nested containers use checked value visits, depth and cumulative UTF-8 key/string charges. Some visit accounting is intentionally conservative (keyed child reservation and encoded scalar can both be charged); these numbers are *quotas*, not exact serialized-node counts.
+The starter uses private invocation-local reference boxes to support `Encoder`'s nonthrowing `nestedContainer` methods. Such methods cannot report errors directly; the state captures the first failure, including cancellation and host exceptions and throws it at final admission. No unfinished tree escapes. Primitive and nested containers use checked value visits, depth and cumulative UTF-8 key/string charges. Some visit accounting is intentionally conservative (keyed/unkeyed child reservation and encoded scalar can both be charged); these numbers are *quotas*, not exact serialized-node counts.
 
 This is **not** a single work meter composed with Swift-Liquid's `LiquidLimits`; the Liquid engine still performs its own checked runtime context and rendering admission. Auditing the full operation's peak retained memory and cumulative work is an O1 release requirement before claiming such a guarantee.
 
@@ -41,3 +41,9 @@ This is **not** a single work meter composed with Swift-Liquid's `LiquidLimits`;
 ## Proposed future strategies
 
 An opt-in Date strategy (`iso8601`, explicit formatter), Data strategy (`base64`, `reject`), and numeric strategy (future exact decimal subtype only if Swift-Liquid supports it) require separately versioned defaults and tests. Do not silently add them to make Swift's Encodable feel more permissive.
+
+Admission failures remain terminal even when application model code catches an encoder error. Object/array storage mutates invocation-local buffers directly; exact UTF-8 duplicate detection uses a hash set, without repeated whole-container copying or linear duplicate scans. Finalization retains both box storage and the finished tree temporarily. These extra buffers are not an RSS guarantee.
+
+Native Swift 6.4 also admits Int128/UInt128 only when exactly representable in Int. `maxDepth` is restricted to 1...128 and bounds both coding-path tree depth and active generic encode delegation (including same-path single-value wrappers). Wrapper-heavy custom encodings may therefore consume depth without adding a Liquid tree level. This prevents adapter-driven single-value recursion from exhausting the stack; arbitrary model code that recurses without calling the encoder remains trusted host work.
+
+The checked scalar mapping is kept outside the recursive generic encoding frame (`@inline(never)`). A native AddressSanitizer regression exposed stack exhaustion when all scalar-cast temporaries remained live in repeated single-value delegation; the focused regression passes after this split. Completed final full-suite lane results are recorded in the return packet.

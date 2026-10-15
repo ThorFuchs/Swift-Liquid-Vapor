@@ -3,6 +3,7 @@ import Foundation
 import Liquid
 import Testing
 import Vapor
+
 @testable import LiquidVapor
 
 @Suite("Vapor 5 ViewRenderer adapter")

@@ -2,7 +2,7 @@
 
 **Vapor 5 integration for the dependency-free Swift-Liquid template engine.**
 
-> **Bootstrap v1.0 · 2026-10-16.** The bundled Swift source is an implementation seed, not a verified production release. Source/type tests passed on a Swift 6.2.1 compatibility shim; native Swift 6.4/Vapor 5 build and full integration tests are **not yet executed**. See `Evidence/` and the O0 gates.
+> **Qualification partial · 2026-10-16.** Native Swift 6.4 tests of the encoder, template bundle and real pinned Liquid composition pass in the isolated core lane. Full Vapor package resolution/build has stalled before compilation; the actual Vapor protocol witness and HTTP tests remain unqualified. `Package.resolved` is a materialized candidate, not a certified dependency graph. See `Documentation/Qualification/NATIVE_STATUS.md` and the dated return packet.
 
 This is a **standalone Git repository and a standalone SwiftPM package**, with one library product, `LiquidVapor`. Neither Swift-Liquid nor Vapor needs to depend on this package. It brings no additional JSON library or second Liquid language implementation.
 
@@ -80,7 +80,7 @@ swift test -c release
 python3 Scripts/verify_bootstrap.py
 ```
 
-The control-tower container uses Swift 6.2.1 and cannot build the pinned Swift 6.4/Vapor 5 dependency graph. Never infer actual Vapor compatibility solely from `swiftc -typecheck` against shims.
+The original seed was checked with Swift 6.2.1 compatibility shims. The native qualification host has Swift 6.4 and Xcode 27.2. Use `env -u SDKROOT DEVELOPER_DIR=/Applications/Xcode-beta.app/Contents/Developer` on this host to select the matching SDK. Never infer actual Vapor compatibility from the isolated core lane or the historical shims.
 
 ## Status / roadmap
 
@@ -88,8 +88,8 @@ The control-tower container uses Swift 6.2.1 and cannot build the pinned Swift 6
 |---|---|---|
 | Package manifest and pins | Written | O0 native resolve |
 | Vapor 5 `ViewRenderer` adaptation | Implemented as source | O0 native protocol conformance |
-| Immutable named templates | Implemented as source | O1 exact alias, source, partial tests |
-| Checked `Encodable` bridge | Implemented as source | O1 nested, overflow, security tests |
+| Immutable named templates | Native core tested | Full-package and platform qualification |
+| Checked `Encodable` bridge | Native core tested | Full-package and platform qualification |
 | Request-scope isolation | Designed (`for` returns immutable self) | O1 concurrent route tests |
 | Async loaders and shared caches | Not implemented | O2 optional design |
 | Application shortcuts / stable Vapor releases | Not implemented | Release qualification |

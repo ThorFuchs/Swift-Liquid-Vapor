@@ -1,0 +1,15 @@
+{
+  "command": [
+    "env",
+    "DEVELOPER_DIR=/Applications/Xcode-beta.app/Contents/Developer",
+    "swift",
+    "package",
+    "resolve"
+  ],
+  "shell_command": "env DEVELOPER_DIR=/Applications/Xcode-beta.app/Contents/Developer swift package resolve",
+  "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor",
+  "started_utc": "2026-10-15T23:22:51.900783+00:00",
+  "ended_utc": "2026-10-15T23:28:49.731601+00:00",
+  "exit_code": -2,
+  "log": "resolve-xcode.log"
+}

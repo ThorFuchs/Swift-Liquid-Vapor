@@ -7,7 +7,17 @@ public struct LiquidVaporTemplates: Sendable {
     public struct Source: Sendable {
         public let name: String
         public let text: String
-        public init(_ name: String, _ text: String) { self.name = name; self.text = text }
+        public init(_ name: String, _ text: String) {
+            self.name = name
+            self.text = text
+        }
+        /// Reject malformed caller-provided bytes instead of inserting replacement characters.
+        public init(_ name: String, utf8: [UInt8]) throws {
+            guard let text = String(validating: utf8, as: UTF8.self) else {
+                throw LiquidVaporError.invalidTemplateUTF8(name)
+            }
+            self.init(name, text)
+        }
     }
 
     /// Exact caller-provided sources transformed into immutable parsed templates.
@@ -20,16 +30,23 @@ public struct LiquidVaporTemplates: Sendable {
         _ sources: [Source],
         syntaxMode: LiquidSyntaxMode = .lax,
         limits: LiquidLimits = .default,
-        maxTemplates: Int = 512
+        maxTemplates: Int = 512,
+        maxNameUTF8Bytes: Int = 1024
     ) throws {
+        try Task.checkCancellation()
         guard maxTemplates > 0 else { throw LiquidVaporError.tooManyTemplates }
         guard sources.count <= maxTemplates else { throw LiquidVaporError.tooManyTemplates }
         guard limits.sourceBytes > 0 else { throw LiquidVaporError.templateSourceCapacityExceeded }
+        guard maxNameUTF8Bytes > 0 else { throw LiquidVaporError.templateNameCapacityExceeded }
         var seen: [String] = []
         var total = 0
         var longest = 0
         var pairs: [(String, LiquidTemplate)] = []
         for source in sources {
+            try Task.checkCancellation()
+            guard source.name.utf8.count <= maxNameUTF8Bytes else {
+                throw LiquidVaporError.templateNameCapacityExceeded
+            }
             try Self.validateName(source.name)
             for existing in seen {
                 // Swift String equality can collapse canonically equivalent strings;

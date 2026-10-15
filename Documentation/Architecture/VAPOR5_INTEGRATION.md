@@ -15,9 +15,9 @@ public protocol ViewRenderer: Sendable {
 
 ## Lifecycle and request scope
 
-`LiquidVaporRenderer` is immutable and `Sendable`: shared engine, parsed bundle and decoder configuration. `for(request)` intentionally returns `self` without retaining or decoding the request. Ordinary handler code explicitly supplies the model. Future request-scoped additions must project only designated safe data through a clearly typed policy; never automatically expose cookies/auth/session/route headers.
+`LiquidVaporRenderer` is immutable and `Sendable`: shared engine, parsed bundle and encoder configuration. `for(request)` intentionally returns `self` without retaining or decoding the request. Ordinary handler code explicitly supplies the model. Future request-scoped additions must project only designated safe data through a clearly typed policy; never automatically expose cookies/auth/session/route headers.
 
-`render` stages: cancellation → named-root lookup → trusted `Encodable` → checked `LiquidObject` → `LiquidEngine.render(parsed,context:templates:)` → final cancellation → UTF-8 Data → `View`.
+`render` stages: cancellation → named-root lookup → trusted `Encodable` → checked `LiquidObject` → `LiquidEngine.render(parsed,context:templates:)` → cancellation → UTF-8 Data → final cancellation → `View`.
 
 The output `Data` allocation is separate from LiquidEngine's internal string representation; do not claim a zero-copy renderer. Vapor serializes as `text/html` and is free to apply HTTP encoding/compression beyond the library boundary. HTML injection safety belongs to template use of escaping filters and explicit application policy.
 

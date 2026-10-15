@@ -1,6 +1,7 @@
+import Liquid
 // SPDX-License-Identifier: Apache-2.0
 import Testing
-import Liquid
+
 @testable import LiquidVapor
 
 @Suite("Immutable template admission")

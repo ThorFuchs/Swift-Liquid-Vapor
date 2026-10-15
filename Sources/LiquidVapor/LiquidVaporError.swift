@@ -10,6 +10,8 @@ public enum LiquidVaporError: Error, Sendable, Equatable, CustomStringConvertibl
     case templateNotFound(String)
     case tooManyTemplates
     case templateSourceCapacityExceeded
+    case templateNameCapacityExceeded
+    case invalidTemplateUTF8(String)
     case invalidEncodingConfiguration
     case modelNotKeyed
     case invalidContainer(String)
@@ -31,7 +33,9 @@ public enum LiquidVaporError: Error, Sendable, Equatable, CustomStringConvertibl
         case .templateNotFound(let name): "Template not found: \(name)"
         case .tooManyTemplates: "Template count exceeds capacity"
         case .templateSourceCapacityExceeded: "Template source bytes exceed capacity"
-        case .invalidEncodingConfiguration: "Model encoding limits must be positive"
+        case .templateNameCapacityExceeded: "Template name bytes exceed capacity"
+        case .invalidTemplateUTF8(let name): "Invalid UTF-8 template source: \(name)"
+        case .invalidEncodingConfiguration: "Model encoding limits must be positive; depth must not exceed 128"
         case .modelNotKeyed: "The model must encode as a keyed object"
         case .invalidContainer(let message): "Invalid model encoding container: \(message)"
         case .duplicateModelKey(let key): "Duplicate model key: \(key)"

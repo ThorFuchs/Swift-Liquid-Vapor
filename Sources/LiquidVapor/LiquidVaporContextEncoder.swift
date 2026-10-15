@@ -23,7 +23,7 @@ public struct LiquidVaporContextEncoder: Sendable {
     public init(limits: Limits = .init()) { self.limits = limits }
 
     public func encode<T: Encodable>(_ value: T) throws -> LiquidObject {
-        guard limits.maxNodes > 0, limits.maxDepth > 0, limits.maxUTF8Bytes > 0 else {
+        guard limits.maxNodes > 0, limits.maxDepth > 0, limits.maxDepth <= 128, limits.maxUTF8Bytes > 0 else {
             throw LiquidVaporError.invalidEncodingConfiguration
         }
         try Task.checkCancellation()
@@ -37,6 +37,7 @@ public struct LiquidVaporContextEncoder: Sendable {
         guard case .object(let result) = try root.finish(state: state, depth: 1) else {
             throw LiquidVaporError.modelNotKeyed
         }
+        try Task.checkCancellation()
         return result
     }
 }
@@ -48,48 +49,61 @@ private struct _LiquidEntry {
     let value: _LiquidBox
 }
 
+private final class _LiquidObjectStorage {
+    var entries: [_LiquidEntry] = []
+    var keys: Set<[UInt8]> = []
+}
+
+private final class _LiquidArrayStorage {
+    var elements: [_LiquidBox] = []
+}
+
 private final class _LiquidBox {
     enum Kind {
         case unset
         case value(LiquidValue)
-        case object([_LiquidEntry])
-        case array([_LiquidBox])
+        case object(_LiquidObjectStorage)
+        case array(_LiquidArrayStorage)
     }
 
     var kind: Kind = .unset
 
     func prepareObject(state: _LiquidEncodingState) {
-        if case .unset = kind { kind = .object([]) }
-        else if case .object = kind {} else {
-            state.record(.invalidContainer("conflicting keyed container"))
+        guard state.failure == nil else { return }
+        if case .unset = kind {
+            kind = .object(_LiquidObjectStorage())
+        } else if case .object = kind {
+        } else {
+            state.record(LiquidVaporError.invalidContainer("conflicting keyed container"))
         }
     }
 
     func prepareArray(state: _LiquidEncodingState) {
-        if case .unset = kind { kind = .array([]) }
-        else if case .array = kind {} else {
-            state.record(.invalidContainer("conflicting unkeyed container"))
+        guard state.failure == nil else { return }
+        if case .unset = kind {
+            kind = .array(_LiquidArrayStorage())
+        } else if case .array = kind {
+        } else {
+            state.record(LiquidVaporError.invalidContainer("conflicting unkeyed container"))
         }
     }
 
     func put(key: String, value: _LiquidBox, state: _LiquidEncodingState) throws {
-        guard case .object(var pairs) = kind else {
+        guard case .object(let storage) = kind else {
             throw LiquidVaporError.invalidContainer("attempt to append keyed entry to non-object")
         }
-        guard !pairs.contains(where: { $0.name.utf8.elementsEqual(key.utf8) }) else {
+        try state.chargeString(key)
+        guard storage.keys.insert(Array(key.utf8)).inserted else {
             throw LiquidVaporError.duplicateModelKey(key)
         }
-        try state.chargeString(key)
-        pairs.append(.init(name: key, value: value))
-        kind = .object(pairs)
+        storage.entries.append(.init(name: key, value: value))
     }
 
     func append(_ value: _LiquidBox) throws {
-        guard case .array(var elements) = kind else {
+        guard case .array(let storage) = kind else {
             throw LiquidVaporError.invalidContainer("attempt to append array item to non-array")
         }
-        elements.append(value)
-        kind = .array(elements)
+        storage.elements.append(value)
     }
 
     func finish(state: _LiquidEncodingState, depth: Int) throws -> LiquidValue {
@@ -100,12 +114,14 @@ private final class _LiquidBox {
             throw LiquidVaporError.modelEncodedNothing("(no Encodable value)")
         case .value(let value):
             return value
-        case .array(let elements):
+        case .array(let storage):
+            let elements = storage.elements
             var built: [LiquidValue] = []
             built.reserveCapacity(elements.count)
             for element in elements { built.append(try element.finish(state: state, depth: depth + 1)) }
             return .array(built)
-        case .object(let entries):
+        case .object(let storage):
+            let entries = storage.entries
             var built: [LiquidObject.Entry] = []
             built.reserveCapacity(entries.count)
             for entry in entries {
@@ -120,23 +136,32 @@ private final class _LiquidBox {
 private final class _LiquidEncodingState {
     let limits: LiquidVaporContextEncoder.Limits
     var nodes = 0
+    var activeEncodings = 0
     var bytes = 0
-    var failure: LiquidVaporError?
+    var failure: (any Error)?
 
     init(limits: LiquidVaporContextEncoder.Limits) { self.limits = limits }
 
-    func record(_ error: LiquidVaporError) {
+    func record(_ error: any Error) {
         if failure == nil { failure = error }
     }
 
     func chargeNode(depth: Int) throws {
+        if let failure { throw failure }
         try Task.checkCancellation()
         guard depth <= limits.maxDepth else { throw LiquidVaporError.modelDepthExceeded }
         guard nodes < limits.maxNodes else { throw LiquidVaporError.modelValueCapacityExceeded }
         nodes += 1
     }
 
+    func enterEncoding() throws {
+        if let failure { throw failure }
+        guard activeEncodings < limits.maxDepth else { throw LiquidVaporError.modelDepthExceeded }
+        activeEncodings += 1
+    }
+
     func chargeString(_ string: String) throws {
+        if let failure { throw failure }
         let n = string.utf8.count
         guard n <= limits.maxUTF8Bytes - bytes else {
             throw LiquidVaporError.modelStringCapacityExceeded
@@ -166,46 +191,77 @@ private struct _LiquidEncoder: Encoder {
     }
 
     func encode<T: Encodable>(_ value: T) throws {
+        do {
+            try state.enterEncoding()
+            defer { state.activeEncodings -= 1 }
+            try encodeValue(value)
+        } catch {
+            state.record(error)
+            throw error
+        }
+    }
+
+    private func encodeValue<T: Encodable>(_ value: T) throws {
         try state.chargeNode(depth: codingPath.count + 1)
+        guard case .unset = node.kind else {
+            throw LiquidVaporError.invalidContainer("single value already written")
+        }
         try Task.checkCancellation()
-        // Avoid Swift's NSNumber/Bool bridging, preserve explicit scalar types.
         let at = codingPath.map(\.stringValue).joined(separator: ".")
+        if let scalar = try scalarValue(value, at: at) {
+            node.kind = .value(scalar)
+        } else {
+            try value.encode(to: self)
+            if case .unset = node.kind { throw LiquidVaporError.modelEncodedNothing(at) }
+        }
+    }
+
+    // Keep the many checked cast temporaries off the recursive encoding frame,
+    // including sanitizer builds whose instrumented frames are substantially larger.
+    @inline(never)
+    private func scalarValue<T: Encodable>(_ value: T, at: String) throws -> LiquidValue? {
         switch value {
         case let value as Bool:
-            node.kind = .value(.bool(value))
+            return .bool(value)
         case let value as String:
             try state.chargeString(value)
-            node.kind = .value(.string(value))
+            return .string(value)
         case let value as Int:
-            node.kind = .value(.integer(value))
+            return .integer(value)
         case let value as Int8:
-            node.kind = .value(.integer(Int(value)))
+            return .integer(Int(value))
         case let value as Int16:
-            node.kind = .value(.integer(Int(value)))
+            return .integer(Int(value))
         case let value as Int32:
-            node.kind = .value(.integer(Int(value)))
+            return .integer(Int(value))
         case let value as Int64:
             guard let exact = Int(exactly: value) else { throw LiquidVaporError.modelNumberOutOfRange(at) }
-            node.kind = .value(.integer(exact))
+            return .integer(exact)
         case let value as UInt:
             guard let exact = Int(exactly: value) else { throw LiquidVaporError.modelNumberOutOfRange(at) }
-            node.kind = .value(.integer(exact))
+            return .integer(exact)
         case let value as UInt8:
-            node.kind = .value(.integer(Int(value)))
+            return .integer(Int(value))
         case let value as UInt16:
-            node.kind = .value(.integer(Int(value)))
+            return .integer(Int(value))
         case let value as UInt32:
             guard let exact = Int(exactly: value) else { throw LiquidVaporError.modelNumberOutOfRange(at) }
-            node.kind = .value(.integer(exact))
+            return .integer(exact)
         case let value as UInt64:
             guard let exact = Int(exactly: value) else { throw LiquidVaporError.modelNumberOutOfRange(at) }
-            node.kind = .value(.integer(exact))
+            return .integer(exact)
+        case let value as Int128:
+            guard let exact = Int(exactly: value) else { throw LiquidVaporError.modelNumberOutOfRange(at) }
+            return .integer(exact)
+        case let value as UInt128:
+            guard let exact = Int(exactly: value) else { throw LiquidVaporError.modelNumberOutOfRange(at) }
+            return .integer(exact)
         case let value as Float:
             guard value.isFinite else { throw LiquidVaporError.nonfiniteModelNumber(at) }
-            node.kind = .value(.number(Double(value)))
+            return .number(Double(value))
         case let value as Double:
             guard value.isFinite else { throw LiquidVaporError.nonfiniteModelNumber(at) }
-            node.kind = .value(.number(value))
+            return .number(value)
         case is Date:
             throw LiquidVaporError.unsupportedModelType("Date requires an explicit application strategy")
         case is Data:
@@ -213,8 +269,7 @@ private struct _LiquidEncoder: Encoder {
         case is Decimal:
             throw LiquidVaporError.unsupportedModelType("Decimal is not a Liquid exact-decimal value")
         default:
-            try value.encode(to: self)
-            if case .unset = node.kind { throw LiquidVaporError.modelEncodedNothing(at) }
+            return nil
         }
     }
 }
@@ -234,7 +289,9 @@ private struct _LiquidKeyed<Key: CodingKey>: KeyedEncodingContainerProtocol {
         try _LiquidEncoder(node: child, state: state, codingPath: codingPath + [key]).encode(value)
     }
 
-    func nestedContainer<NestedKey: CodingKey>(keyedBy keyType: NestedKey.Type, forKey key: Key) -> KeyedEncodingContainer<NestedKey> {
+    func nestedContainer<NestedKey: CodingKey>(keyedBy keyType: NestedKey.Type, forKey key: Key)
+        -> KeyedEncodingContainer<NestedKey>
+    {
         let child = nonthrowingInsert(key: key)
         return _LiquidEncoder(node: child, state: state, codingPath: codingPath + [key]).container(keyedBy: keyType)
     }
@@ -256,6 +313,13 @@ private struct _LiquidKeyed<Key: CodingKey>: KeyedEncodingContainerProtocol {
     }
 
     private func insert(forKey key: Key) throws -> _LiquidBox {
+        do { return try insertValue(forKey: key) } catch {
+            state.record(error)
+            throw error
+        }
+    }
+
+    private func insertValue(forKey key: Key) throws -> _LiquidBox {
         try state.chargeNode(depth: codingPath.count + 2)
         let child = _LiquidBox()
         try node.put(key: key.stringValue, value: child, state: state)
@@ -267,8 +331,7 @@ private struct _LiquidKeyed<Key: CodingKey>: KeyedEncodingContainerProtocol {
         do {
             try state.chargeNode(depth: codingPath.count + 2)
             try node.put(key: key.stringValue, value: child, state: state)
-        } catch let issue as LiquidVaporError { state.record(issue) }
-        catch { state.record(.invalidContainer("nested-key admission failed")) }
+        } catch { state.record(error) }
         return child
     }
 }
@@ -279,7 +342,7 @@ private struct _LiquidUnkeyed: UnkeyedEncodingContainer {
     let codingPath: [any CodingKey]
 
     var count: Int {
-        if case .array(let values) = node.kind { values.count } else { 0 }
+        if case .array(let values) = node.kind { values.elements.count } else { 0 }
     }
 
     mutating func encodeNil() throws {
@@ -294,7 +357,9 @@ private struct _LiquidUnkeyed: UnkeyedEncodingContainer {
         try _LiquidEncoder(node: child, state: state, codingPath: codingPath + [index]).encode(value)
     }
 
-    mutating func nestedContainer<NestedKey: CodingKey>(keyedBy keyType: NestedKey.Type) -> KeyedEncodingContainer<NestedKey> {
+    mutating func nestedContainer<NestedKey: CodingKey>(keyedBy keyType: NestedKey.Type) -> KeyedEncodingContainer<
+        NestedKey
+    > {
         let child = nonthrowingAppend()
         let index = _LiquidKey(stringValue: "Index \(max(0, count - 1))", intValue: max(0, count - 1))
         return _LiquidEncoder(node: child, state: state, codingPath: codingPath + [index]).container(keyedBy: keyType)
@@ -313,8 +378,12 @@ private struct _LiquidUnkeyed: UnkeyedEncodingContainer {
     }
 
     private func append() throws -> _LiquidBox {
-        // Value node itself is counted by the nested encoder; structural-only
-        // containers are charged in the nonthrowing paths below.
+        // Reserve before retaining the child, including explicit nil values.
+        // Counts are conservative quotas, not serialized node counts.
+        do { try state.chargeNode(depth: codingPath.count + 2) } catch {
+            state.record(error)
+            throw error
+        }
         let child = _LiquidBox()
         try node.append(child)
         return child
@@ -325,8 +394,7 @@ private struct _LiquidUnkeyed: UnkeyedEncodingContainer {
         do {
             try state.chargeNode(depth: codingPath.count + 2)
             try node.append(child)
-        } catch let e as LiquidVaporError { state.record(e) }
-        catch { state.record(.invalidContainer("nested-array admission failed")) }
+        } catch { state.record(error) }
         return child
     }
 }
@@ -337,27 +405,44 @@ private struct _LiquidSingle: SingleValueEncodingContainer {
     let codingPath: [any CodingKey]
 
     mutating func encodeNil() throws {
-        try state.chargeNode(depth: codingPath.count + 1)
-        guard case .unset = node.kind else { throw LiquidVaporError.invalidContainer("single value already written") }
-        node.kind = .value(.null)
+        do {
+            try state.chargeNode(depth: codingPath.count + 1)
+            guard case .unset = node.kind else {
+                throw LiquidVaporError.invalidContainer("single value already written")
+            }
+            node.kind = .value(.null)
+        } catch {
+            state.record(error)
+            throw error
+        }
     }
 
     mutating func encode<T: Encodable>(_ value: T) throws {
-        guard case .unset = node.kind else { throw LiquidVaporError.invalidContainer("single value already written") }
-        try _LiquidEncoder(node: node, state: state, codingPath: codingPath).encode(value)
+        do {
+            guard case .unset = node.kind else {
+                throw LiquidVaporError.invalidContainer("single value already written")
+            }
+            try _LiquidEncoder(node: node, state: state, codingPath: codingPath).encode(value)
+        } catch {
+            state.record(error)
+            throw error
+        }
     }
 }
 
 private struct _LiquidKey: CodingKey {
     let stringValue: String
     let intValue: Int?
-    init(stringValue: String, intValue: Int?) { self.stringValue = stringValue; self.intValue = intValue }
+    init(stringValue: String, intValue: Int?) {
+        self.stringValue = stringValue
+        self.intValue = intValue
+    }
     init?(stringValue: String) { self.init(stringValue: stringValue, intValue: nil) }
     init?(intValue: Int) { self.init(stringValue: "Index \(intValue)", intValue: intValue) }
 }
 
-private extension _LiquidEncoder {
-    func encodeNil() throws {
+extension _LiquidEncoder {
+    fileprivate func encodeNil() throws {
         var single = singleValueContainer()
         try single.encodeNil()
     }

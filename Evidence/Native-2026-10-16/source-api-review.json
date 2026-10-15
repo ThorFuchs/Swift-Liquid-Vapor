@@ -1,0 +1,75 @@
+{
+  "qualification": "Source inspection only; not a native Vapor protocol witness",
+  "upstreams": {
+    "Swift-Liquid": {
+      "revision": "fb81cf4ff01f1bf098ceb5fff65638b1271294e0",
+      "tag": "1.3.1",
+      "tracked_source_diff": "clean",
+      "files": {
+        "Sources/Liquid/LiquidEngine.swift": {
+          "sha256": "c20596691ef6451949630273e7279d06fc25e97782c658b94ed971a17f589485",
+          "confirmed_tokens": [
+            "context: LiquidObject",
+            "templates: [String: LiquidTemplate]",
+            "recovering: false"
+          ]
+        },
+        "Sources/Liquid/LiquidValue.swift": {
+          "sha256": "80b46ccc27c1ab7a47353d0e164f348519c40a37bd73f12058c578fd736def73",
+          "confirmed_tokens": [
+            "case integer(Int)",
+            "case object(LiquidObject)"
+          ]
+        }
+      },
+      "licenses": {
+        "LICENSE": "d5a7e465346a07d010e5dbde661c1d6c0cf0c18b27fb2748caee01890b20e22b",
+        "NOTICE": "29365dc37bdad0b7d746d5afe37e9578e763be014cf05176de43b915567a0b8c"
+      }
+    },
+    "vapor": {
+      "revision": "88754c79b3bb298e2ff2765b092691aae8c757b1",
+      "tag": "5.0.0-beta.4",
+      "tracked_source_diff": "clean",
+      "files": {
+        "Sources/Vapor/View/ViewRenderer.swift": {
+          "sha256": "e4d35ba4c8f3b0dbbcaba7105a746ff69f217218d480adddab11551224ad992c",
+          "confirmed_tokens": [
+            "-> any ViewRenderer",
+            "async throws -> View"
+          ]
+        },
+        "Sources/Vapor/View/View.swift": {
+          "sha256": "8b247b8ec8d193a19dd0336dc248b962d253ddf13cd84062b40ed52537d9967e",
+          "confirmed_tokens": [
+            "public var data: Data",
+            "HTTPMediaType.html"
+          ]
+        },
+        "Sources/Vapor/Application.swift": {
+          "sha256": "42e7b150dca66f955e3ba8df3b4d883b0e2b2ff8b40fe30ef5579aafc3d1f519",
+          "confirmed_tokens": [
+            "public struct ServiceConfiguration: Sendable",
+            "case .provided(let renderer):"
+          ]
+        },
+        "Sources/VaporTesting/withApp.swift": {
+          "sha256": "ca5c156873e366693c84a3b130c75409adc5f49a04983512600ab0772147d6d3",
+          "confirmed_tokens": [
+            "services: Application.ServiceConfiguration",
+            "public func withApp<T>"
+          ]
+        }
+      },
+      "licenses": {
+        "NOTICES.txt": "d3aa27ec3a16a64472d02a8b16684253868990255883f5bd6e5ff31a3b7f3a4c",
+        "LICENSE": "eca7cc8beb0840e78a7007e9df1530132c1940d890006bbf0b51bdff089d927d"
+      }
+    }
+  },
+  "direct_dependency_urls": [
+    "https://github.com/ThorFuchs/Swift-Liquid.git",
+    "https://github.com/vapor/vapor.git"
+  ],
+  "adapter_implicit_io_audit": "No filesystem, network, loader or cache APIs in Sources/LiquidVapor; custom host code remains trusted"
+}

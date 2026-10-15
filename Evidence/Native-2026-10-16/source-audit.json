@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3",
+    "Scripts/audit_native_sources.py"
+  ],
+  "shell_command": "python3 Scripts/audit_native_sources.py",
+  "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor",
+  "started_utc": "2026-10-15T23:37:14.005895+00:00",
+  "ended_utc": "2026-10-15T23:37:14.492848+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 1800,
+  "log": "source-audit.log"
+}

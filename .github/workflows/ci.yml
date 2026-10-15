@@ -4,12 +4,12 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   swift-6-4-vapor-5:
-    # GitHub's Xcode 27 arm64 preview image is required for Swift 6.4.
-    # Requalify toolchain and supported runner image before making release badges.
-    runs-on: xcode-27
+    # An operator must provision this runner; no hosted image is claimed verified.
+    runs-on: [self-hosted, macOS, ARM64, swift-6.4]
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -18,6 +18,7 @@ jobs:
           xcodebuild -version
           swift --version
           sw_vers
+          swift --version | python3 -c 'import sys; assert "Swift version 6.4" in sys.stdin.read()'
       - name: Verify bootstrap integrity and direct dependencies
         run: python3 Scripts/verify_bootstrap.py
       - name: Resolve exact upstream dependencies
@@ -30,3 +31,7 @@ jobs:
         run: |
           swift build -c release
           swift test -c release
+      - name: Format and strict concurrency
+        run: |
+          swift format lint --strict --recursive Sources Tests
+          swift build -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors

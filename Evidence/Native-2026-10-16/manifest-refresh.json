@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python3",
+    "Scripts/verify_bootstrap.py",
+    "--write-manifest"
+  ],
+  "shell_command": "python3 Scripts/verify_bootstrap.py --write-manifest",
+  "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor",
+  "started_utc": "2026-10-15T23:50:34.862182+00:00",
+  "ended_utc": "2026-10-15T23:50:34.940327+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 1800,
+  "log": "manifest-refresh.log"
+}

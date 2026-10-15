@@ -1,0 +1,15 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--check"
+  ],
+  "shell_command": "git diff --check",
+  "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor",
+  "started_utc": "2026-10-15T23:49:54.829107+00:00",
+  "ended_utc": "2026-10-15T23:49:54.867821+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 1800,
+  "log": "diff-check.log"
+}
