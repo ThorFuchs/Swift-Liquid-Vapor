@@ -1,0 +1,75 @@
+[
+  {
+    "argv": [
+      "swift",
+      "--version"
+    ],
+    "exit_code": 0,
+    "log": "baseline-00.log"
+  },
+  {
+    "argv": [
+      "xcode-select",
+      "-p"
+    ],
+    "exit_code": 0,
+    "log": "baseline-01.log"
+  },
+  {
+    "argv": [
+      "xcodebuild",
+      "-version"
+    ],
+    "exit_code": 1,
+    "log": "baseline-02.log"
+  },
+  {
+    "argv": [
+      "xcrun",
+      "--show-sdk-version"
+    ],
+    "exit_code": 0,
+    "log": "baseline-03.log"
+  },
+  {
+    "argv": [
+      "xcrun",
+      "--show-sdk-path"
+    ],
+    "exit_code": 0,
+    "log": "baseline-04.log"
+  },
+  {
+    "argv": [
+      "sw_vers"
+    ],
+    "exit_code": 0,
+    "log": "baseline-05.log"
+  },
+  {
+    "argv": [
+      "git",
+      "--version"
+    ],
+    "exit_code": 0,
+    "log": "baseline-06.log"
+  },
+  {
+    "argv": [
+      "ls",
+      "/Applications"
+    ],
+    "exit_code": 0,
+    "log": "baseline-07.log"
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--short",
+      "--branch"
+    ],
+    "exit_code": 128,
+    "log": "baseline-08.log"
+  }
+]

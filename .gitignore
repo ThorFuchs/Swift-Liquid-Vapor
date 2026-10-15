@@ -1,0 +1,11 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+Package.resolved.tmp
+*.xcuserstate
+*.profraw
+*.profdata
+.coverage/
+Return/
+*.log

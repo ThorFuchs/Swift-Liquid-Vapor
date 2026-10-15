@@ -1,0 +1,1 @@
+PASS: custom Codable model, array, optional, overflow, nonfinite, duplicate and template lookup (local Swift 6.2.1 compatibility module smoke test). Native Vapor 5 build not executed.

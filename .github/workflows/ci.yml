@@ -1,0 +1,32 @@
+name: Swift-Liquid-Vapor CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  swift-6-4-vapor-5:
+    # GitHub's Xcode 27 arm64 preview image is required for Swift 6.4.
+    # Requalify toolchain and supported runner image before making release badges.
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show pinned toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+          sw_vers
+      - name: Verify bootstrap integrity and direct dependencies
+        run: python3 Scripts/verify_bootstrap.py
+      - name: Resolve exact upstream dependencies
+        run: swift package resolve
+      - name: Build and test (Debug)
+        run: |
+          swift build -c debug
+          swift test -c debug
+      - name: Build and test (Release)
+        run: |
+          swift build -c release
+          swift test -c release
