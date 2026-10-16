@@ -46,9 +46,9 @@ struct ConcurrencyTests {
             },
         ]), templates: .init([.init("root", "PREFIX{{ value | park }}SUFFIX")]))
         try await withApp(logger: HostErrorPolicy.logger(), services: .init(viewRenderer: .provided(renderer))) { app in
-            HostErrorPolicy.install(on: app) { event in
+            app.middleware = HostErrorPolicy.pipeline(reviewed: [], metadata: { _, _ in .init(challenge: .bearer) }, export: { event in
                 #expect(event.category == .cancelled && event.status == 503)
-            }
+            })
             app.get("cancel") { _ async throws -> View in
                 let render = Task { try await renderer.render("root", Model(value: "private-cancel-model")) }
                 do { try await gate.waitForPark() }
@@ -91,8 +91,7 @@ struct ConcurrencyTests {
             },
         ]), templates: .init([.init("root", "{{ value | overlap }}" + probes.map { "|{{ \($0) }}" }.joined())]))
         try await withApp(logger: HostErrorPolicy.logger(), services: .init(viewRenderer: .provided(renderer))) { app in
-            HostErrorPolicy.install(on: app) { event in #expect(event.status == 500) }
-            app.middleware.use(app.sessionsMiddleware)
+            app.middleware = HostErrorPolicy.pipeline(reviewed: [app.sessionsMiddleware], metadata: { _, _ in .init(challenge: .bearer) }, export: { event in #expect(event.status == 500) })
             app.get("concurrent", ":value") { request async throws -> View in
                 let value = try #require(request.parameters.get("value"))
                 request.auth.login(Principal(secret: "private-auth-" + value))

@@ -1,33 +1,9 @@
-# Host-owned policy example (proposed, not an adapter default)
+# Development host policy example
 
-This independent SwiftPM package is executable through its native tests; it does
-not add a server executable or product to the shipping package. Source uses only
-public modules/API: LiquidVapor, Vapor, Foundation, and the frozen graph's Logging
-and HTTPTypes. No private/testable import, new engine or dependency revision.
+Independent, host-owned example, not a shipping LiquidVapor middleware product. R3 replaces the misleading `install(on:)` helper with `HostErrorPolicy.pipeline(reviewed:metadata:export:)`. The host explicitly declares its COMPLETE stack and assigns it before boot; no function mutates an unknown application. See [composition contract](../../Documentation/Qualification/R3/HOST_MIDDLEWARE_ADR.md).
 
-`withPolicyExample` binds a no-op ambient logger for the whole scoped lifecycle,
-installs the explicit middleware, registers a greeting and shuts the app down.
-The host provides a typed `PublicErrorEvent` exporter. The standalone TCP tests
-use VaporTesting (test target only). This replaces arbitrary framework logs with
-three closed fields; production observability/auth/CORS requirements need host
-review. See [the policy and limitations](../../Documentation/Qualification/R2/HTTP_POLICY_AND_TESTS.md).
+Bind `HostErrorPolicy.logger()` around the complete application lifecycle, provide the renderer via `Application.ServiceConfiguration(viewRenderer: .provided(renderer))`, and explicitly construct middleware from reviewed CORS, sessions, auth, CSRF, rate-limit and tracing layers as needed. `withPolicyExample` is a minimal fresh-app greeting example, not a full auth deployment. Ambient free-text logging is discarded; approved audit/terminal events use a dedicated closed exporter. This loses other diagnostics and requires host review. See the ADR for the dedicated logging handler contract and typed safe status/header policy.
 
-Reproduce with the reviewed R1 SwiftPM/Xcode selection and private writable paths:
+Error headers never come from arbitrary Abort or Response headers. Basic/Bearer challenges, Allow, bounded retry/rate fields, fixed example CORS origin and reviewed marker come only from typed host decisions. Unsupported 405-without-Allow, unknown statuses and all redirects produce closed 500. Trusted 2xx responses retain normal host semantics; error Set-Cookie/session rotation is unsupported. No automatic HTML escaping; Liquid still emits raw HTML unless a template explicitly uses `escape`.
 
-```sh
-python3 Scripts/run_r2.py --label my-host-debug --scope host test --disable-automatic-resolution -c debug --jobs 4 -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors
-python3 Scripts/run_r2.py --label my-host-release --scope host test --disable-automatic-resolution -c release --jobs 4 -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors
-```
-
-Run from the repository root. The helper deliberately reuses the declared warm
-R1 profile and waits for a host launch gap; it does not simulate external CI.
-A fresh operator can use `ci_r1.py --package-path Development/R2-HostPolicy` with
-new independent profile paths, normal resolution and `--consumer-lock` to compare
-all 31 revision/version states against root lock before building. Consumer lock
-originHash differs legitimately; never hand-assemble the lock or re-pin.
-
-`exactAllowedRoot` is only finite exact-UTF8 allowlist guidance. Bound candidate
-input before calling it. It cannot guard nested Liquid include/render; it is not
-a strict-name engine feature. General scalar-exact identity remains unsupported.
-
-No host production adoption or release policy is approved by these examples.
+Tests use real Vapor 5 TCP, development/testing/production, full original host failures, 17 overlapping requests and suspended typed cancellation. These are separate from the root adapter tests; current R3 counts and exact commands are in the return dossier. Dependencies and locks remain frozen. Root exact UTF-8 allowlisting is a limited host example; nested partial resolution still uses the legacy Swift-Liquid dictionary API and can canonical-alias names. No exact-name enforcement feature is claimed.

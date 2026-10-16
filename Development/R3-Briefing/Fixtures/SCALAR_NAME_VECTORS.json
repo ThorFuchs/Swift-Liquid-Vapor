@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "description": "Portable exact source identity vectors; R2 documented actual runtime aliases; R3 standalone test only tests Swift collection semantics",
+  "status": "PROPOSED_NATIVE_ENGINE_CASES_NOT_EXECUTED",
+  "vectors": [
+    {
+      "id": "N1",
+      "declared": "é",
+      "requested": "é",
+      "legacyStringEqual": true,
+      "exactUTF8Equal": false,
+      "newRegistryResult": "missing",
+      "source": "R1/R2 runtime root/include/render alias counterexample",
+      "declaredUTF8Hex": "c3a9",
+      "requestedUTF8Hex": "65cc81"
+    },
+    {
+      "id": "N2",
+      "declared": "K",
+      "requested": "K",
+      "legacyStringEqual": true,
+      "exactUTF8Equal": false,
+      "newRegistryResult": "missing",
+      "source": "R1/R2 runtime root/include/render alias counterexample",
+      "declaredUTF8Hex": "4b",
+      "requestedUTF8Hex": "e284aa"
+    },
+    {
+      "id": "N3",
+      "declared": "card",
+      "requested": "card",
+      "legacyStringEqual": true,
+      "exactUTF8Equal": true,
+      "newRegistryResult": "found",
+      "source": "ordinary case",
+      "declaredUTF8Hex": "63617264",
+      "requestedUTF8Hex": "63617264"
+    },
+    {
+      "id": "N4",
+      "declared": "card.liquid",
+      "requested": "card",
+      "legacyStringEqual": false,
+      "exactUTF8Equal": false,
+      "newRegistryResult": "suffix_fallback_found",
+      "source": "explicit suffix fallback",
+      "declaredUTF8Hex": "636172642e6c6971756964",
+      "requestedUTF8Hex": "63617264"
+    },
+    {
+      "id": "N5",
+      "declared": "Card",
+      "requested": "card",
+      "legacyStringEqual": false,
+      "exactUTF8Equal": false,
+      "newRegistryResult": "missing",
+      "source": "case-distinct",
+      "declaredUTF8Hex": "43617264",
+      "requestedUTF8Hex": "63617264"
+    },
+    {
+      "id": "N6",
+      "declared": "dir/card",
+      "requested": "../dir/card",
+      "legacyStringEqual": false,
+      "exactUTF8Equal": false,
+      "newRegistryResult": "invalid_name_at_adapter_boundary",
+      "source": "adapter name traversal checking; registry no implicit files",
+      "declaredUTF8Hex": "6469722f63617264",
+      "requestedUTF8Hex": "2e2e2f6469722f63617264"
+    },
+    {
+      "id": "N7",
+      "declared": "é",
+      "requested": "é",
+      "legacyStringEqual": true,
+      "exactUTF8Equal": true,
+      "newRegistryResult": "found",
+      "source": "exact Unicode same spelling",
+      "declaredUTF8Hex": "c3a9",
+      "requestedUTF8Hex": "c3a9"
+    }
+  ]
+}

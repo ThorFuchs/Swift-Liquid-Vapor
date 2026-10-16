@@ -1,0 +1,46 @@
+{
+  "decisions": [
+    {
+      "item": "naming A beta vs B stable",
+      "status": "PENDING",
+      "recommendation": "B: separate scalar-exact core sprint; A only explicitly restricted trusted beta",
+      "authorization": false
+    },
+    {
+      "item": "external repository and runner",
+      "status": "PENDING",
+      "recommendation": "selected-workflow isolated ephemeral runner; persistent protected-main only if service restrictions verified",
+      "authorization": false
+    },
+    {
+      "item": "TSan toolchain/graph investigation or support exception",
+      "status": "PENDING",
+      "recommendation": "review sanitized issue draft separately; preserve pins",
+      "authorization": false
+    },
+    {
+      "item": "actual macOS 26.2 qualification or support-floor decision",
+      "status": "PENDING",
+      "recommendation": "provide real target host; SDK target not a witness",
+      "authorization": false
+    },
+    {
+      "item": "copyright/NOTICE/contributor/distribution legal review",
+      "status": "PENDING",
+      "recommendation": "owner review unchanged Apache/MIT attribution ledger",
+      "authorization": false
+    },
+    {
+      "item": "public beta/stable or upstream implementation",
+      "status": "HOLD",
+      "recommendation": "separate explicit authorization only",
+      "authorization": false
+    }
+  ],
+  "resolved_local_engineering_choices": [
+    "explicit full-list pipeline constructor instead of generic mutating installer",
+    "finite typed header/status policy and dedicated closed diagnostic exporter",
+    "preserve legacy engine behavior; stop at exact-name RFC"
+  ],
+  "no_owner_approval_inferred": true
+}

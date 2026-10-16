@@ -1,5 +1,9 @@
 # Swift-Liquid-Vapor
 
+> **R3 host composition · 2026-10-16 — PUBLIC RELEASE HOLD.** The development-only
+> [R3 dossier](Documentation/Qualification/R3/STATUS.md) supersedes R2's generic host
+> installation guidance. Shipping adapter and frozen graph remain unchanged.
+
 **Vapor 5 integration for the dependency-free Swift-Liquid template engine.**
 
 > **R2 release policy · 2026-10-16 — PUBLIC RELEASE HOLD.** See the
@@ -19,7 +23,7 @@ compiler, SDK and manifest/plugin libraries. Default Vapor error responses and
 logging need a reviewed host policy before public deployment; the dossier includes
 actual disclosure probes and a tested middleware proposal. No release is published.
 
-The independent [R2 host policy example](Development/R2-HostPolicy/README.md)
+The independent [development host policy example](Development/R2-HostPolicy/README.md)
 replaces default error serialization and arbitrary framework log export only when
 the host explicitly opts in. It preserves defined 4xx classifications and typed
 cancellation, and rebuilds private failures from closed public fields. Review its

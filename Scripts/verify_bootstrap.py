@@ -36,7 +36,7 @@ for p in sorted(paths):
     if not p.is_file() or p==manifest_path: continue
     relative=p.relative_to(ROOT)
     if any(part in {'.git', '.build', '.swiftpm', 'Return', '__pycache__'} for part in relative.parts): continue
-    if len(relative.parts)>1 and relative.parts[0]=='Evidence' and relative.parts[1].startswith(('Native-', 'O0_5-', 'R1-', 'R2-')): continue
+    if len(relative.parts)>1 and relative.parts[0]=='Evidence' and relative.parts[1].startswith(('Native-', 'O0_5-', 'R1-', 'R2-', 'R3-')): continue
     if p.suffix in {'.log', '.pyc'}: continue
     if p.name.startswith('.DS_Store'): continue
     expected.append((relative.as_posix(), hashlib.sha256(p.read_bytes()).hexdigest()))

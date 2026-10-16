@@ -15,7 +15,7 @@ public func withPolicyExample(
     ]))
     try await withLogger(HostErrorPolicy.logger()) { _ in
         let app = try Application(environment, services: .init(viewRenderer: .provided(renderer)))
-        HostErrorPolicy.install(on: app, export: export)
+        app.middleware = HostErrorPolicy.pipeline(reviewed: [], metadata: { _, _ in .init(challenge: .bearer) }, export: export)
         app.get("hello") { request async throws -> View in
             try await app.viewRenderer.for(request).render("hello", Greeting(name: "<Ada>"))
         }

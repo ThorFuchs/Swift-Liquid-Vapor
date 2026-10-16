@@ -15,3 +15,8 @@ Evidence/R2-2026-10-16/*
 !Evidence/R2-2026-10-16/INDEX.json
 !Evidence/R2-2026-10-16/FINAL_NATIVE_VERIFICATION.json
 !Evidence/R2-2026-10-16/RECEIPTS.sha256
+# R3 immutable native assets are carried in the return ZIP, with a tracked hash index.
+Evidence/R3-2026-10-16/*
+!Evidence/R3-2026-10-16/INDEX.json
+!Evidence/R3-2026-10-16/FINAL_NATIVE_VERIFICATION.json
+!Evidence/R3-2026-10-16/RECEIPTS.sha256

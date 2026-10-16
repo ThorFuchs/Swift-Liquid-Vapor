@@ -55,8 +55,7 @@ struct HostPolicyTests {
                      "abort500", "abort401", "abort403", "abort404", "returned500", "returned401", "returned403", "returned404"]
         try await withApp(environment: environment, logger: HostErrorPolicy.logger(),
                           services: .init(viewRenderer: .provided(renderer))) { app in
-            HostErrorPolicy.install(on: app, export: store.append)
-            app.middleware.use(app.sessionsMiddleware)
+            app.middleware = HostErrorPolicy.pipeline(reviewed: [app.sessionsMiddleware], metadata: { _, _ in .init(challenge: .bearer) }, export: store.append)
             app.get("auth-required") { request throws -> String in
                 #expect(request.auth.get(Principal.self) == nil)
                 _ = try request.auth.require(Principal.self)
