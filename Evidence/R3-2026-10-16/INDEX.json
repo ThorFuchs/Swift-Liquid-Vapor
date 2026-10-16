@@ -57,6 +57,10 @@
       "sha256": "34acb3ca41df91ac830afa0e3ef9ad56e51ac21ff4adb206926be9883ec662e7",
       "bytes": 357081
     },
+    "HYGIENE_REPAIR.json": {
+      "sha256": "96b6ccc9bba838b511fd07640ab402db0e98c5de400f3ca07c59dc4053e8e7c6",
+      "bytes": 392
+    },
     "ORIGINAL_R3_BRIEFING.zip": {
       "sha256": "b688028481780976713e3bc97e2a93a56393437257cd2faca3aaf298d6f4e7ba",
       "bytes": 42023

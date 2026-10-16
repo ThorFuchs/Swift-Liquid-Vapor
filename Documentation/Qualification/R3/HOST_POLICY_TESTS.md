@@ -55,4 +55,3 @@ First compiler failure: capture logger used deprecated old LogHandler method; se
 ```sh
 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift test --package-path /Users/thorfuchs/Projects/Swift-Liquid-Vapor/Development/R2-HostPolicy --scratch-path /Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/scratch --cache-path /Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/cache --config-path /Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/configuration --security-path /Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/security --manifest-cache local --disable-automatic-resolution -c release --jobs 2 -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors
 ```
-
