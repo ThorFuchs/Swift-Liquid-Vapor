@@ -69,6 +69,17 @@ def selection():
         'binary_sha256': {str(p): sha(p) for p in [swift, package_manager, compiler, *required]},
         'remote_ci': bool(env.get('GITHUB_ACTIONS')), 'runner_name': env.get('RUNNER_NAME'),
     }
+    # R2 hardening: a different compiler/SDK/ManifestAPI with the same major
+    # Swift version is not the reviewed combination. Never silently bless it.
+    policy_path = ROOT / 'Documentation/Qualification/R2/SUPPORTED_TOOLCHAIN.json'
+    policy = json.loads(policy_path.read_text())
+    for key in ['architecture', 'xcode', 'sdk_version', 'sdk_settings_sha256']:
+        assert record[key] == policy[key], 'Unreviewed toolchain field: ' + key
+    roles = dict(swift=swift, package_manager=package_manager, compiler_driver=compiler,
+                 manifest_library=required[0], plugin_library=required[1])
+    for role, path in roles.items():
+        assert record['binary_sha256'][str(path)] == policy['binary_sha256'][role], 'Unreviewed binary: ' + role
+    record['supported_toolchain_policy_sha256'] = sha(policy_path)
     return str(swift), env, record
 
 
@@ -86,7 +97,7 @@ def main():
     parser.add_argument('--logs', type=Path, required=True)
     parser.add_argument('--label', required=True)
     parser.add_argument('--expected-lock', type=Path, default=ROOT / 'Package.resolved')
-    parser.add_argument('--consumer-lock', action='store_true', help='Consumer originHash differs; require identical identities and revision/version states')
+    parser.add_argument('--consumer-lock', action='store_true', help='Consumer originHash differs; require all complete frozen pin records, including locations')
     parser.add_argument('--require-cold', action='store_true', help='Refuse populated profile paths or an existing root lock')
     parser.add_argument('--timeout', type=int, default=1800)
     parser.add_argument('--reserve-mib', type=int, default=1024)
@@ -139,11 +150,11 @@ def main():
             expected = json.loads(args.expected_lock.read_text())
             actual = json.loads(generated.read_text())
             if args.consumer_lock:
-                states = lambda lock: {p['identity']: p['state'] for p in lock['pins']}
-                equal = states(actual) == states(expected)
+                without_origin = lambda lock: {k: v for k, v in lock.items() if k != 'originHash'}
+                equal = without_origin(actual) == without_origin(expected)
             else:
                 equal = actual == expected
-            (logs / 'lock-comparison.json').write_text(json.dumps({'equal': equal, 'consumer_states_only': args.consumer_lock, 'generated_sha256': sha(generated), 'expected_sha256': sha(args.expected_lock)}, indent=2) + '\n')
+            (logs / 'lock-comparison.json').write_text(json.dumps({'equal': equal, 'consumer_origin_hash_ignored': args.consumer_lock, 'complete_pins_required': True, 'generated_sha256': sha(generated), 'expected_sha256': sha(args.expected_lock)}, indent=2) + '\n')
             if not equal:
                 print('Generated graph differs from frozen lock; stop, do not re-pin', file=sys.stderr)
                 return 3

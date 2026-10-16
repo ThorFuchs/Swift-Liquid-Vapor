@@ -2,7 +2,12 @@
 
 **Vapor 5 integration for the dependency-free Swift-Liquid template engine.**
 
-> **R1 release hardening · 2026-10-16 — PARTIAL.** Native Swift 6.4 Debug,
+> **R2 release policy · 2026-10-16 — PUBLIC RELEASE HOLD.** See the
+> [R2 dossier](Documentation/Qualification/R2/STATUS.md) for the locally hardened
+> CI trust model, explicit host error/log example, Unicode A/B decision and
+> external prerequisites. No remote CI or minimum-OS runtime is implied.
+>
+> Preserved **R1 baseline — PARTIAL:** Native Swift 6.4 Debug,
 > Release and full ASan pass 62/62 tests each. Fresh cold resolution regenerated
 > the same genuine 31-pin lock; the independent TCP consumer passed 2/2. Full TSan
 > is blocked by a reproduced Swift Collections compilation diagnostic. Remote CI,
@@ -13,6 +18,13 @@ The qualified selection uses the reviewed release SwiftPM with Xcode's matched
 compiler, SDK and manifest/plugin libraries. Default Vapor error responses and
 logging need a reviewed host policy before public deployment; the dossier includes
 actual disclosure probes and a tested middleware proposal. No release is published.
+
+The independent [R2 host policy example](Development/R2-HostPolicy/README.md)
+replaces default error serialization and arbitrary framework log export only when
+the host explicitly opts in. It preserves defined 4xx classifications and typed
+cancellation, and rebuilds private failures from closed public fields. Review its
+authentication/header/observability trade-offs before adoption; the adapter does
+not install middleware or make default Vapor error responses confidential.
 
 This is a **standalone Git repository and a standalone SwiftPM package**, with one library product, `LiquidVapor`. Neither Swift-Liquid nor Vapor needs to depend on this package. It brings no additional JSON library or second Liquid language implementation.
 

@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "purpose": "R2 observed vectors and remaining decisions; counts are scenarios, not native test totals",
+  "cases": [
+    {
+      "id": "R2-001",
+      "gate": "G0",
+      "priority": "P0",
+      "scenario": "R1 source and generated lock frozen",
+      "acceptance": "Source tree, 21 files, 31 graph pins match R1 receipts; changes separately recorded",
+      "status": "PASS",
+      "evidence": "G0_SOURCE_AND_HISTORY.json; 21 root inputs and frozen lock unchanged"
+    },
+    {
+      "id": "R2-002",
+      "gate": "G0",
+      "priority": "P0",
+      "scenario": "R1 Git bundle and source history",
+      "acceptance": "Verify R1 HEAD and diff vs accepted O0.5; no unexplained product changes",
+      "status": "PASS",
+      "evidence": "G0_BASELINE.json + G0_SOURCE_AND_HISTORY.json; original ZIP/bundle/history verified"
+    },
+    {
+      "id": "R2-003",
+      "gate": "G1",
+      "priority": "P0",
+      "scenario": "Fork PR on persistent self-hosted runner",
+      "acceptance": "Workflow refuses execution; no credentials/cache or ambient host access",
+      "status": "PARTIAL",
+      "evidence": "CI_TRUST_MODEL.json: reviewed workflow rejects PRs locally; service-side modified-workflow restrictions unexecuted"
+    },
+    {
+      "id": "R2-004",
+      "gate": "G1",
+      "priority": "P0",
+      "scenario": "Trusted protected-branch workflow",
+      "acceptance": "Passes strict toolchain and frozen pin preflight with read-only token",
+      "status": "PARTIAL",
+      "evidence": "Local strict toolchain/native passes and protected-main predicate; external runner absent"
+    },
+    {
+      "id": "R2-005",
+      "gate": "G1",
+      "priority": "P0",
+      "scenario": "Unknown/reconfigured runner labels or environment vars",
+      "acceptance": "Fail closed and retain setup diagnostic rather than selecting random Xcode",
+      "status": "PASS",
+      "evidence": "TOOLCHAIN_NEGATIVE_PREFLIGHT.json; missing/unknown selection exits 2 before SwiftPM spawn"
+    },
+    {
+      "id": "R2-006",
+      "gate": "G1",
+      "priority": "P0",
+      "scenario": "Remote CI source checkout and clean graph",
+      "acceptance": "Real run URL and SHA, 31-pin generated lock, Debug/Release 62+ suite receipts or honest BLOCKED",
+      "status": "BLOCKED",
+      "evidence": "CI_RUN_REPORT.json: no remote, runner, run ID or remote checkout witness"
+    },
+    {
+      "id": "R2-007",
+      "gate": "G1",
+      "priority": "P0",
+      "scenario": "Supply-chain action and token policy",
+      "acceptance": "Actions pinned under project policy; contents:read; no fork secrets; job isolation documented",
+      "status": "PARTIAL",
+      "evidence": "Immutable action SHAs/read-only token/no persisted checkout credentials; external runner/credential isolation prerequisites pending"
+    },
+    {
+      "id": "R2-008",
+      "gate": "G2",
+      "priority": "P0",
+      "scenario": "Host ordinary thrown error with model sentinel",
+      "acceptance": "Release and Debug public 5xx reason/header/log content contains zero synthetic sensitive substrings",
+      "status": "PASS",
+      "evidence": "234 real TCP matrix responses + typed external events across D/R/ASan"
+    },
+    {
+      "id": "R2-009",
+      "gate": "G2",
+      "priority": "P0",
+      "scenario": "Host Abort error with secret reason and header",
+      "acceptance": "Do not reflect reason/header in any public response; safe explicit generic code/status",
+      "status": "PASS",
+      "evidence": "Abort500/401/403/404 discard reason/header/body in all final lanes"
+    },
+    {
+      "id": "R2-010",
+      "gate": "G2",
+      "priority": "P0",
+      "scenario": "Authorization and Cookie sentinels",
+      "acceptance": "Never echoed in response body/headers or exported raw logs",
+      "status": "PASS",
+      "evidence": "Random Authorization/Cookie sentinel guards and absence assertions over TCP"
+    },
+    {
+      "id": "R2-011",
+      "gate": "G2",
+      "priority": "P0",
+      "scenario": "Authenticated principal/session and User-Agent sentinels",
+      "acceptance": "No implicit context injection and no raw logger leakage",
+      "status": "PASS",
+      "evidence": "Actual principal/session/User-Agent verified present then excluded; scoped no-op raw logger + typed sink"
+    },
+    {
+      "id": "R2-012",
+      "gate": "G2",
+      "priority": "P1",
+      "scenario": "Expected 401/403/404 host errors",
+      "acceptance": "Preserve approved safe HTTP class/status semantics without unintended uniform 500",
+      "status": "PASS",
+      "evidence": "Framework auth.require 401, actual router 404, expected Abort and returned 401/403/404 + safe fixed challenge"
+    },
+    {
+      "id": "R2-013",
+      "gate": "G2",
+      "priority": "P0",
+      "scenario": "Template parse/model errors and strict filter",
+      "acceptance": "Deterministic safe error category; no template source/path/name or partial View leaked",
+      "status": "PASS",
+      "evidence": "Parse/strict/missing/encoding failure vectors, zero View/partial output"
+    },
+    {
+      "id": "R2-014",
+      "gate": "G2",
+      "priority": "P1",
+      "scenario": "Resource and number failures",
+      "acceptance": "Source/output/model limits, NaN, overflow, Date/Data/Decimal exposed only as generic 5xx",
+      "status": "PASS",
+      "evidence": "Source/output/model quotas; overflow/NaN/Date/Data/Decimal failure vectors"
+    },
+    {
+      "id": "R2-015",
+      "gate": "G2",
+      "priority": "P0",
+      "scenario": "Continuation-suspended cancellation",
+      "acceptance": "No successful view or partial prefix/suffix, terminal cancellation semantics",
+      "status": "PASS",
+      "evidence": "Confirmed actor continuation suspension, typed CancellationError at render boundary; safe host 503 in all final host lanes"
+    },
+    {
+      "id": "R2-016",
+      "gate": "G2",
+      "priority": "P0",
+      "scenario": "Concurrent 16 good plus 1 failing request",
+      "acceptance": "No model/header/session/callback cross-request exposure and exact output",
+      "status": "PASS",
+      "evidence": "17 overlapping TCP operations in host lanes + original unchanged root isolation regressions"
+    },
+    {
+      "id": "R2-017",
+      "gate": "G2",
+      "priority": "P1",
+      "scenario": "Raw Liquid / explicit |escape",
+      "acceptance": "No implicit HTML mutation; accurate context-safety docs",
+      "status": "PASS",
+      "evidence": "Exact raw/explicit escape Unicode output bytes remain unchanged"
+    },
+    {
+      "id": "R2-018",
+      "gate": "G3",
+      "priority": "P0",
+      "scenario": "Composed and decomposed accent name aliases",
+      "acceptance": "Demonstrate existing runtime alias for root/static/dynamic/include/render; status not scalar-exact",
+      "status": "PASS",
+      "evidence": "Unchanged R1NamingTests rerun in all final root lanes; aliases remain demonstrated"
+    },
+    {
+      "id": "R2-019",
+      "gate": "G3",
+      "priority": "P0",
+      "scenario": "Kelvin sign versus ASCII K",
+      "acceptance": "Demonstrate ASCII-only declarations do not guarantee exact runtime selection",
+      "status": "PASS",
+      "evidence": "K/Kelvin counterexample remains; no ASCII-only strictness claim"
+    },
+    {
+      "id": "R2-020",
+      "gate": "G3",
+      "priority": "P1",
+      "scenario": "Exact-byte allowlist on caller-controlled root",
+      "acceptance": "Accept only exact UTF8 selected name; avoid Swift String equality as authorization",
+      "status": "PASS",
+      "evidence": "ExactNameExample + native exactRootAllowlistDoesNotAuthorizeAliases; root-only scope"
+    },
+    {
+      "id": "R2-021",
+      "gate": "G3",
+      "priority": "P0",
+      "scenario": "Nested dynamic include selection",
+      "acceptance": "No blanket security claim from only guarding root; separate upstream B RFC",
+      "status": "PARTIAL",
+      "evidence": "Nested alias demonstrated, upstream B RFC decision-ready; owner choice/implementation unapproved"
+    },
+    {
+      "id": "R2-022",
+      "gate": "G3",
+      "priority": "P1",
+      "scenario": "Name suffix fallback",
+      "acceptance": "Define `.liquid` precedence/alias behavior and avoid unreviewed normalization",
+      "status": "PASS",
+      "evidence": "Original exact-before-suffix and collision tests unchanged and rerun; no normalization added"
+    },
+    {
+      "id": "R2-023",
+      "gate": "G4",
+      "priority": "P1",
+      "scenario": "Full AddressSanitizer suite",
+      "acceptance": "62+ executed and passed against same final source and lock; instrumentation provenance",
+      "status": "PASS",
+      "evidence": "Fresh full 62 root tests + 5 host tests under ASan; actual instrumentation receipts"
+    },
+    {
+      "id": "R2-024",
+      "gate": "G4",
+      "priority": "P0",
+      "scenario": "Full ThreadSanitizer",
+      "acceptance": "If compiler still fails, BLOCKED tests 0, one-pin repro; never fake pass",
+      "status": "BLOCKED",
+      "evidence": "Unchanged R1 full TSan compile failure + one-pin control; tests 0"
+    },
+    {
+      "id": "R2-025",
+      "gate": "G4",
+      "priority": "P1",
+      "scenario": "TSan upstream issue draft",
+      "acceptance": "Exact minimal manifest/revisions/diagnostic without private paths; no posting without approval",
+      "status": "PASS",
+      "evidence": "Sanitized TSAN_ISSUE_DRAFT.md and original-log/reconstruction provenance; not submitted"
+    },
+    {
+      "id": "R2-026",
+      "gate": "G4",
+      "priority": "P1",
+      "scenario": "Actual macOS 26.2 runtime",
+      "acceptance": "Real OS 26.2 execution or explicit NOT_EXECUTED; compile target is not witness",
+      "status": "NOT_EXECUTED",
+      "evidence": "PLATFORM_AVAILABILITY.json: actual host 27.0; no configured 26.2 endpoint"
+    },
+    {
+      "id": "R2-027",
+      "gate": "G5",
+      "priority": "P1",
+      "scenario": "Independent public consumer",
+      "acceptance": "Public `LiquidVapor` + `Vapor` imports, scoped TCP lifecycle, exact source and lock",
+      "status": "PASS",
+      "evidence": "Independent host package normal generated lock, public API/TCP lifecycle; original R1 2-test consumer preserved"
+    },
+    {
+      "id": "R2-028",
+      "gate": "G5",
+      "priority": "P0",
+      "scenario": "Copyright/NOTICE and dependency terms",
+      "acceptance": "Owner-reviewed adapter Apache/MIT/other notice distribution checklist",
+      "status": "PARTIAL",
+      "evidence": "31-checkout/55-file legal ledger and original license texts; owner approval pending"
+    },
+    {
+      "id": "R2-029",
+      "gate": "G5",
+      "priority": "P0",
+      "scenario": "Release notes and capabilities",
+      "acceptance": "No stable Vapor 5/general trusted-name/race-free/26.2 claims without evidence",
+      "status": "PARTIAL",
+      "evidence": "Decision-ready dossier with beta-dependent/runtime/name/TSan limitations; publication approval pending"
+    },
+    {
+      "id": "R2-030",
+      "gate": "G6",
+      "priority": "P0",
+      "scenario": "Return with explicit no-release actions",
+      "acceptance": "All gates classified and hashed artifacts; no unapproved push/tag/merge/publish",
+      "status": "PASS",
+      "evidence": "All gates classified; final archive builder independently verifies manifest/CRC/bundle; no remote/release actions"
+    }
+  ],
+  "owner_decision_status": "PENDING"
+}

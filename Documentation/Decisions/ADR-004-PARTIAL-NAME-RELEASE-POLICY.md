@@ -3,6 +3,11 @@
 **Decision status: final release decision deferred.** No runtime name restriction,
 normalization or upstream registry change is implemented in this wave.
 
+R2 superseding recommendation: **B for future stable release**, A only if the
+owner explicitly approves an earlier trusted-name beta. See the decision-ready
+[R2 policy](../Qualification/R2/UNICODE_POLICY_DECISION.md). The historical R1
+recommendation below is retained as history, not an approved current choice.
+
 The pinned Swift-Liquid dictionary API can resolve canonically equivalent Unicode
 partial names to the same entry. LiquidVapor rejects colliding declarations but
 does not make dictionary lookup scalar-exact. The original accepted core suite

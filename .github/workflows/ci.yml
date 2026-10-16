@@ -1,44 +1,78 @@
-name: Swift-Liquid-Vapor CI
+name: Trusted Swift-Liquid-Vapor qualification
 
 on:
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trusted-native-${{ github.repository }}
+  cancel-in-progress: false
 
 jobs:
   swift-6-4-vapor-5:
-    # An operator must provision this runner; no hosted image is claimed verified.
+    # Evaluated before runner assignment. This is NOT a sandbox for contributor code.
+    # Only reviewed main commits; protection and the operator opt-in are prerequisites.
+    if: >-
+      ${{ vars.R2_TRUSTED_RUNNER_ENABLED == 'true' &&
+          github.ref == 'refs/heads/main' && github.ref_protected &&
+          (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
     runs-on: [self-hosted, macOS, ARM64, swift-6.4]
     timeout-minutes: 60
     env:
       # Required operator-provisioned runner variables; no default swift fallback.
       R1_XCODE_DEVELOPER_DIR: ${{ vars.R1_XCODE_DEVELOPER_DIR }}
       R1_SWIFT_TOOLCHAIN: ${{ vars.R1_SWIFT_TOOLCHAIN }}
-      PYTHONPYCACHEPREFIX: ${{ runner.temp }}/r1-python
+      PYTHONPYCACHEPREFIX: ${{ runner.temp }}/r2-${{ github.run_id }}-${{ github.run_attempt }}/python
+      R2_JOB_TEMP: ${{ runner.temp }}/r2-${{ github.run_id }}-${{ github.run_attempt }}
+    defaults:
+      run:
+        shell: bash --noprofile --norc -euo pipefail {0}
+        working-directory: source-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2, reviewed R2
+        with:
+          ref: ${{ github.sha }}
+          path: source-${{ github.run_id }}-${{ github.run_attempt }}
+          persist-credentials: false
+          clean: true
       - name: Verify source integrity
         run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          mkdir -p "$R2_JOB_TEMP"
+          python3 Scripts/verify_r2_ci.py
           python3 Scripts/verify_bootstrap.py
           git diff --check
       - name: Cold normal resolution and frozen graph comparison
         run: |
-          cp Package.resolved "$RUNNER_TEMP/expected.Package.resolved"
+          cp Package.resolved "$R2_JOB_TEMP/expected.Package.resolved"
           rm Package.resolved
           # The expected lock remains separate; resolution starts with no root lock.
-          python3 Scripts/ci_r1.py --require-cold --expected-lock "$RUNNER_TEMP/expected.Package.resolved" --profile "$RUNNER_TEMP/r1-profile" --logs Evidence/R1-CI --label cold-resolve --timeout 600 package resolve
+          python3 Scripts/ci_r1.py --require-cold --expected-lock "$R2_JOB_TEMP/expected.Package.resolved" --profile "$R2_JOB_TEMP/profile" --logs Evidence/R2-CI --label cold-resolve --timeout 600 package resolve
       - name: Native Debug and Release
         run: |
           for configuration in debug release; do
             for operation in build test; do
-              python3 Scripts/ci_r1.py --profile "$RUNNER_TEMP/r1-profile" --logs Evidence/R1-CI --label "$operation-$configuration" "$operation" --disable-automatic-resolution -c "$configuration" --jobs 4 -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors
+              python3 Scripts/ci_r1.py --profile "$R2_JOB_TEMP/profile" --logs Evidence/R2-CI --label "$operation-$configuration" "$operation" --disable-automatic-resolution -c "$configuration" --jobs 2 -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors
             done
           done
-      - uses: actions/upload-artifact@v4
+      - name: Host-owned policy consumer and native TCP tests
+        run: |
+          python3 Scripts/ci_r1.py --package-path Development/R2-HostPolicy --consumer-lock --profile "$R2_JOB_TEMP/host-profile" --logs Evidence/R2-CI --label host-resolve --timeout 600 package resolve
+          for configuration in debug release; do
+            python3 Scripts/ci_r1.py --package-path Development/R2-HostPolicy --consumer-lock --profile "$R2_JOB_TEMP/host-profile" --logs Evidence/R2-CI --label "host-test-$configuration" test --disable-automatic-resolution -c "$configuration" --jobs 2 -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2, reviewed R2
         if: always()
         with:
-          name: R1-native-receipts
+          name: R2-native-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 14
+          if-no-files-found: error
           path: |
-            Evidence/R1-CI
-            Package.resolved
+            source-${{ github.run_id }}-${{ github.run_attempt }}/Evidence/R2-CI
+            source-${{ github.run_id }}-${{ github.run_attempt }}/Package.resolved
+            source-${{ github.run_id }}-${{ github.run_attempt }}/Development/R2-HostPolicy/Package.resolved

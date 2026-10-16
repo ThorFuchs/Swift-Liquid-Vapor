@@ -9,3 +9,9 @@ Package.resolved.tmp
 .coverage/
 Return/
 *.log
+# R2 raw receipts are immutable review assets in the final return ZIP.
+# Keep concise source/command provenance and a complete raw-receipt hash index.
+Evidence/R2-2026-10-16/*
+!Evidence/R2-2026-10-16/INDEX.json
+!Evidence/R2-2026-10-16/FINAL_NATIVE_VERIFICATION.json
+!Evidence/R2-2026-10-16/RECEIPTS.sha256
