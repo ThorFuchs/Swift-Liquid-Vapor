@@ -1,0 +1,28 @@
+[
+  {
+    "argv": [
+      "cp",
+      "-cR",
+      "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/cache",
+      "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/original-root-xcode/cache"
+    ],
+    "exit_code": 0,
+    "output": "",
+    "purpose": "APFS copy-on-write independent writable repository cache; no lock seeded",
+    "source_inode": 1108616012,
+    "destination_inode": 1108767977
+  },
+  {
+    "argv": [
+      "cp",
+      "-cR",
+      "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/cache",
+      "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/vapor-release-pm/cache"
+    ],
+    "exit_code": 0,
+    "output": "",
+    "purpose": "APFS copy-on-write independent writable repository cache; no lock seeded",
+    "source_inode": 1108616012,
+    "destination_inode": 1108768994
+  }
+]

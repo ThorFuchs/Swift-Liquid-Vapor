@@ -1,0 +1,238 @@
+{
+  "date": "2026-10-16",
+  "started_utc": "2026-10-16T00:12:32.469548+00:00",
+  "candidate_lock_used": false,
+  "serialized": true,
+  "results": [
+    {
+      "case": "liquid-only",
+      "manifest_sha256": "22debf0faa018cd0603b9dcc95389d7efebf717451fb81580f9a637693bbd8b7",
+      "paths": {
+        "scratch": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only/scratch",
+        "cache": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only/cache",
+        "configuration": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only/configuration",
+        "security": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only/security",
+        "module-cache": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only/module-cache"
+      },
+      "selected_environment": {
+        "DEVELOPER_DIR": "/Applications/Xcode-beta.app/Contents/Developer",
+        "SDKROOT": "/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "CLANG_MODULE_CACHE_PATH": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only/module-cache",
+        "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only/module-cache"
+      },
+      "argv": [
+        "/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+        "package",
+        "--package-path",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only",
+        "--scratch-path",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only/scratch",
+        "--cache-path",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only/cache",
+        "--config-path",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only/configuration",
+        "--security-path",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only/security",
+        "--manifest-cache",
+        "local",
+        "--very-verbose",
+        "resolve"
+      ],
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only",
+      "started_utc": "2026-10-16T00:12:32.470829+00:00",
+      "ended_utc": "2026-10-16T00:12:38.564290+00:00",
+      "pid": 87058,
+      "exit_code": 0,
+      "child_returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 480,
+      "elapsed_seconds": 6.09,
+      "stdout_stderr": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only/logs/resolve.log",
+      "log_sha256": "62945f65f1bbc0e7c0142115125bd10276fed2c35a6b2af8d3666104a800b41f",
+      "disk_before": {
+        "total": 994662584320,
+        "used": 993309974528,
+        "free": 1352609792
+      },
+      "disk_after": {
+        "total": 994662584320,
+        "used": 993388486656,
+        "free": 1274097664
+      },
+      "samples": [],
+      "last_output": " '(version 1)\n(deny default)\n(import \"system.sb\")\n(allow file-read*)\n(allow process*)\n(allow mach-lookup (global-name \"com.apple.lsd.mapdb\"))\n(allow mach-lookup (global-name \"com.apple.mobileassetd.v2\"))\n(allow file-write*\n    (subpath \"/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only/scratch/ManifestLoading\")\n    (subpath \"/private/var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryItems\")\n    (subpath \"/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only/module-cache\")\n)\n' /var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryDirectory.01kQ1X/swift-liquid-manifest -fileno 4 -context '{\"gitInformation\":{\"currentTag\":\"1.3.1\",\"currentCommit\":\"fb81cf4ff01f1bf098ceb5fff65638b1271294e0\",\"hasUncommittedChanges\":false},\"packageDirectory\":\"\\/Users\\/thorfuchs\\/Projects\\/Swift-Liquid-Vapor\\/.build\\/O0_5-2026-10-16\\/matrix\\/liquid-only\\/scratch\\/checkouts\\/Swift-Liquid\"}'\ndebug: Evaluated manifest for 'swift-liquid' (from 'https://github.com/ThorFuchs/Swift-Liquid.git') in 0.16s\nwarning: 'swift-liquid': /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only/scratch/checkouts/Swift-Liquid/Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -I /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -I /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -F /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -vfsoverlay /var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryDirectory.frw3A6/vfs.yaml -module-cache-path /Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only/module-cache -no-color-diagnostics -Xcc -fno-color-diagnostics -swift-version 6 -package-description-version 6.4.0 -new-driver-path /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -empty-abi-descriptor -plugin-path /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -no-auto-bridging-header-chaining -module-name main -disable-clang-spi -target-sdk-version 27.2 -target-sdk-name macosx27.2 -external-plugin-path '/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins#/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server' -external-plugin-path '/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/local/lib/swift/host/plugins#/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server' -in-process-plugin-server-path /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryDirectory.qPIWq7/Package-1.o\n/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang /var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryDirectory.qPIWq7/Package-1.o -F /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks --sysroot /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk --target=arm64-apple-macosx14.0 -L /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift -rpath /usr/lib/swift -L /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -L /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -o /var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryDirectory.01kQ1X/swift-liquid-manifest\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx14.0\ndebug: Loaded manifest for 'swift-liquid' (from 'https://github.com/ThorFuchs/Swift-Liquid.git') in 0.48s\ndebug: Dependencies resolved in (4.59s)\n",
+      "resolved_file": {
+        "originHash": "22debf0faa018cd0603b9dcc95389d7efebf717451fb81580f9a637693bbd8b7",
+        "pins": [
+          {
+            "identity": "swift-liquid",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/ThorFuchs/Swift-Liquid.git",
+            "state": {
+              "revision": "fb81cf4ff01f1bf098ceb5fff65638b1271294e0"
+            }
+          }
+        ],
+        "version": 3
+      },
+      "resolved_sha256": "6a8caa40424a3944c4c1d7b6a9f065fe9802b495127245b4efb7ef3eeb6abe52",
+      "reclaimed_disposable_paths": [
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only/scratch",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only/cache",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/liquid-only/module-cache"
+      ]
+    },
+    {
+      "case": "vapor-only",
+      "manifest_sha256": "2a4a6129433875e6379a5b0d3629ebe64f2d838e5cb6ed6d060ad796c9a7e544",
+      "paths": {
+        "scratch": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only/scratch",
+        "cache": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only/cache",
+        "configuration": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only/configuration",
+        "security": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only/security",
+        "module-cache": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only/module-cache"
+      },
+      "selected_environment": {
+        "DEVELOPER_DIR": "/Applications/Xcode-beta.app/Contents/Developer",
+        "SDKROOT": "/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "CLANG_MODULE_CACHE_PATH": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only/module-cache",
+        "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only/module-cache"
+      },
+      "argv": [
+        "/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+        "package",
+        "--package-path",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only",
+        "--scratch-path",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only/scratch",
+        "--cache-path",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only/cache",
+        "--config-path",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only/configuration",
+        "--security-path",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only/security",
+        "--manifest-cache",
+        "local",
+        "--very-verbose",
+        "resolve"
+      ],
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only",
+      "started_utc": "2026-10-16T00:12:38.757894+00:00",
+      "ended_utc": "2026-10-16T00:20:39.247210+00:00",
+      "pid": 87290,
+      "exit_code": 124,
+      "child_returncode": -2,
+      "timed_out": true,
+      "timeout_seconds": 480,
+      "elapsed_seconds": 480.49,
+      "stdout_stderr": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only/logs/resolve.log",
+      "log_sha256": "5a817bbb9f94ed0d7fc6558141d9d5f20cf1993ae1e3011b8fb8bb71f9c71a99",
+      "disk_before": {
+        "total": 994662584320,
+        "used": 993384411136,
+        "free": 1278173184
+      },
+      "disk_after": {
+        "total": 994662584320,
+        "used": 993212997632,
+        "free": 1449586688
+      },
+      "samples": [
+        {
+          "argv": [
+            "sample",
+            "87290",
+            "1",
+            "10",
+            "-file",
+            "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only/logs/process-sample.txt"
+          ],
+          "exit_code": 0,
+          "output": "Sampling process 87290 for 1 second with 10 milliseconds of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 87290 written to file /Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only/logs/process-sample.txt\n"
+        }
+      ],
+      "last_output": "xec -p '(version 1)\n(deny default)\n(import \"system.sb\")\n(allow file-read*)\n(allow process*)\n(allow mach-lookup (global-name \"com.apple.lsd.mapdb\"))\n(allow mach-lookup (global-name \"com.apple.mobileassetd.v2\"))\n(allow file-write*\n    (subpath \"/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only/scratch/ManifestLoading\")\n    (subpath \"/private/var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryItems\")\n    (subpath \"/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only/module-cache\")\n)\n' /var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryDirectory.GzvG2h/swift-service-lifecycle-manifest -fileno 4 -context '{\"packageDirectory\":\"\\/\"}'\ndebug: Evaluated manifest for 'swift-service-lifecycle' (from 'https://github.com/swift-server/swift-service-lifecycle.git') in 0.19s\nwarning: 'swift-service-lifecycle': /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -I /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -I /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -F /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -vfsoverlay /var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryDirectory.LiKhCM/vfs.yaml -module-cache-path /Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only/module-cache -no-color-diagnostics -Xcc -fno-color-diagnostics -swift-version 6 -package-description-version 6.2.0 -new-driver-path /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -empty-abi-descriptor -plugin-path /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -no-auto-bridging-header-chaining -module-name main -disable-clang-spi -target-sdk-version 27.2 -target-sdk-name macosx27.2 -external-plugin-path '/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins#/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server' -external-plugin-path '/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/local/lib/swift/host/plugins#/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server' -in-process-plugin-server-path /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryDirectory.f4ihsh/Package-1.o\n/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang /var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryDirectory.f4ihsh/Package-1.o -F /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks --sysroot /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk --target=arm64-apple-macosx14.0 -L /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift -rpath /usr/lib/swift -L /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -L /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -o /var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryDirectory.GzvG2h/swift-service-lifecycle-manifest\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx14.0\ndebug: [DependencyResolver] resolved 'swift-service-lifecycle' @ '2.13.0'\nComputed https://github.com/swift-server/swift-service-lifecycle.git at 2.13.0 (0.62s)\ninfo: starting cancellation cycle with 4 cancellation handlers registered\ndebug: cancelling 'binary artifacts downloads'\ndebug: cancelling 'registry downloads'\ndebug: cancelling 'repository fetching'\ndebug: cancelling 'package prebuilts downloads'\ninfo: cancellation cycle completed successfully\n",
+      "resolved_file": null,
+      "resolved_sha256": null,
+      "reclaimed_disposable_paths": [
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only/scratch",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only/cache",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/vapor-only/module-cache"
+      ]
+    },
+    {
+      "case": "combined",
+      "manifest_sha256": "884664011739a62be1f21a33d3c2945b856743ab372a71bbf5a01816d93e0617",
+      "paths": {
+        "scratch": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/scratch",
+        "cache": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/cache",
+        "configuration": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/configuration",
+        "security": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/security",
+        "module-cache": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/module-cache"
+      },
+      "selected_environment": {
+        "DEVELOPER_DIR": "/Applications/Xcode-beta.app/Contents/Developer",
+        "SDKROOT": "/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "CLANG_MODULE_CACHE_PATH": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/module-cache",
+        "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/module-cache"
+      },
+      "argv": [
+        "/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+        "package",
+        "--package-path",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined",
+        "--scratch-path",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/scratch",
+        "--cache-path",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/cache",
+        "--config-path",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/configuration",
+        "--security-path",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/security",
+        "--manifest-cache",
+        "local",
+        "--very-verbose",
+        "resolve"
+      ],
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined",
+      "started_utc": "2026-10-16T00:20:43.835557+00:00",
+      "ended_utc": "2026-10-16T00:28:44.121905+00:00",
+      "pid": 3677,
+      "exit_code": 124,
+      "child_returncode": -2,
+      "timed_out": true,
+      "timeout_seconds": 480,
+      "elapsed_seconds": 480.29,
+      "stdout_stderr": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/logs/resolve.log",
+      "log_sha256": "3d4692c6420291b43a70ab57503568c4e1e07e4d37778db4bab14f831e2e3ccb",
+      "disk_before": {
+        "total": 994662584320,
+        "used": 992851562496,
+        "free": 1811021824
+      },
+      "disk_after": {
+        "total": 994662584320,
+        "used": 993401368576,
+        "free": 1261215744
+      },
+      "samples": [
+        {
+          "argv": [
+            "sample",
+            "3677",
+            "1",
+            "10",
+            "-file",
+            "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/logs/process-sample.txt"
+          ],
+          "exit_code": 0,
+          "output": "Sampling process 3677 for 1 second with 10 milliseconds of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 3677 written to file /Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/logs/process-sample.txt\n"
+        }
+      ],
+      "last_output": "dbox-exec -p '(version 1)\n(deny default)\n(import \"system.sb\")\n(allow file-read*)\n(allow process*)\n(allow mach-lookup (global-name \"com.apple.lsd.mapdb\"))\n(allow mach-lookup (global-name \"com.apple.mobileassetd.v2\"))\n(allow file-write*\n    (subpath \"/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/scratch/ManifestLoading\")\n    (subpath \"/private/var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryItems\")\n    (subpath \"/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/module-cache\")\n)\n' /var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryDirectory.Gs7k8r/swift-service-lifecycle-manifest -fileno 4 -context '{\"packageDirectory\":\"\\/\"}'\ndebug: Evaluated manifest for 'swift-service-lifecycle' (from 'https://github.com/swift-server/swift-service-lifecycle.git') in 0.21s\nwarning: 'swift-service-lifecycle': /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -I /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -I /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -F /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -vfsoverlay /var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryDirectory.VLatmd/vfs.yaml -module-cache-path /Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/module-cache -no-color-diagnostics -Xcc -fno-color-diagnostics -swift-version 6 -package-description-version 6.2.0 -new-driver-path /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -empty-abi-descriptor -plugin-path /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -no-auto-bridging-header-chaining -module-name main -disable-clang-spi -target-sdk-version 27.2 -target-sdk-name macosx27.2 -external-plugin-path '/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins#/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server' -external-plugin-path '/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/local/lib/swift/host/plugins#/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server' -in-process-plugin-server-path /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryDirectory.L7uieg/Package-1.o\n/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang /var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryDirectory.L7uieg/Package-1.o -F /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks --sysroot /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk --target=arm64-apple-macosx14.0 -L /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift -rpath /usr/lib/swift -L /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -L /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -o /var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryDirectory.Gs7k8r/swift-service-lifecycle-manifest\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx14.0\ndebug: [DependencyResolver] resolved 'swift-service-lifecycle' @ '2.13.0'\nComputed https://github.com/swift-server/swift-service-lifecycle.git at 2.13.0 (0.85s)\ninfo: starting cancellation cycle with 4 cancellation handlers registered\ndebug: cancelling 'registry downloads'\ndebug: cancelling 'binary artifacts downloads'\ndebug: cancelling 'repository fetching'\ndebug: cancelling 'package prebuilts downloads'\ninfo: cancellation cycle completed successfully\n",
+      "resolved_file": null,
+      "resolved_sha256": null
+    }
+  ],
+  "ended_utc": "2026-10-16T00:28:44.125578+00:00"
+}

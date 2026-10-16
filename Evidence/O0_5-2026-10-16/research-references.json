@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://github.com/swiftlang/swift-package-manager/issues/10478",
+    "observation": "Upstream report of named-trait and implicit-default dependency resolution noncompletion. A hypothesis for this host until controlled local reproduction."
+  },
+  {
+    "url": "https://github.com/swiftlang/swift-package-manager/pull/10479",
+    "observation": "Upstream trait-state comparison correction merged; does not establish whether the installed binary includes the fix."
+  },
+  {
+    "url": "https://github.com/swiftlang/swift-package-manager/pull/10487",
+    "observation": "Upstream cherry-pick into release/6.4.1; not evidence of a local successful fix."
+  }
+]

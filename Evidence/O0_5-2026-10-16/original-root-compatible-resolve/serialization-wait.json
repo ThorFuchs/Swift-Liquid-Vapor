@@ -1,0 +1,56 @@
+[
+  {
+    "utc": "2026-10-16T00:55:25.830580+00:00",
+    "elapsed_seconds": 0.11,
+    "active": [
+      "76562 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+    ]
+  },
+  {
+    "utc": "2026-10-16T00:55:57.163811+00:00",
+    "elapsed_seconds": 31.44,
+    "active": [
+      "76562 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+      "80588 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build"
+    ]
+  },
+  {
+    "utc": "2026-10-16T00:56:28.637257+00:00",
+    "elapsed_seconds": 62.92,
+    "active": [
+      "81007 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+      "81534 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build"
+    ]
+  },
+  {
+    "utc": "2026-10-16T00:57:00.494533+00:00",
+    "elapsed_seconds": 94.77,
+    "active": [
+      "81534 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build",
+      "82910 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build"
+    ]
+  },
+  {
+    "utc": "2026-10-16T00:57:31.975534+00:00",
+    "elapsed_seconds": 126.26,
+    "active": [
+      "81534 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build",
+      "84426 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build"
+    ]
+  },
+  {
+    "utc": "2026-10-16T00:58:03.770354+00:00",
+    "elapsed_seconds": 158.05,
+    "active": [
+      "85106 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build"
+    ]
+  },
+  {
+    "utc": "2026-10-16T00:58:35.089047+00:00",
+    "elapsed_seconds": 189.37,
+    "active": [
+      "85106 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build",
+      "86377 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package"
+    ]
+  }
+]

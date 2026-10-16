@@ -1,0 +1,198 @@
+{
+  "core-return-debug": {
+    "accepted_exit_code": 0,
+    "tests": 39,
+    "suites": 5,
+    "source_snapshot": "MATCH",
+    "files": {
+      "Sources/LiquidVapor/LiquidVaporContextEncoder.swift": {
+        "expected": "f8e82b1833dbf356f057c1ba054c0e403a735497b44fb529da8adfdf36d5a31f",
+        "current": "f8e82b1833dbf356f057c1ba054c0e403a735497b44fb529da8adfdf36d5a31f",
+        "matches": true
+      },
+      "Sources/LiquidVapor/LiquidVaporError.swift": {
+        "expected": "325e9317a1460b53bcab7a609960e6df8e4172e8efdc077ece63ea92c21ea0f2",
+        "current": "325e9317a1460b53bcab7a609960e6df8e4172e8efdc077ece63ea92c21ea0f2",
+        "matches": true
+      },
+      "Sources/LiquidVapor/LiquidVaporTemplates.swift": {
+        "expected": "1d100947b85d939117f689bce9a59ef954177dbc42edbd71b55f3f9e904226aa",
+        "current": "1d100947b85d939117f689bce9a59ef954177dbc42edbd71b55f3f9e904226aa",
+        "matches": true
+      },
+      "Tests/LiquidVaporTests/ContextEncodingTests.swift": {
+        "expected": "bacf7a00a77aa322d9bb32350be1eb105266b44417394c6d1da38c9d19fa08fc",
+        "current": "bacf7a00a77aa322d9bb32350be1eb105266b44417394c6d1da38c9d19fa08fc",
+        "matches": true
+      },
+      "Tests/LiquidVaporTests/CoreCompositionTests.swift": {
+        "expected": "eb1bf13eb103032929f9a3b6c0705b2cc687c59d139ebc9528eb6adb0246bc06",
+        "current": "eb1bf13eb103032929f9a3b6c0705b2cc687c59d139ebc9528eb6adb0246bc06",
+        "matches": true
+      },
+      "Tests/LiquidVaporTests/EncoderAdversarialTests.swift": {
+        "expected": "14a33e7677ffc456807102bc96f18047e6967ac237b1a561fc207281fb70808b",
+        "current": "14a33e7677ffc456807102bc96f18047e6967ac237b1a561fc207281fb70808b",
+        "matches": true
+      },
+      "Tests/LiquidVaporTests/TemplateAdversarialTests.swift": {
+        "expected": "97f81186ea6368c77d21fb5b43acc05b62cf803733e64c49acf7bd47cfdc9ecd",
+        "current": "97f81186ea6368c77d21fb5b43acc05b62cf803733e64c49acf7bd47cfdc9ecd",
+        "matches": true
+      },
+      "Tests/LiquidVaporTests/TemplatesTests.swift": {
+        "expected": "de307834a38266e1d9a3fa4361070b3db814e22d40060517cf9c1e05d51d4b61",
+        "current": "de307834a38266e1d9a3fa4361070b3db814e22d40060517cf9c1e05d51d4b61",
+        "matches": true
+      }
+    },
+    "rerun_in_O0_5": false
+  },
+  "core-return-release": {
+    "accepted_exit_code": 0,
+    "tests": 39,
+    "suites": 5,
+    "source_snapshot": "MATCH",
+    "files": {
+      "Sources/LiquidVapor/LiquidVaporContextEncoder.swift": {
+        "expected": "f8e82b1833dbf356f057c1ba054c0e403a735497b44fb529da8adfdf36d5a31f",
+        "current": "f8e82b1833dbf356f057c1ba054c0e403a735497b44fb529da8adfdf36d5a31f",
+        "matches": true
+      },
+      "Sources/LiquidVapor/LiquidVaporError.swift": {
+        "expected": "325e9317a1460b53bcab7a609960e6df8e4172e8efdc077ece63ea92c21ea0f2",
+        "current": "325e9317a1460b53bcab7a609960e6df8e4172e8efdc077ece63ea92c21ea0f2",
+        "matches": true
+      },
+      "Sources/LiquidVapor/LiquidVaporTemplates.swift": {
+        "expected": "1d100947b85d939117f689bce9a59ef954177dbc42edbd71b55f3f9e904226aa",
+        "current": "1d100947b85d939117f689bce9a59ef954177dbc42edbd71b55f3f9e904226aa",
+        "matches": true
+      },
+      "Tests/LiquidVaporTests/ContextEncodingTests.swift": {
+        "expected": "bacf7a00a77aa322d9bb32350be1eb105266b44417394c6d1da38c9d19fa08fc",
+        "current": "bacf7a00a77aa322d9bb32350be1eb105266b44417394c6d1da38c9d19fa08fc",
+        "matches": true
+      },
+      "Tests/LiquidVaporTests/CoreCompositionTests.swift": {
+        "expected": "eb1bf13eb103032929f9a3b6c0705b2cc687c59d139ebc9528eb6adb0246bc06",
+        "current": "eb1bf13eb103032929f9a3b6c0705b2cc687c59d139ebc9528eb6adb0246bc06",
+        "matches": true
+      },
+      "Tests/LiquidVaporTests/EncoderAdversarialTests.swift": {
+        "expected": "14a33e7677ffc456807102bc96f18047e6967ac237b1a561fc207281fb70808b",
+        "current": "14a33e7677ffc456807102bc96f18047e6967ac237b1a561fc207281fb70808b",
+        "matches": true
+      },
+      "Tests/LiquidVaporTests/TemplateAdversarialTests.swift": {
+        "expected": "97f81186ea6368c77d21fb5b43acc05b62cf803733e64c49acf7bd47cfdc9ecd",
+        "current": "97f81186ea6368c77d21fb5b43acc05b62cf803733e64c49acf7bd47cfdc9ecd",
+        "matches": true
+      },
+      "Tests/LiquidVaporTests/TemplatesTests.swift": {
+        "expected": "de307834a38266e1d9a3fa4361070b3db814e22d40060517cf9c1e05d51d4b61",
+        "current": "de307834a38266e1d9a3fa4361070b3db814e22d40060517cf9c1e05d51d4b61",
+        "matches": true
+      }
+    },
+    "rerun_in_O0_5": false
+  },
+  "core-address-qualified": {
+    "accepted_exit_code": 0,
+    "tests": 39,
+    "suites": 5,
+    "source_snapshot": "MATCH",
+    "files": {
+      "Sources/LiquidVapor/LiquidVaporContextEncoder.swift": {
+        "expected": "f8e82b1833dbf356f057c1ba054c0e403a735497b44fb529da8adfdf36d5a31f",
+        "current": "f8e82b1833dbf356f057c1ba054c0e403a735497b44fb529da8adfdf36d5a31f",
+        "matches": true
+      },
+      "Sources/LiquidVapor/LiquidVaporError.swift": {
+        "expected": "325e9317a1460b53bcab7a609960e6df8e4172e8efdc077ece63ea92c21ea0f2",
+        "current": "325e9317a1460b53bcab7a609960e6df8e4172e8efdc077ece63ea92c21ea0f2",
+        "matches": true
+      },
+      "Sources/LiquidVapor/LiquidVaporTemplates.swift": {
+        "expected": "1d100947b85d939117f689bce9a59ef954177dbc42edbd71b55f3f9e904226aa",
+        "current": "1d100947b85d939117f689bce9a59ef954177dbc42edbd71b55f3f9e904226aa",
+        "matches": true
+      },
+      "Tests/LiquidVaporTests/ContextEncodingTests.swift": {
+        "expected": "bacf7a00a77aa322d9bb32350be1eb105266b44417394c6d1da38c9d19fa08fc",
+        "current": "bacf7a00a77aa322d9bb32350be1eb105266b44417394c6d1da38c9d19fa08fc",
+        "matches": true
+      },
+      "Tests/LiquidVaporTests/CoreCompositionTests.swift": {
+        "expected": "eb1bf13eb103032929f9a3b6c0705b2cc687c59d139ebc9528eb6adb0246bc06",
+        "current": "eb1bf13eb103032929f9a3b6c0705b2cc687c59d139ebc9528eb6adb0246bc06",
+        "matches": true
+      },
+      "Tests/LiquidVaporTests/EncoderAdversarialTests.swift": {
+        "expected": "14a33e7677ffc456807102bc96f18047e6967ac237b1a561fc207281fb70808b",
+        "current": "14a33e7677ffc456807102bc96f18047e6967ac237b1a561fc207281fb70808b",
+        "matches": true
+      },
+      "Tests/LiquidVaporTests/TemplateAdversarialTests.swift": {
+        "expected": "97f81186ea6368c77d21fb5b43acc05b62cf803733e64c49acf7bd47cfdc9ecd",
+        "current": "97f81186ea6368c77d21fb5b43acc05b62cf803733e64c49acf7bd47cfdc9ecd",
+        "matches": true
+      },
+      "Tests/LiquidVaporTests/TemplatesTests.swift": {
+        "expected": "de307834a38266e1d9a3fa4361070b3db814e22d40060517cf9c1e05d51d4b61",
+        "current": "de307834a38266e1d9a3fa4361070b3db814e22d40060517cf9c1e05d51d4b61",
+        "matches": true
+      }
+    },
+    "rerun_in_O0_5": false
+  },
+  "core-thread-qualified": {
+    "accepted_exit_code": 0,
+    "tests": 39,
+    "suites": 5,
+    "source_snapshot": "MATCH",
+    "files": {
+      "Sources/LiquidVapor/LiquidVaporContextEncoder.swift": {
+        "expected": "f8e82b1833dbf356f057c1ba054c0e403a735497b44fb529da8adfdf36d5a31f",
+        "current": "f8e82b1833dbf356f057c1ba054c0e403a735497b44fb529da8adfdf36d5a31f",
+        "matches": true
+      },
+      "Sources/LiquidVapor/LiquidVaporError.swift": {
+        "expected": "325e9317a1460b53bcab7a609960e6df8e4172e8efdc077ece63ea92c21ea0f2",
+        "current": "325e9317a1460b53bcab7a609960e6df8e4172e8efdc077ece63ea92c21ea0f2",
+        "matches": true
+      },
+      "Sources/LiquidVapor/LiquidVaporTemplates.swift": {
+        "expected": "1d100947b85d939117f689bce9a59ef954177dbc42edbd71b55f3f9e904226aa",
+        "current": "1d100947b85d939117f689bce9a59ef954177dbc42edbd71b55f3f9e904226aa",
+        "matches": true
+      },
+      "Tests/LiquidVaporTests/ContextEncodingTests.swift": {
+        "expected": "bacf7a00a77aa322d9bb32350be1eb105266b44417394c6d1da38c9d19fa08fc",
+        "current": "bacf7a00a77aa322d9bb32350be1eb105266b44417394c6d1da38c9d19fa08fc",
+        "matches": true
+      },
+      "Tests/LiquidVaporTests/CoreCompositionTests.swift": {
+        "expected": "eb1bf13eb103032929f9a3b6c0705b2cc687c59d139ebc9528eb6adb0246bc06",
+        "current": "eb1bf13eb103032929f9a3b6c0705b2cc687c59d139ebc9528eb6adb0246bc06",
+        "matches": true
+      },
+      "Tests/LiquidVaporTests/EncoderAdversarialTests.swift": {
+        "expected": "14a33e7677ffc456807102bc96f18047e6967ac237b1a561fc207281fb70808b",
+        "current": "14a33e7677ffc456807102bc96f18047e6967ac237b1a561fc207281fb70808b",
+        "matches": true
+      },
+      "Tests/LiquidVaporTests/TemplateAdversarialTests.swift": {
+        "expected": "97f81186ea6368c77d21fb5b43acc05b62cf803733e64c49acf7bd47cfdc9ecd",
+        "current": "97f81186ea6368c77d21fb5b43acc05b62cf803733e64c49acf7bd47cfdc9ecd",
+        "matches": true
+      },
+      "Tests/LiquidVaporTests/TemplatesTests.swift": {
+        "expected": "de307834a38266e1d9a3fa4361070b3db814e22d40060517cf9c1e05d51d4b61",
+        "current": "de307834a38266e1d9a3fa4361070b3db814e22d40060517cf9c1e05d51d4b61",
+        "matches": true
+      }
+    },
+    "rerun_in_O0_5": false
+  }
+}

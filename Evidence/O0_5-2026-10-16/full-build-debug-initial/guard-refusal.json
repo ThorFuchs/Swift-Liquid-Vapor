@@ -1,0 +1,40 @@
+{
+  "utc": "2026-10-16T01:06:18.739121+00:00",
+  "runner_argv": [
+    "Scripts/run_o0_5.py",
+    "--label",
+    "full-build-debug-initial",
+    "--profile",
+    "full-native-release-pm",
+    "--idle-wait-seconds",
+    "300",
+    "--timeout-seconds",
+    "1800",
+    "--swift",
+    "/Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift",
+    "--compiler",
+    "/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "--swiftpm-libraries",
+    "/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm",
+    "build",
+    "--disable-automatic-resolution",
+    "-c",
+    "debug",
+    "--jobs",
+    "4",
+    "-Xswiftc",
+    "-strict-concurrency=complete",
+    "-Xswiftc",
+    "-warnings-as-errors"
+  ],
+  "exit_code": 1,
+  "swiftpm_spawned": false,
+  "waited_seconds": 301.23,
+  "active": [
+    " 2860 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+    " 3065 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+    "87269 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build",
+    "93328 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+    "97773 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build"
+  ]
+}

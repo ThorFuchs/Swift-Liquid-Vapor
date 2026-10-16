@@ -1,0 +1,14 @@
+[
+  {
+    "utc": "2026-10-16T01:24:13.909719+00:00",
+    "elapsed_seconds": 0.01,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n39010 38994    00:01   0.0    256 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift\n",
+    "other_swiftpm": [
+      "36231 33053 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build",
+      "38974 38512 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build"
+    ],
+    "log_bytes": 0,
+    "seconds_since_output": 0.22,
+    "disk_free_bytes": 1798361088
+  }
+]

@@ -1,0 +1,64 @@
+[
+  {
+    "utc": "2026-10-16T00:58:51.861581+00:00",
+    "elapsed_seconds": 0.0,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87065 79698    00:00   0.0    800 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-package\n",
+    "other_swiftpm": [],
+    "log_bytes": 0,
+    "seconds_since_output": 0.14,
+    "disk_free_bytes": 6805925888
+  },
+  {
+    "utc": "2026-10-16T00:59:22.202145+00:00",
+    "elapsed_seconds": 30.34,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87065 79698    00:31   0.0  20176 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-package\n89122 87065    00:11   0.0  24880 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver\n89123 89122    00:10  13.2 198496 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n",
+    "other_swiftpm": [
+      "87155 87153 /Library/Developer/CommandLineTools/usr/bin/swift-test",
+      "87207 87157 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+      "87269 26311 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build"
+    ],
+    "log_bytes": 77753,
+    "seconds_since_output": 10.69,
+    "disk_free_bytes": 6458318848
+  },
+  {
+    "utc": "2026-10-16T00:59:51.974602+00:00",
+    "elapsed_seconds": 60.12,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87065 79698    01:01   1.1  26640 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-package\n91337 87065    00:01   0.0   4080 (git)\n",
+    "other_swiftpm": [
+      "87207 87157 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+      "87269 26311 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build"
+    ],
+    "log_bytes": 218467,
+    "seconds_since_output": 0.18,
+    "disk_free_bytes": 6263382016
+  },
+  {
+    "utc": "2026-10-16T01:00:22.345244+00:00",
+    "elapsed_seconds": 90.49,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87065 79698    01:31  11.1  27152 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-package\n93804 87065    00:00   0.0    976 (git)\n",
+    "other_swiftpm": [
+      "87207 87157 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+      "87269 26311 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build",
+      "92776 92259 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build",
+      "93328 93317 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+    ],
+    "log_bytes": 371855,
+    "seconds_since_output": 0.31,
+    "disk_free_bytes": 6158864384
+  },
+  {
+    "utc": "2026-10-16T01:00:52.867948+00:00",
+    "elapsed_seconds": 121.01,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87065 79698    02:01   2.7  27776 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-package\n96852 87065    00:00   4.3   3408 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\n",
+    "other_swiftpm": [
+      "87207 87157 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+      "87269 26311 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build",
+      "92776 92259 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build",
+      "93328 93317 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+    ],
+    "log_bytes": 614556,
+    "seconds_since_output": 0.43,
+    "disk_free_bytes": 5767643136
+  }
+]

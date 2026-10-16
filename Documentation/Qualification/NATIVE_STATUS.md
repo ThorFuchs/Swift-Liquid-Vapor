@@ -1,48 +1,40 @@
-# Native qualification — 2026-10-16
+# Native qualification — 2026-10-16, O0.5 return
 
-**PARTIAL. O0/O1 release certification is blocked.** No merge, publication or tag
-was performed. The new repository has a preserved seed commit and a dedicated
-`codex/o0-o1-native-qualification` branch; no remote was supplied or configured.
+**Full local native Debug/Release qualification PASS; maintainer review pending.**
+Both builds and complete 57-test / nine-suite runs exit 0 with strict Swift 6
+concurrency and root warnings as errors. The separate public example consumer
+builds using only LiquidVapor and Vapor imports. Native compiler object symbols
+and executed existential calls witness the actual ViewRenderer protocol. Real
+ServiceConfiguration, withApp, response bytes and localhost HTTP routes pass.
 
-The host has Apple Swift 6.4, Xcode 27.2 (27B5019j), macOS 27.0 arm64. The package
-deployment floor remains macOS 26.2. Native builds of the isolated core lane use
-the real Swift-Liquid 1.3.1 commit, not compatibility modules. The dated return
-packet records final per-command results and source hashes.
+Baseline `c594cd30527bb725a31662144df5efcf0e4aaea5` is preserved on the earlier
+branch. This wave is on `codex/o0-5-graph-native-vapor`, with no merge, adapter
+release tag, remote push or publication. Exact delivered source/parent identity
+is in the packet's SOURCE_AND_LOCK.json and Git bundle.
 
-The full graph stalled during resolution/graph processing. Exact revisions,
-a candidate transitive lockfile, exact-tag diagnostics at the same commits, and
-the alternate native build backend did not complete the recorded bounded
-attempts. A debug attempt reached its 240-second timeout; release and full test
-attempts reached 60-second timeouts before compilation. Earlier resolver
-attempts were explicitly interrupted. These are observed timeouts, not proof
-that the dependency requirements are unsatisfiable or of a particular SwiftPM bug.
+Normal resolution succeeds with the candidate removed. The genuine 31-pin root
+lock SHA-256 is `96607a33c9927fbc73932604c86343a667dd5c5aabb6783778f93566cc39394e`.
+All materialized revision states were independently audited; both frozen direct
+commits and their tracked sources remain unchanged. The selected package manager
+is installed Swift 6.4 release, with Xcode 27.2's actual compiler, SDK and supported
+manifest-library override. Xcode's bundled SwiftPM still has bounded unexplained
+noncompletion; no precise internal bug cause is claimed.
 
-`Package.resolved` contains a **candidate** graph whose 31 checkouts were
-materialized. It has not completed SwiftPM graph validation. The two direct
-revisions and release tags were checked against the actual fetched repositories.
-Both upstream working trees remain clean. See `Evidence/Native-2026-10-16/`.
+All four final native lanes have matching before/after shipping source/test/example
+snapshots and the same lock. The old accepted 39-test core Debug/Release/ASan/TSan
+receipts still match their unchanged eight core files. Full Vapor sanitizers are
+not executed. Source, fixture, log and compiler evidence are under
+Evidence/O0_5-2026-10-16; earlier failures are preserved under Evidence/Native-2026-10-16.
 
-Implemented corrections include terminal encoding failures, direct mutable
-container storage, exact UTF-8 duplicate indexing, checked Int128/UInt128,
-bounded active delegation and depth configuration, strict UTF-8 byte ingestion,
-finite template-name lengths, and cancellation after final output allocation.
-Date/Data/Decimal defaults and Liquid output semantics remain unchanged.
+Seventeen requests truly overlap inside a shared renderer/filter in both native
+in-memory and live socket tests. Sixteen succeed with disjoint exact bytes; one
+host error returns 500 without affecting them. Populated header/cookie/auth/session
+sentinels are absent from output. Raw and escaped Unicode bytes, 13 failure routes,
+early cancellation and cancellation after real Liquid output are qualified.
 
-The final native core Debug and Release lanes each passed 39 tests in five suites (exit 0); Release used complete strict concurrency and warnings as errors. Logs include matching final source SHA-256 snapshots.
-
-The isolated core suite exercises the encoder, immutable bundle and actual
-Liquid composition. It excludes LiquidVaporRenderer and Vapor entirely. Its
-success cannot certify ViewRenderer conformance, Application initialization,
-VaporTesting.withApp, HTTP response bytes or request isolation. Those fixtures
-are written and source-reviewed but remain unqualified.
-
-The initial AddressSanitizer recursion crash was reproduced and fixed by keeping the large scalar-cast frame outside recursive delegation. Final full AddressSanitizer and ThreadSanitizer core lanes each passed all 39 tests (exit 0) on the final source snapshot. The initial ThreadSanitizer attempt hit disk exhaustion; its incomplete evidence is retained separately.
-One terminal JSON record could not be written when the disk filled; its unknown
-exit status is labeled honestly. Logical quotas are tested; peak RSS, one shared
-conversion/render ledger, Linux, the macOS 26.2 runtime floor and remote CI remain
-unqualified.
-
-Source inspection confirms the pinned Vapor initializer/protocol/View/testing
-APIs. It does not substitute for their native compiler witnesses. The next wave
-should isolate the package graph stall, finish full native debug/release and
-HTTP qualification, and resolve the documented sanitizer/resource limitations.
+The canonical-equivalent partial-name dictionary limitation and final release
+policy remain explicitly deferred in ADR-004. Separate finite budgets do not
+establish one cumulative ledger or measured adapter peak RSS. Linux, remote CI and
+runtime verification at macOS 26.2 remain deferred; this host is macOS 27.0 arm64,
+Apple Swift 6.4 swiftlang-6.4.0.34.1, SDK 27.2. Read O0_5/STATUS.md,
+GRAPH_REPRO.md, VAPOR_HTTP_RESULTS.md and CAPABILITY_MATRIX.md for precise scope.

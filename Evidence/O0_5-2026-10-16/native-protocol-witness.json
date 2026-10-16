@@ -1,0 +1,35 @@
+{
+  "qualification": "Symbols from the actual compiled Release adapter object, in addition to executed existential-render tests",
+  "object_path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/out/Intermediates.noindex/Swift-Liquid-Vapor.build/Release/LiquidVapor-t.build/Objects-normal/arm64/LiquidVaporRenderer.o",
+  "object_sha256": "88b758e038dfcb352bcea976875aa29bf87c90d2a96a2937fef5dff78c39a3d4",
+  "commands": [
+    {
+      "argv": [
+        "nm",
+        "-g",
+        "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/out/Intermediates.noindex/Swift-Liquid-Vapor.build/Release/LiquidVapor-t.build/Objects-normal/arm64/LiquidVaporRenderer.o"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-demangle"
+      ],
+      "stdin": "nm stdout",
+      "exit_code": 0
+    }
+  ],
+  "symbols": [
+    "0000000000000538 T LiquidVapor.LiquidVaporRenderer.renderLiquid(_: Swift.String, context: Liquid.LiquidObject) async throws -> Vapor.View",
+    "0000000000001ee0 S async function pointer to LiquidVapor.LiquidVaporRenderer.renderLiquid(_: Swift.String, context: Liquid.LiquidObject) async throws -> Vapor.View",
+    "0000000000001ee8 S protocol conformance descriptor for LiquidVapor.LiquidVaporRenderer : Vapor.ViewRenderer in LiquidVapor",
+    "0000000000001fb8 S protocol witness table for LiquidVapor.LiquidVaporRenderer : Vapor.ViewRenderer in LiquidVapor",
+    "0000000000000780 T protocol witness for Vapor.ViewRenderer.for(Vapor.Request) -> Vapor.ViewRenderer in conformance LiquidVapor.LiquidVaporRenderer : Vapor.ViewRenderer in LiquidVapor",
+    "00000000000007b0 T protocol witness for Vapor.ViewRenderer.render<A where A1: Swift.Encodable>(Swift.String, A1) async throws -> Vapor.View in conformance LiquidVapor.LiquidVaporRenderer : Vapor.ViewRenderer in LiquidVapor",
+    "0000000000001ef8 S async function pointer to protocol witness for Vapor.ViewRenderer.render<A where A1: Swift.Encodable>(Swift.String, A1) async throws -> Vapor.View in conformance LiquidVapor.LiquidVaporRenderer : Vapor.ViewRenderer in LiquidVapor",
+    "0000000000000168 T LiquidVapor.LiquidVaporRenderer.for(Vapor.Request) -> Vapor.ViewRenderer",
+    "0000000000000240 T LiquidVapor.LiquidVaporRenderer.render<A where A: Swift.Encodable>(Swift.String, A) async throws -> Vapor.View",
+    "0000000000001ed8 S async function pointer to LiquidVapor.LiquidVaporRenderer.render<A where A: Swift.Encodable>(Swift.String, A) async throws -> Vapor.View"
+  ],
+  "capture_stage": "After full-build-release-accepted completed and before the Release test-mode rebuild; object bytes were hashed at capture time"
+}

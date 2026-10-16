@@ -1,0 +1,130 @@
+[
+  {
+    "utc": "2026-10-16T00:12:38.774159+00:00",
+    "elapsed_seconds": 0.02,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87290 87000    00:01   3.6   3264 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package\n",
+    "log_bytes": 0,
+    "seconds_since_output": 0.31,
+    "disk_free_bytes": 1277960192
+  },
+  {
+    "utc": "2026-10-16T00:13:09.203060+00:00",
+    "elapsed_seconds": 30.45,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87290 87000    00:31   0.0  24720 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package\n87615 87290    00:13   0.0   5936 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n87627 87290    00:13   0.0      0 <defunct>\n87628 87290    00:13   0.0      0 <defunct>\n87633 87290    00:13   0.0   3376 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n87639 87615    00:13   0.0   2416 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n87641 87633    00:13   0.0   2416 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n87646 87639    00:13   0.4   5952 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n87647 87641    00:13   1.0   5920 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n87690 87633    00:12   1.9  10336 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n87754 87290    00:11   0.0   4464 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n87755 87754    00:10   0.0   2416 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n87756 87755    00:10   0.0   6688 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n87764 87615    00:10   1.0   7296 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n87800 87754    00:06   0.0   4352 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n87879 87290    00:05   0.0   4352 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n87887 87290    00:05   0.0   4480 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n87888 87879    00:05   0.0   2416 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n87889 87888    00:05   0.2   6816 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n87890 87887    00:05   0.0   2416 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n87891 87890    00:05   0.4   7104 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n87906 87879    00:02   0.6   5648 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n87907 87887    00:02   1.5   7216 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n",
+    "log_bytes": 30391,
+    "seconds_since_output": 1.06,
+    "disk_free_bytes": 1118601216
+  },
+  {
+    "utc": "2026-10-16T00:13:39.336541+00:00",
+    "elapsed_seconds": 60.58,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87290 87000    01:01   0.0  27152 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package\n87615 87290    00:43   0.0   3344 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n87627 87290    00:43   0.0      0 <defunct>\n87628 87290    00:43   0.0      0 <defunct>\n87639 87615    00:43   0.0   2416 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n87646 87639    00:43   0.9   5696 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n87764 87615    00:40   2.3  12192 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n87879 87290    00:35   0.0   4256 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n87888 87879    00:35   0.0   2416 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n87889 87888    00:35   0.6   6864 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n87906 87879    00:32   1.2   9264 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n88566 87290    00:08   0.0   5280 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n88596 88566    00:07   0.0   3056 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n88605 88596    00:07   0.1   7824 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n88616 87290    00:07   0.0   5104 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n88625 88616    00:07   0.0   2912 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n88628 88625    00:07   0.0   7808 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n88664 87290    00:07   0.1   4368 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n88666 88664    00:07   0.0   2416 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n88667 88666    00:07   0.1   7472 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n89105 88566    00:01   0.6   5232 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n",
+    "log_bytes": 44028,
+    "seconds_since_output": 1.07,
+    "disk_free_bytes": 744288256
+  },
+  {
+    "utc": "2026-10-16T00:14:09.582521+00:00",
+    "elapsed_seconds": 90.83,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87290 87000    01:31   0.0  27712 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package\n88616 87290    00:37   0.0   4128 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n88625 88616    00:37   0.0   2912 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n88628 88625    00:37   0.0   6944 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n88664 87290    00:37   0.0   4224 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n88666 88664    00:37   0.0   2416 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n88667 88666    00:37   0.0   6768 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n89116 88616    00:30   0.1   6864 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n89126 88664    00:27   0.0   7184 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n89405 87290    00:23   0.0   4512 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n89409 89405    00:23   0.0   2416 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n89413 89409    00:23   0.1   6336 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n89574 89405    00:18   0.4  10304 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n89787 87290    00:14   0.0   5776 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n89794 89787    00:14   0.0   4048 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n89798 89794    00:14   0.0   8432 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n90013 87290    00:09   0.0   5584 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n90022 87290    00:09   0.0   5760 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n90030 87290    00:09   0.0   6160 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n90031 90013    00:09   0.0   4048 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n90032 90031    00:09   0.0   8768 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n90034 90022    00:09   0.0   4048 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n90035 90034    00:09   0.0   8784 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n90036 90030    00:09   0.0   4128 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n90037 90036    00:09   0.0   8976 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n90052 89787    00:08   2.0   5776 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n90143 90013    00:04   0.0   5728 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n90156 90022    00:02   0.0   5072 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n",
+    "log_bytes": 52476,
+    "seconds_since_output": 2.25,
+    "disk_free_bytes": 627896320
+  },
+  {
+    "utc": "2026-10-16T00:14:39.001434+00:00",
+    "elapsed_seconds": 120.24,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87290 87000    02:01   0.0  21968 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package\n88664 87290    01:07   0.1   3344 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n88666 88664    01:07   0.0   2416 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n88667 88666    01:07   1.4   5248 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n89126 88664    00:57   3.2   9616 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n89787 87290    00:44   0.1   3344 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n89794 89787    00:44   0.0   2416 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n89798 89794    00:44   1.6   5392 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n90052 89787    00:38  11.7   6832 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n",
+    "log_bytes": 56363,
+    "seconds_since_output": 16.36,
+    "disk_free_bytes": 462233600
+  },
+  {
+    "utc": "2026-10-16T00:15:10.099671+00:00",
+    "elapsed_seconds": 151.34,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87290 87000    02:32   0.6  23552 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package\n92477 87290    00:09   0.0      0 <defunct>\n92478 87290    00:09   0.3   4048 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n92480 92478    00:09   0.0   2416 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n92482 92480    00:09   2.0   7008 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n92495 92478    00:07  15.0   6304 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n",
+    "log_bytes": 67236,
+    "seconds_since_output": 5.61,
+    "disk_free_bytes": 298254336
+  },
+  {
+    "utc": "2026-10-16T00:15:39.407451+00:00",
+    "elapsed_seconds": 180.65,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87290 87000    03:01   0.9  28048 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package\n93988 87290    00:00   2.6   7424 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver\n",
+    "log_bytes": 203262,
+    "seconds_since_output": 0.27,
+    "disk_free_bytes": 1190580224
+  },
+  {
+    "utc": "2026-10-16T00:16:08.895473+00:00",
+    "elapsed_seconds": 210.14,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87290 87000    03:30  90.1  23552 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package\n",
+    "log_bytes": 266804,
+    "seconds_since_output": 20.24,
+    "disk_free_bytes": 1504342016
+  },
+  {
+    "utc": "2026-10-16T00:16:39.462164+00:00",
+    "elapsed_seconds": 240.7,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87290 87000    04:01  22.5  16992 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package\n",
+    "log_bytes": 266804,
+    "seconds_since_output": 50.82,
+    "disk_free_bytes": 1378942976
+  },
+  {
+    "utc": "2026-10-16T00:17:09.760440+00:00",
+    "elapsed_seconds": 271.0,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87290 87000    04:31   7.3  16976 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package\n",
+    "log_bytes": 266804,
+    "seconds_since_output": 81.16,
+    "disk_free_bytes": 1132830720
+  },
+  {
+    "utc": "2026-10-16T00:17:39.236763+00:00",
+    "elapsed_seconds": 300.48,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87290 87000    05:01  67.5  16864 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package\n",
+    "log_bytes": 266804,
+    "seconds_since_output": 110.62,
+    "disk_free_bytes": 920694784
+  },
+  {
+    "utc": "2026-10-16T00:18:09.345762+00:00",
+    "elapsed_seconds": 330.59,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87290 87000    05:31  12.9  16864 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package\n",
+    "log_bytes": 266804,
+    "seconds_since_output": 140.78,
+    "disk_free_bytes": 794992640
+  },
+  {
+    "utc": "2026-10-16T00:18:39.010518+00:00",
+    "elapsed_seconds": 360.25,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87290 87000    06:01  85.3  16880 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package\n",
+    "log_bytes": 266804,
+    "seconds_since_output": 170.39,
+    "disk_free_bytes": 667254784
+  },
+  {
+    "utc": "2026-10-16T00:19:09.577197+00:00",
+    "elapsed_seconds": 390.82,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87290 87000    06:32  23.4  16848 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package\n",
+    "log_bytes": 266804,
+    "seconds_since_output": 201.64,
+    "disk_free_bytes": 576471040
+  },
+  {
+    "utc": "2026-10-16T00:19:38.894480+00:00",
+    "elapsed_seconds": 420.14,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87290 87000    07:01  23.2  15968 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package\n",
+    "log_bytes": 266804,
+    "seconds_since_output": 230.45,
+    "disk_free_bytes": 1300402176
+  },
+  {
+    "utc": "2026-10-16T00:20:09.612747+00:00",
+    "elapsed_seconds": 450.85,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n87290 87000    07:33  35.0  15952 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package\n",
+    "log_bytes": 266804,
+    "seconds_since_output": 263.11,
+    "disk_free_bytes": 1226776576
+  }
+]

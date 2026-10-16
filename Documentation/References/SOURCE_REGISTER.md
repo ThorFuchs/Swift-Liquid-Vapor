@@ -20,8 +20,10 @@ Reviewed files: `Package.swift` (tools 6.4, macOS 26.2), `Sources/Vapor/View/Vie
 
 ## Leaf precedent (research only)
 
-`vapor/leaf` current released 4.5.2 and `vapor/leaf-kit` 1.14.3 remain Vapor 4-generation packages; they are architecture references for pluggable template sources, compiled caches, Encodable contexts and contextual safety. Do **not** directly copy their Vapor-4 `app.views.use` or `req.view` APIs into the Vapor 5 adapter. Their parser/template language is distinct from Shopify Liquid and is not included as a dependency.
+Bootstrap research referenced `vapor/leaf` 4.5.2 and `vapor/leaf-kit` 1.14.3 as Vapor 4-generation packages; they are architecture references for pluggable template sources, compiled caches, Encodable contexts and contextual safety. Do **not** directly copy their Vapor-4 `app.views.use` or `req.view` APIs into the Vapor 5 adapter. Their parser/template language is distinct from Shopify Liquid and is not included as a dependency.
 
 ## Local validation evidence
 
-Swift 6.2.1 Linux compiler; `swiftc -frontend -parse` source/test syntax; signature-compatible `Liquid` and `Vapor` modules used to typecheck the source/Swift Testing tests and execute a smoke test for the bounded `Encodable` bridge. This is not a real upstream dependency build, complete semantically equivalent shim, or performance qualification. See `Evidence/`.
+Historical seed: Swift 6.2.1 Linux compiler; `swiftc -frontend -parse` source/test syntax; signature-compatible `Liquid` and `Vapor` modules used to typecheck the source/Swift Testing tests and execute a smoke test for the bounded `Encodable` bridge. This is not a real upstream dependency build, complete semantically equivalent shim, or performance qualification. See `Evidence/`.
+
+O0.5 native evidence: exact pinned dependencies, successful normal root resolution, actual compiler protocol witnesses, full Swift 6.4 Debug/Release builds and 57/57 tests in nine suites each, independent public consumer, and in-memory/live HTTP fixtures. See `Documentation/Qualification/O0_5/STATUS.md` and `Evidence/O0_5-2026-10-16/FINAL_NATIVE_VERIFICATION.json`. The selected toolchain and the remaining limits are explicit; historical shims are not used as qualification.

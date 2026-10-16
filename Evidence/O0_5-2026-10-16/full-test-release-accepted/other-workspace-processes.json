@@ -1,0 +1,8 @@
+{
+  "utc": "2026-10-16T01:38:40.421005+00:00",
+  "guard_scope": "workspace",
+  "other_swiftpm": [
+    "75295 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+  ],
+  "other_paths_omitted": true
+}

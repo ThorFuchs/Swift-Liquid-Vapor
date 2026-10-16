@@ -2,7 +2,7 @@
 
 **Vapor 5 integration for the dependency-free Swift-Liquid template engine.**
 
-> **Qualification partial · 2026-10-16.** Native Swift 6.4 tests of the encoder, template bundle and real pinned Liquid composition pass in the isolated core lane. Full Vapor package resolution/build has stalled before compilation; the actual Vapor protocol witness and HTTP tests remain unqualified. `Package.resolved` is a materialized candidate, not a certified dependency graph. See `Documentation/Qualification/NATIVE_STATUS.md` and the dated return packet.
+> **Native qualification · 2026-10-16.** Full Swift 6.4 Debug and Release builds pass, with 57/57 tests in nine suites in each mode, actual Vapor witnesses, live HTTP/request isolation and an independent public consumer. Resolution requires the documented package-manager/compiler/SDK/library selection on this host. `Package.resolved` is genuine resolver output. Partial-name release policy and publication remain maintainer decisions. See `Documentation/Qualification/O0_5/STATUS.md`.
 
 This is a **standalone Git repository and a standalone SwiftPM package**, with one library product, `LiquidVapor`. Neither Swift-Liquid nor Vapor needs to depend on this package. It brings no additional JSON library or second Liquid language implementation.
 
@@ -37,7 +37,6 @@ Swift-Liquid                      vapor/vapor (Vapor 5 beta)
 ## Developer usage — Vapor 5
 
 ```swift
-import Liquid
 import LiquidVapor
 import Vapor
 
@@ -71,29 +70,33 @@ Pin snapshot revisions in `Package.swift` (also recorded in `Documentation/Refer
 - Vapor **5.0.0-beta.4**, commit `88754c79b3bb298e2ff2765b092691aae8c757b1`.
 - Tools **Swift 6.4**; Vapor 5 declares a **macOS 26.2** minimum; Linux requires a separately qualified toolchain.
 
+The exact native tool selection and bounded reproduction commands are documented
+in `Documentation/Qualification/O0_5/TOOLCHAIN_SELECTION.md` and the return's
+`TOOLCHAIN_AND_COMMANDS.json`. Setting only DEVELOPER_DIR did not unblock the
+bundled Xcode package manager. The qualified selection uses installed SwiftPM 6.4
+release with Xcode's real compiler, SDK and manifest/plugin libraries, retaining
+SDK validation and sandboxing. Do not infer support for every Swift 6.4 binary.
+
 ```sh
-swift --version
-swift package resolve
-swift build -c debug
-swift test -c debug
-swift test -c release
 python3 Scripts/verify_bootstrap.py
 ```
 
-The original seed was checked with Swift 6.2.1 compatibility shims. The native qualification host has Swift 6.4 and Xcode 27.2. Use `env -u SDKROOT DEVELOPER_DIR=/Applications/Xcode-beta.app/Contents/Developer` on this host to select the matching SDK. Never infer actual Vapor compatibility from the isolated core lane or the historical shims.
+Historical Swift 6.2.1 shim evidence and the earlier partial native return remain
+separate from the successful O0.5 native logs. Full Vapor sanitizers, other runtime
+platforms and a unified allocation ledger remain unqualified.
 
 ## Status / roadmap
 
-| Layer | Bootstrap status | Production gate |
+| Layer | Observed qualification | Remaining gate |
 |---|---|---|
-| Package manifest and pins | Written | O0 native resolve |
-| Vapor 5 `ViewRenderer` adaptation | Implemented as source | O0 native protocol conformance |
-| Immutable named templates | Native core tested | Full-package and platform qualification |
-| Checked `Encodable` bridge | Native core tested | Full-package and platform qualification |
-| Request-scope isolation | Designed (`for` returns immutable self) | O1 concurrent route tests |
-| Async loaders and shared caches | Not implemented | O2 optional design |
-| Application shortcuts / stable Vapor releases | Not implemented | Release qualification |
-| HTTP streaming output | Not implemented | Separate performance lane |
+| Manifest and pins | Genuine 31-pin resolution and native builds | Deliberate upgrade gate |
+| Vapor 5 ViewRenderer | Native Debug/Release compile and runtime witnesses | Maintainer acceptance |
+| Immutable templates | Full native tests | Deferred partial-name release policy |
+| Checked Encodable bridge | Original core and full native tests | Cumulative accounting / measured retention |
+| Request isolation | 16 successes + one failure, barrier overlap 17 in memory and over TCP | No implicit request projection |
+| Loaders / caches | Not implemented | Separate authorized wave |
+| Stable Vapor releases / other platforms | Not qualified beyond exact beta/host | Separate native qualification |
+| HTTP streaming | Not implemented | Separate API and failure contract |
 
 **Start Codex with `AGENTS.md` and `CODEX_KICKOFF.md`.** They define the exact first implementation gates and the return package expected by the control tower.
 
@@ -107,7 +110,7 @@ The original seed was checked with Swift 6.2.1 compatibility shims. The native q
 - `Documentation/References`: upstream pins and source-API references.
 - `Examples`: reference application snippet.
 - `Scripts`: packet integrity and static dependency audit.
-- `Evidence`: checks actually executed in the control-tower environment (not fabricated native qualification).
+- `Evidence`: executed native O0.5 receipts and separately labeled historical evidence.
 
 ## License
 

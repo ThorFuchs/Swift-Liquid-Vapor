@@ -1,0 +1,166 @@
+{
+  "utc": "2026-10-16T01:55:11.177742+00:00",
+  "receipts": [
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/collections-conditional-default-attempt2/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/collections-conditional-release-pm/resolve-command.json",
+      "exit_code": 1,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/collections-default-control-attempt2/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/collections-explicit-equivalent-attempt2/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/collections-release-compatible/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/collections-url-spelling/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/collections-url-spelling-control/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/full-build-debug-accepted/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/full-build-debug-final/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/full-build-debug-native/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/full-build-debug-qualified/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/full-build-release-accepted/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/full-test-debug-accepted/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/full-test-debug-final/resolve-command.json",
+      "exit_code": 1,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/full-test-debug-foundation/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/full-test-debug-qualified/resolve-command.json",
+      "exit_code": 1,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/full-test-release-accepted/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/graph-matrix/combined/logs/resolve-command.json",
+      "exit_code": 124,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/graph-matrix/liquid-only/logs/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/graph-matrix/vapor-only/logs/resolve-command.json",
+      "exit_code": 124,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/original-root-compatible-resolve/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/original-root-dump/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/original-root-normal-resolve/resolve-command.json",
+      "exit_code": 124,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/public-consumer-debug/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/trait-explicit-equivalent-correct-driver/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/trait-explicit-equivalent-xcode/resolve-command.json",
+      "exit_code": 1,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/trait-mixed-default-correct-driver/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/trait-mixed-default-xcode/resolve-command.json",
+      "exit_code": 1,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/trait-single-edge-correct-driver/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/trait-single-edge-xcode/resolve-command.json",
+      "exit_code": 1,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/vapor-release-compatible/resolve-command.json",
+      "exit_code": 0,
+      "log_sha256": "MATCH"
+    },
+    {
+      "receipt": "Evidence/O0_5-2026-10-16/vapor-release-pm/resolve-command.json",
+      "exit_code": 1,
+      "log_sha256": "MATCH"
+    }
+  ],
+  "all_log_hashes_match": true
+}

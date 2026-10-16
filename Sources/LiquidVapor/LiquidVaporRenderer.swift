@@ -30,10 +30,7 @@ public struct LiquidVaporRenderer: ViewRenderer, Sendable {
         let parsed = try templates.template(named: name)
         let values = try encoder.encode(context)
         let output = try await engine.render(parsed, context: values, templates: templates.compiled)
-        try Task.checkCancellation()
-        let data = Data(output.utf8)
-        try Task.checkCancellation()
-        return View(data: data)
+        return try Self.finalizeView(output)
     }
 
     /// Optional API for applications that already construct a typed LiquidObject.
@@ -42,6 +39,11 @@ public struct LiquidVaporRenderer: ViewRenderer, Sendable {
         try Task.checkCancellation()
         let parsed = try templates.template(named: name)
         let output = try await engine.render(parsed, context: context, templates: templates.compiled)
+        return try Self.finalizeView(output)
+    }
+
+    /// Both entry points publish through the same checked String-to-View boundary.
+    static func finalizeView(_ output: String) throws -> View {
         try Task.checkCancellation()
         let data = Data(output.utf8)
         try Task.checkCancellation()

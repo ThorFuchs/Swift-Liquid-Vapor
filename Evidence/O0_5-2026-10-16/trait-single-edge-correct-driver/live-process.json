@@ -1,0 +1,25 @@
+{
+  "pid": 31145,
+  "argv": [
+    "/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "package",
+    "--package-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/single-edge",
+    "--scratch-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-single-edge-correct-driver/scratch",
+    "--cache-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-single-edge-correct-driver/cache",
+    "--config-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-single-edge-correct-driver/configuration",
+    "--security-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-single-edge-correct-driver/security",
+    "--manifest-cache",
+    "local",
+    "--very-verbose",
+    "resolve"
+  ],
+  "started_utc": "2026-10-16T00:36:01.214648+00:00",
+  "elapsed_seconds": 5.1,
+  "log_bytes": 43766,
+  "last_activity_seconds_ago": 0.0
+}

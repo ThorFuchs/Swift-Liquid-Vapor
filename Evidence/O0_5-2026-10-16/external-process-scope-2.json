@@ -1,0 +1,14 @@
+{
+  "utc": "2026-10-16T00:38:11.376098+00:00",
+  "processes": [
+    {
+      "pid": 36639,
+      "ppid": 36631,
+      "binary": "/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package",
+      "cwd_inside_adapter_workspace": true,
+      "cwd_observed": true,
+      "other_project_paths_omitted": true
+    }
+  ],
+  "interpretation": "PID 36639 matches original-root-normal-resolve/live-process.json; this observation contains our own resolver, not another job"
+}

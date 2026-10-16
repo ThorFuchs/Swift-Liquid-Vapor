@@ -1,0 +1,18 @@
+[
+  {
+    "path": "/Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain",
+    "real_path": "/Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain",
+    "swift_package_exists": true,
+    "compiler_version": "Apple Swift version 6.4 (swift-6.4-RELEASE)\nTarget: arm64-apple-macosx27.0.0\n",
+    "compiler_version_exit": 0,
+    "swift_package_sha256": "dcfa941b8ffec3aa150e016db96581b6856c69c0ba8a8d843f4bc8224bd238a3"
+  },
+  {
+    "path": "/Users/thorfuchs/Library/Developer/Toolchains/swift-latest.xctoolchain",
+    "real_path": "/Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain",
+    "swift_package_exists": true,
+    "compiler_version": "Apple Swift version 6.4 (swift-6.4-RELEASE)\nTarget: arm64-apple-macosx27.0.0\n",
+    "compiler_version_exit": 0,
+    "swift_package_sha256": "dcfa941b8ffec3aa150e016db96581b6856c69c0ba8a8d843f4bc8224bd238a3"
+  }
+]

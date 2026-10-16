@@ -1,0 +1,53 @@
+{
+  "purpose": "exact source edges motivating the two-dependency probe; no vendored implementation",
+  "edges": [
+    {
+      "identity": "swift-collections",
+      "version": "1.6.0",
+      "revision": "a0cb0954ecb21e4e31b0070e6ed5674e8556685a",
+      "manifest_sha256": "a4853db28f2e773357b41a14a0f0eda28e9de75e3d0ffdaaa04f222b7566693d",
+      "relevant_lines": [
+        {
+          "line": 18,
+          "text": "  .default("
+        },
+        {
+          "line": 20,
+          "text": "//      \"UnstableContainersPreview\","
+        },
+        {
+          "line": 25,
+          "text": "    name: \"UnstableContainersPreview\","
+        }
+      ]
+    },
+    {
+      "identity": "swift-async-algorithms",
+      "version": "1.1.5",
+      "revision": "3da39bbc4e687d4192af7c9cf4eab805745a0b9c",
+      "manifest_sha256": "7786053e88d2fe8b696227c79139fc5393c0cca47c8c7c4c628ff1e1ea71e530",
+      "relevant_lines": [
+        {
+          "line": 42,
+          "text": "    .default("
+        },
+        {
+          "line": 44,
+          "text": "        //        \"UnstableAsyncStreaming\""
+        },
+        {
+          "line": 48,
+          "text": "      name: \"UnstableAsyncStreaming\","
+        },
+        {
+          "line": 167,
+          "text": "      url: \"https://github.com/apple/swift-collections.git\","
+        },
+        {
+          "line": 169,
+          "text": "      traits: [.trait(name: \"UnstableContainersPreview\", condition: .when(traits: [\"UnstableAsyncStreaming\"]))]"
+        }
+      ]
+    }
+  ]
+}

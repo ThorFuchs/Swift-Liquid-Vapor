@@ -1,0 +1,42 @@
+{
+  "argv": [
+    "/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "package",
+    "--package-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor",
+    "--scratch-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/original-root-xcode/scratch",
+    "--cache-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/original-root-xcode/cache",
+    "--config-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/original-root-xcode/configuration",
+    "--security-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/original-root-xcode/security",
+    "--manifest-cache",
+    "local",
+    "dump-package"
+  ],
+  "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor",
+  "started_utc": "2026-10-16T00:38:06.078597+00:00",
+  "ended_utc": "2026-10-16T00:38:08.141672+00:00",
+  "pid": 36551,
+  "exit_code": 0,
+  "child_returncode": 0,
+  "timed_out": false,
+  "timeout_seconds": 90,
+  "elapsed_seconds": 2.06,
+  "stdout_stderr": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/Evidence/O0_5-2026-10-16/original-root-dump/resolve.log",
+  "log_sha256": "e0a9ba0b49d155ea7a677bcd531ce8fd7ca2e55732f087556942edfc442f8cf9",
+  "disk_before": {
+    "total": 994662584320,
+    "used": 988740141056,
+    "free": 5922443264
+  },
+  "disk_after": {
+    "total": 994662584320,
+    "used": 988743299072,
+    "free": 5919285248
+  },
+  "samples": [],
+  "last_output": "{\n  \"cLanguageStandard\" : null,\n  \"cxxLanguageStandard\" : null,\n  \"defaultLocalization\" : null,\n  \"dependencies\" : [\n    {\n      \"sourceControl\" : [\n        {\n          \"identity\" : \"swift-liquid\",\n          \"location\" : {\n            \"remote\" : [\n              {\n                \"urlString\" : \"https://github.com/ThorFuchs/Swift-Liquid.git\"\n              }\n            ]\n          },\n          \"productFilter\" : null,\n          \"requirement\" : {\n            \"revision\" : [\n              \"fb81cf4ff01f1bf098ceb5fff65638b1271294e0\"\n            ]\n          },\n          \"traits\" : [\n            {\n              \"name\" : \"default\"\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"sourceControl\" : [\n        {\n          \"identity\" : \"vapor\",\n          \"location\" : {\n            \"remote\" : [\n              {\n                \"urlString\" : \"https://github.com/vapor/vapor.git\"\n              }\n            ]\n          },\n          \"productFilter\" : null,\n          \"requirement\" : {\n            \"revision\" : [\n              \"88754c79b3bb298e2ff2765b092691aae8c757b1\"\n            ]\n          },\n          \"traits\" : [\n            {\n              \"name\" : \"default\"\n            }\n          ]\n        }\n      ]\n    }\n  ],\n  \"name\" : \"Swift-Liquid-Vapor\",\n  \"packageKind\" : {\n    \"root\" : [\n      \"/Users/thorfuchs/Projects/Swift-Liquid-Vapor\"\n    ]\n  },\n  \"pkgConfig\" : null,\n  \"platforms\" : [\n    {\n      \"options\" : [\n\n      ],\n      \"platformName\" : \"macos\",\n      \"version\" : \"26.2\"\n    }\n  ],\n  \"products\" : [\n    {\n      \"name\" : \"LiquidVapor\",\n      \"settings\" : [\n\n      ],\n      \"targets\" : [\n        \"LiquidVapor\"\n      ],\n      \"type\" : {\n        \"library\" : [\n          \"automatic\"\n        ]\n      }\n    }\n  ],\n  \"providers\" : null,\n  \"swiftLanguageVersions\" : [\n    \"6\"\n  ],\n  \"targets\" : [\n    {\n      \"dependencies\" : [\n        {\n          \"product\" : [\n            \"Liquid\",\n            \"Swift-Liquid\",\n            null,\n            null\n          ]\n        },\n        {\n          \"product\" : [\n            \"Vapor\",\n            \"vapor\",\n            null,\n            null\n          ]\n        }\n      ],\n      \"exclude\" : [\n\n      ],\n      \"name\" : \"LiquidVapor\",\n      \"packageAccess\" : true,\n      \"resources\" : [\n\n      ],\n      \"settings\" : [\n\n      ],\n      \"type\" : \"regular\"\n    },\n    {\n      \"dependencies\" : [\n        {\n          \"byName\" : [\n            \"LiquidVapor\",\n            null\n          ]\n        },\n        {\n          \"product\" : [\n            \"Liquid\",\n            \"Swift-Liquid\",\n            null,\n            null\n          ]\n        },\n        {\n          \"product\" : [\n            \"Vapor\",\n            \"vapor\",\n            null,\n            null\n          ]\n        },\n        {\n          \"product\" : [\n            \"VaporTesting\",\n            \"vapor\",\n            null,\n            null\n          ]\n        }\n      ],\n      \"exclude\" : [\n\n      ],\n      \"name\" : \"LiquidVaporTests\",\n      \"packageAccess\" : true,\n      \"resources\" : [\n        {\n          \"path\" : \"Fixtures\",\n          \"rule\" : {\n            \"copy\" : {\n\n            }\n          }\n        }\n      ],\n      \"settings\" : [\n\n      ],\n      \"type\" : \"test\"\n    }\n  ],\n  \"toolsVersion\" : {\n    \"_version\" : \"6.4.0\"\n  },\n  \"traits\" : [\n\n  ]\n}\n"
+}

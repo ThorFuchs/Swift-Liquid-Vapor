@@ -1,0 +1,132 @@
+{
+  "format": "Swift-Liquid-Vapor-O0.5-Cases/1",
+  "kind": "acceptance plan, NOT executed results",
+  "cases": [
+    {
+      "id": "G001",
+      "domain": "graph",
+      "expected": "Native toolchain compiler/SDK/cache correctly selected; no process collisions",
+      "requiredEvidence": "environment snapshot",
+      "status": "NOT_EXECUTED_IN_THIS_PACKET"
+    },
+    {
+      "id": "G002",
+      "domain": "graph",
+      "expected": "Liquid-only exact pinned graph resolves and builds independently",
+      "requiredEvidence": "successful resolve/build stdout+exit",
+      "status": "NOT_EXECUTED_IN_THIS_PACKET"
+    },
+    {
+      "id": "G003",
+      "domain": "graph",
+      "expected": "Vapor-only exact pinned graph resolves; failing result minimized objectively",
+      "requiredEvidence": "resolved pins+CPU sample or specific failure",
+      "status": "NOT_EXECUTED_IN_THIS_PACKET"
+    },
+    {
+      "id": "G004",
+      "domain": "graph",
+      "expected": "Combined independent graph resolves without invented lock status",
+      "requiredEvidence": "resolved pins+manifest trace",
+      "status": "NOT_EXECUTED_IN_THIS_PACKET"
+    },
+    {
+      "id": "G005",
+      "domain": "graph",
+      "expected": "Actual original adapter manifest resolves and builds Debug/Release",
+      "requiredEvidence": "compiler witness and full build logs",
+      "status": "NOT_EXECUTED_IN_THIS_PACKET"
+    },
+    {
+      "id": "V001",
+      "domain": "vapor",
+      "expected": "Actual ViewRenderer protocol witness compiles",
+      "requiredEvidence": "compiler success against pinned Vapor",
+      "status": "NOT_EXECUTED_IN_THIS_PACKET"
+    },
+    {
+      "id": "V002",
+      "domain": "vapor",
+      "expected": "Vapor withApp and ServiceConfiguration rendering HTTP 200 exact HTML bytes",
+      "requiredEvidence": "VaporTesting HTTP receipt",
+      "status": "NOT_EXECUTED_IN_THIS_PACKET"
+    },
+    {
+      "id": "V003",
+      "domain": "vapor",
+      "expected": "Raw HTML output remains raw and explicit escape produces expected HTML",
+      "requiredEvidence": "HTTP and core comparison",
+      "status": "NOT_EXECUTED_IN_THIS_PACKET"
+    },
+    {
+      "id": "V004",
+      "domain": "vapor",
+      "expected": "16 overlapping HTTP requests remain isolated and preserve response bytes",
+      "requiredEvidence": "barrier-based concurrent Vapor tests",
+      "status": "NOT_EXECUTED_IN_THIS_PACKET"
+    },
+    {
+      "id": "V005",
+      "domain": "vapor",
+      "expected": "No automatic cookies headers authorization or request context exposure",
+      "requiredEvidence": "request fixtures with secret sentinels",
+      "status": "NOT_EXECUTED_IN_THIS_PACKET"
+    },
+    {
+      "id": "V006",
+      "domain": "vapor",
+      "expected": "Missing/invalid templates, model overflow and failed filters never return View",
+      "requiredEvidence": "typed error and HTTP status receipt",
+      "status": "NOT_EXECUTED_IN_THIS_PACKET"
+    },
+    {
+      "id": "V007",
+      "domain": "vapor",
+      "expected": "Cancellation inside filtering/after output copy never returns completed View",
+      "requiredEvidence": "CancellationError and no success",
+      "status": "NOT_EXECUTED_IN_THIS_PACKET"
+    },
+    {
+      "id": "V008",
+      "domain": "vapor",
+      "expected": "Compiled public example needs only LiquidVapor/Vapor imports",
+      "requiredEvidence": "independent consumer compiler receipt",
+      "status": "NOT_EXECUTED_IN_THIS_PACKET"
+    },
+    {
+      "id": "Q001",
+      "domain": "quality",
+      "expected": "Core 39-test Debug/Release/ASan/TSan regression remains green",
+      "requiredEvidence": "original source-matched results plus rerun",
+      "status": "NOT_EXECUTED_IN_THIS_PACKET"
+    },
+    {
+      "id": "Q002",
+      "domain": "quality",
+      "expected": "No inaccurate end-to-end peak memory/work claim",
+      "requiredEvidence": "scope and debt register",
+      "status": "NOT_EXECUTED_IN_THIS_PACKET"
+    },
+    {
+      "id": "Q003",
+      "domain": "quality",
+      "expected": "Canonical-equivalent partial-name lookup classified and prerelease policy explicit",
+      "requiredEvidence": "exact-key fixture and upstream RFC",
+      "status": "NOT_EXECUTED_IN_THIS_PACKET"
+    },
+    {
+      "id": "Q004",
+      "domain": "quality",
+      "expected": "No upstream Swift-Liquid or Vapor worktrees altered",
+      "requiredEvidence": "git diff status/log",
+      "status": "NOT_EXECUTED_IN_THIS_PACKET"
+    },
+    {
+      "id": "Q005",
+      "domain": "quality",
+      "expected": "Version lock and complete transitive license/release evidence truthful",
+      "requiredEvidence": "lock receipt, notice audit",
+      "status": "NOT_EXECUTED_IN_THIS_PACKET"
+    }
+  ]
+}

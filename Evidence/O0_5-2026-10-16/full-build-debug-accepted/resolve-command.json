@@ -1,0 +1,50 @@
+{
+  "argv": [
+    "/Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift",
+    "build",
+    "--package-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor",
+    "--scratch-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch",
+    "--cache-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/cache",
+    "--config-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/configuration",
+    "--security-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/security",
+    "--manifest-cache",
+    "local",
+    "--disable-automatic-resolution",
+    "-c",
+    "debug",
+    "--jobs",
+    "4",
+    "-Xswiftc",
+    "-strict-concurrency=complete",
+    "-Xswiftc",
+    "-warnings-as-errors"
+  ],
+  "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor",
+  "started_utc": "2026-10-16T01:25:18.709763+00:00",
+  "ended_utc": "2026-10-16T01:25:31.921127+00:00",
+  "pid": 40437,
+  "exit_code": 0,
+  "child_returncode": 0,
+  "timed_out": false,
+  "timeout_seconds": 1800,
+  "elapsed_seconds": 13.21,
+  "stdout_stderr": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/Evidence/O0_5-2026-10-16/full-build-debug-accepted/resolve.log",
+  "log_sha256": "1ec60e7fd955f13b3a26fbdd7e452142a486040ff9310c8f24e8043ea72ab19a",
+  "disk_before": {
+    "total": 994662584320,
+    "used": 992995082240,
+    "free": 1667502080
+  },
+  "disk_after": {
+    "total": 994662584320,
+    "used": 993086345216,
+    "free": 1576239104
+  },
+  "samples": [],
+  "last_output": "Building for debugging...\n[Computing dependencies]\n[Provisioning 2\u2009/\u2009149]\n[Using on-disk description]\n[1\u2009/\u20091]\n[1\u2009/\u20092] swift-nio__NIOFileSystem\n[1\u2009/\u20096] swift-nio-ssl_NIOSSL\n[1\u2009/\u200910] swift-crypto_Crypto\n[1\u2009/\u200951] Vapor\n[1\u2009/\u2009141] NIOCore\n[1\u2009/\u2009247] CNIOBoringSSL\n[5\u2009/\u2009205] CNIOWindows\n[7\u2009/\u2009203] CNIOBoringSSL\n[7\u2009/\u2009158] NIOHPACK\n[7\u2009/\u200924] NIOFileSystem\nBuild complete! (9,42 sec)\n"
+}

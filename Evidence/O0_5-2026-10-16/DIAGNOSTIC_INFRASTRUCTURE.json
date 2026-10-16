@@ -1,0 +1,21 @@
+{
+  "input_archive": "Swift-Liquid-Vapor-O0O1-Review-and-O0_5-Codex-Packet-2026-10-16.zip",
+  "input_sha256": "b8833f51f50f3b7f071d6a1ba723499cf0339eb3956b864aec145db2e3a751f9",
+  "input_manifest": "12 supplied checksum entries verified on ingestion; manifest excludes itself",
+  "adaptation": "Provided generators used unchanged via import; runner adds per-case compiler/configuration/security caches and bounded sample/process receipts. No candidate lock seeded. Each probe is serialized; completed Liquid-only/Vapor-only disposable caches reclaimed for disk pressure, manifests/logs/real generated locks retained.",
+  "initial_recorded_source_hashes": {
+    "Scripts/graph_matrix_o0_5.py": "e63b0a7d95163a4e5699616b0cb2cb19f3c2eea1dc734a0f0aacc5f397420dc2",
+    "Scripts/run_o0_5.py": "0fd359e0933ef3ae9cb6565826639e9ed31f03d5ddc352f0899d2ea5eccb8f5e",
+    "Scripts/prepare_trait_repro_o0_5.py": "d6d7a2dae8c803ad2e9bc39fb06ab2ba1f6adbb8899298f24036a0e73d03a7cb"
+  },
+  "final_source_hashes": {
+    "Scripts/audit_resolved_o0_5.py": "a413383eb1e2f676c3ebbfed5a61a3223f39cb33288fc9f7fd137c1285ee318e",
+    "Scripts/build_o0_5_return.py": "0b4563647dc92838a2ddd4805a7c57a02e526ec6b8958c206527274920e17568",
+    "Scripts/graph_matrix_o0_5.py": "bdb20dcc7817aa6be1a6740901a51a0940a7ee23aa051f50734ad1d9ab21d14c",
+    "Scripts/prepare_collections_repro_o0_5.py": "1541022001bcd91bad29a99ffbb35de0452f2c015db4cf3911c0c698ce93bf12",
+    "Scripts/prepare_trait_edges_o0_5.py": "b96bf0c65732a6064a4723207d2ded94866530b78e26c3f0cb4b8b4ac2aa0831",
+    "Scripts/prepare_trait_repro_o0_5.py": "d6d7a2dae8c803ad2e9bc39fb06ab2ba1f6adbb8899298f24036a0e73d03a7cb",
+    "Scripts/run_o0_5.py": "6a63c33bc734e5d6d895edc63190075cfe30f7923b9885fb6e1a65dfd7121b0c"
+  },
+  "evolution_note": "Runner evolved during this wave: swiftc symlink-entry correction, source/lock snapshots, explicit native workspace guard and disk reserve. Initial hashes are not claimed as the final runner for every command. Exact per-command argv/environment/log receipts are authoritative."
+}

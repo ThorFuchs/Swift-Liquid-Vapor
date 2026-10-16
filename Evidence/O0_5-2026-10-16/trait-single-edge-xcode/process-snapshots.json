@@ -1,0 +1,10 @@
+[
+  {
+    "utc": "2026-10-16T00:31:46.355052+00:00",
+    "elapsed_seconds": 0.01,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n23615 23610    00:00   0.0   4208 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package\n",
+    "log_bytes": 0,
+    "seconds_since_output": 0.18,
+    "disk_free_bytes": 2145964032
+  }
+]

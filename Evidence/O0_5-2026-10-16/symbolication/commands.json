@@ -1,0 +1,28 @@
+[
+  {
+    "argv": [
+      "nm",
+      "-n",
+      "/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package"
+    ],
+    "exit_code": 0,
+    "output_bytes": 265834,
+    "output": "                 U _$s10Foundation10NSNotFoundSivg\n                 U _$s10Foundation10URLRequestV10httpMethodSSSgvs\n                 U _$s10Foundation10URLRequestV15timeoutIntervalSdvs\n                 U _$s10Foundation10URLRequestV19_bridgeToObjectiveCSo12NSURLRequestCyF\n                 U _$s10Foundation10URLRequestV36_unconditionallyBridgeFromObjectiveCyACSo12NSURLRequestCSgFZ\n                 U _$s10Foundation10URLRequestV3url11cachePolicy15timeoutIntervalAcA3URLV_So017NSURLRequestCacheE0VSdtcfC\n                 U _$s10Foundation10URLRequestV3urlAA3URLVSgvg\n                 U _$s10Foundation10URLRequestV5value18forHTTPHeaderFieldSSSgSS_tF\n                 U _$s10Foundation10URLRequestV8addValue_18forHTTPHeaderFieldySS_SStF\n                 U _$s10Foundation10URLRequestV8httpBodyAA4DataVSgvs\n                 U _$s10Foundation10URLRequestV8setValue_18forHTTPHeaderFieldySSSg_SStF\n                 U _$s10Foundation10URLRequestVMa\n                 U _$s10Foundation11FormatStylePAAs8Dur"
+  },
+  {
+    "argv": [
+      "atos",
+      "-o",
+      "/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package",
+      "-l",
+      "0x104168000",
+      "0x1044ac675",
+      "0x1044ad4d1",
+      "0x1049805ed",
+      "0x104984381"
+    ],
+    "exit_code": 0,
+    "output_bytes": 168,
+    "output": "0x0000000100344675 (in swift-package) + 1\n0x00000001003454d1 (in swift-package) + 1\n0x00000001008185ed (in swift-package) + 1\n0x000000010081c381 (in swift-package) + 1\n"
+  }
+]

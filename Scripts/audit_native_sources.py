@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """Record real checkout identity/API/license evidence without copying upstream source."""
 import hashlib
+import argparse
 import json
 from pathlib import Path
 import re
 import subprocess
 
 root = Path(__file__).resolve().parents[1]
-evidence = root / 'Evidence/Native-2026-10-16'
+parser = argparse.ArgumentParser()
+parser.add_argument('--evidence', type=Path, default=root / 'Evidence/Native-2026-10-16')
+args = parser.parse_args()
+evidence = args.evidence.resolve()
+evidence.mkdir(parents=True, exist_ok=True)
 checks = {
     'Swift-Liquid': {
         'revision': 'fb81cf4ff01f1bf098ceb5fff65638b1271294e0', 'tag': '1.3.1',

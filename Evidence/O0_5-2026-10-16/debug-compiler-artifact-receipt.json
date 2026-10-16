@@ -1,0 +1,26 @@
+{
+  "utc": "2026-10-16T01:27:10.520125+00:00",
+  "reason": "Debug build and 57-test suite passed; preserve compiler artifacts hashes before task-owned output reclamation",
+  "disk": {
+    "total": 994662584320,
+    "used": 994052280320,
+    "free": 610304000
+  },
+  "artifacts": [
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/out/Intermediates.noindex/Swift-Liquid-Vapor.build/Debug/LiquidVapor-t.build/Objects-normal/arm64/LiquidVapor.swiftmodule",
+      "sha256": "5ce08efc9ba2be0e2c5b716ed24d1467cdab39a99f3b20b7e09de846acbee0ee",
+      "bytes": 133284
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/out/Intermediates.noindex/Swift-Liquid-Vapor.build/Debug/LiquidVapor-t.build/Objects-normal/arm64/LiquidVapor.swiftdoc",
+      "sha256": "ec212ff667611143607c2186dc872b50e9fc37b28dbc0d7047753187f2b39a1a",
+      "bytes": 4500
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/out/Intermediates.noindex/Swift-Liquid-Vapor.build/Debug/LiquidVapor-t.build/Objects-normal/arm64/LiquidVapor.abi.json",
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "bytes": 149
+    }
+  ]
+}

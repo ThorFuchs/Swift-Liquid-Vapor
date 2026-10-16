@@ -1,0 +1,25 @@
+{
+  "pid": 66968,
+  "argv": [
+    "/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "package",
+    "--package-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-repro/url-spelling",
+    "--scratch-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-url-spelling/scratch",
+    "--cache-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-url-spelling/cache",
+    "--config-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-url-spelling/configuration",
+    "--security-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-url-spelling/security",
+    "--manifest-cache",
+    "local",
+    "--very-verbose",
+    "resolve"
+  ],
+  "started_utc": "2026-10-16T00:52:04.030598+00:00",
+  "elapsed_seconds": 10.19,
+  "log_bytes": 37768,
+  "last_activity_seconds_ago": 0.0
+}

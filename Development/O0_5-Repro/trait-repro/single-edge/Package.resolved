@@ -1,0 +1,24 @@
+{
+  "originHash" : "40ba9246af3ff3d2996af039f3b54a921996ae5ea67ec8caa037a83a03a1b6e6",
+  "pins" : [
+    {
+      "identity" : "extraparent",
+      "kind" : "localSourceControl",
+      "location" : "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/ExtraParent",
+      "state" : {
+        "revision" : "362d14872ed153e371fb68d653bb61362a065f05",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "traitleaf",
+      "kind" : "localSourceControl",
+      "location" : "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/TraitLeaf",
+      "state" : {
+        "revision" : "39bab85a4b60d445b8c995766700f92c7fa3594c",
+        "version" : "1.0.0"
+      }
+    }
+  ],
+  "version" : 3
+}

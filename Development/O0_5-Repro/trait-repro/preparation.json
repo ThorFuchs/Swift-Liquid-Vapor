@@ -1,0 +1,189 @@
+{
+  "purpose": "resolver-only original synthetic fixtures, not a Vapor compiler witness",
+  "commands": [
+    {
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/TraitLeaf",
+      "argv": [
+        "git",
+        "init",
+        "-b",
+        "main"
+      ],
+      "exit_code": 0,
+      "output": "Initialized empty Git repository in /Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/TraitLeaf/.git/\n"
+    },
+    {
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/TraitLeaf",
+      "argv": [
+        "git",
+        "add",
+        "."
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/TraitLeaf",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=O0.5 Resolver Fixture",
+        "-c",
+        "user.email=fixture@example.invalid",
+        "commit",
+        "-m",
+        "Original minimal trait fixture"
+      ],
+      "exit_code": 0,
+      "output": "[main (root-commit) 39bab85] Original minimal trait fixture\n 2 files changed, 7 insertions(+)\n create mode 100644 Package.swift\n create mode 100644 Sources/TraitLeaf/TraitLeaf.swift\n"
+    },
+    {
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/TraitLeaf",
+      "argv": [
+        "git",
+        "tag",
+        "1.0.0"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/ExtraParent",
+      "argv": [
+        "git",
+        "init",
+        "-b",
+        "main"
+      ],
+      "exit_code": 0,
+      "output": "Initialized empty Git repository in /Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/ExtraParent/.git/\n"
+    },
+    {
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/ExtraParent",
+      "argv": [
+        "git",
+        "add",
+        "."
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/ExtraParent",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=O0.5 Resolver Fixture",
+        "-c",
+        "user.email=fixture@example.invalid",
+        "commit",
+        "-m",
+        "Original minimal trait fixture"
+      ],
+      "exit_code": 0,
+      "output": "[main (root-commit) 362d148] Original minimal trait fixture\n 2 files changed, 7 insertions(+)\n create mode 100644 Package.swift\n create mode 100644 Sources/ExtraParent/ExtraParent.swift\n"
+    },
+    {
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/ExtraParent",
+      "argv": [
+        "git",
+        "tag",
+        "1.0.0"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/DefaultParent",
+      "argv": [
+        "git",
+        "init",
+        "-b",
+        "main"
+      ],
+      "exit_code": 0,
+      "output": "Initialized empty Git repository in /Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/DefaultParent/.git/\n"
+    },
+    {
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/DefaultParent",
+      "argv": [
+        "git",
+        "add",
+        "."
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/DefaultParent",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=O0.5 Resolver Fixture",
+        "-c",
+        "user.email=fixture@example.invalid",
+        "commit",
+        "-m",
+        "Original minimal trait fixture"
+      ],
+      "exit_code": 0,
+      "output": "[main (root-commit) 130c3b5] Original minimal trait fixture\n 2 files changed, 7 insertions(+)\n create mode 100644 Package.swift\n create mode 100644 Sources/DefaultParent/DefaultParent.swift\n"
+    },
+    {
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/DefaultParent",
+      "argv": [
+        "git",
+        "tag",
+        "1.0.0"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/ExplicitBaseParent",
+      "argv": [
+        "git",
+        "init",
+        "-b",
+        "main"
+      ],
+      "exit_code": 0,
+      "output": "Initialized empty Git repository in /Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/ExplicitBaseParent/.git/\n"
+    },
+    {
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/ExplicitBaseParent",
+      "argv": [
+        "git",
+        "add",
+        "."
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/ExplicitBaseParent",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=O0.5 Resolver Fixture",
+        "-c",
+        "user.email=fixture@example.invalid",
+        "commit",
+        "-m",
+        "Original minimal trait fixture"
+      ],
+      "exit_code": 0,
+      "output": "[main (root-commit) 2fd9541] Original minimal trait fixture\n 2 files changed, 7 insertions(+)\n create mode 100644 Package.swift\n create mode 100644 Sources/ExplicitBaseParent/ExplicitBaseParent.swift\n"
+    },
+    {
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-repro/repos/ExplicitBaseParent",
+      "argv": [
+        "git",
+        "tag",
+        "1.0.0"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ]
+}

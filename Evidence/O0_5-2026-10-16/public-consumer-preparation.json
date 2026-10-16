@@ -1,0 +1,10 @@
+{
+  "package": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/public-consumer",
+  "example_sha256": "e2403a2dc5990eecc4c4c05944ba1095f4e704029b0cd021a7f519ae3589609e",
+  "copied_source_sha256": "e2403a2dc5990eecc4c4c05944ba1095f4e704029b0cd021a7f519ae3589609e",
+  "imports": [
+    "import LiquidVapor",
+    "import Vapor"
+  ],
+  "scope": "Separate public consumer, no @testable, no direct Liquid import and no VaporTesting dependency; library construction example starts no standalone HTTP server"
+}

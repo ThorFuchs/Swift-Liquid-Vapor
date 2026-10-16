@@ -1,0 +1,175 @@
+{
+  "utc": "2026-10-16T01:05:18.977895+00:00",
+  "reason": "Reclaim only completed diagnostic storage before native builds; preserve all manifests, logs, locks and fixtures",
+  "disk_before": {
+    "total": 994662584320,
+    "used": 990566584320,
+    "free": 4096000000
+  },
+  "retained_native_alternates": [
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-nio-transport-services/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-nio-transport-services-195621bb/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-system/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-system-5815d4b7/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-metrics/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-metrics-cea9cd4a/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-http-structured-headers/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-http-structured-headers-efdd7ab3/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/async-http-client/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/async-http-client-afefb790/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-http-api-proposal/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-http-api-proposal-1b724721/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/vapor/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/vapor-ad7b9039/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-http-server/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-http-server-c045943e/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-syntax/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-syntax-e1f983d3/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-configuration/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-configuration-80a4e428/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-async-algorithms/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-async-algorithms-c3a8d752/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-nio-extras/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-nio-extras-ee9c8e34/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/console-kit/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/console-kit-31cf120d/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-service-context/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-service-context-29630b35/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/routing-kit/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/routing-kit-a4c5b9fa/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-http-types/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-http-types-ddff8b60/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-atomics/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-atomics-7429e549/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-nio/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-nio-a9bb6d62/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-log/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-log-ba8887eb/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-crypto/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-crypto-7e0614ea/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-asn1/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-asn1-7065ad2c/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-collections/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-collections-9a58d5cf/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-numerics/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-numerics-d936ec6c/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-algorithms/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-algorithms-bf5a01cd/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-distributed-tracing/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-distributed-tracing-85e5637e/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-nio-http2/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-nio-http2-440d95c6/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-nio-ssl/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-nio-ssl-3eddd832/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-certificates/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-certificates-b091bbdc/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/multipart-kit/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/multipart-kit-703055f4/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/Swift-Liquid/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/Swift-Liquid-d950bbcc/objects\n"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/checkouts/swift-service-lifecycle/.git/objects/info/alternates",
+      "contents": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/scratch/repositories/swift-service-lifecycle-0ea726b6/objects\n"
+    }
+  ],
+  "removed": [
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/original-root-xcode/scratch",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/original-root-xcode/cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/original-root-xcode/module-cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/vapor-release-compatible/scratch",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/vapor-release-compatible/cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/vapor-release-compatible/module-cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/vapor-release-pm/scratch",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/vapor-release-pm/cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/vapor-release-pm/module-cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/scratch",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/module-cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-conditional-default/scratch",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-conditional-default/cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-conditional-default/module-cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-default-control/scratch",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-default-control/cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-default-control/module-cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-explicit-equivalent/scratch",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-explicit-equivalent/cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-explicit-equivalent/module-cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-release-pm/scratch",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-release-pm/cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-release-pm/module-cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-release-compatible/scratch",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-release-compatible/cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-release-compatible/module-cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-url-spelling/scratch",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-url-spelling/cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-url-spelling/module-cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-url-spelling-control/scratch",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-url-spelling-control/cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-url-spelling-control/module-cache"
+  ],
+  "disk_after": {
+    "total": 994662584320,
+    "used": 990116024320,
+    "free": 4546560000
+  }
+}

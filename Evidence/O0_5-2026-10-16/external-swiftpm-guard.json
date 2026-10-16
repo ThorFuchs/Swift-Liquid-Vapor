@@ -1,0 +1,15 @@
+{
+  "utc": "2026-10-16T00:30:14.369819+00:00",
+  "reason": "O0.5 guard refused to overlap unrelated SwiftPM operations; no diagnostic SwiftPM commands started",
+  "argv": [
+    "ps",
+    "-axo",
+    "pid,ppid,etime,%cpu,rss,comm"
+  ],
+  "exit_code": 0,
+  "processes": [
+    "  PID  PPID  ELAPSED  %CPU    RSS COMM",
+    "18711 12768    01:37   0.0  84976 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+    "20458 18629    00:07   3.4 173536 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build"
+  ]
+}

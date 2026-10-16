@@ -1,0 +1,97 @@
+{
+  "purpose": "resolver-only original synthetic fixtures",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "init",
+        "-b",
+        "main"
+      ],
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-edges/repos/EmptyDefaultLeaf",
+      "exit_code": 0,
+      "output": "Initialized empty Git repository in /Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-edges/repos/EmptyDefaultLeaf/.git/\n"
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "."
+      ],
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-edges/repos/EmptyDefaultLeaf",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=O0.5 Resolver Fixture",
+        "-c",
+        "user.email=fixture@example.invalid",
+        "commit",
+        "-m",
+        "Original conditional trait fixture"
+      ],
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-edges/repos/EmptyDefaultLeaf",
+      "exit_code": 0,
+      "output": "[main (root-commit) 6e76e7d] Original conditional trait fixture\n 2 files changed, 7 insertions(+)\n create mode 100644 Package.swift\n create mode 100644 Sources/EmptyDefaultLeaf/Marker.swift\n"
+    },
+    {
+      "argv": [
+        "git",
+        "tag",
+        "1.0.0"
+      ],
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-edges/repos/EmptyDefaultLeaf",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "git",
+        "init",
+        "-b",
+        "main"
+      ],
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-edges/repos/ConditionalParent",
+      "exit_code": 0,
+      "output": "Initialized empty Git repository in /Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-edges/repos/ConditionalParent/.git/\n"
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "."
+      ],
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-edges/repos/ConditionalParent",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=O0.5 Resolver Fixture",
+        "-c",
+        "user.email=fixture@example.invalid",
+        "commit",
+        "-m",
+        "Original conditional trait fixture"
+      ],
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-edges/repos/ConditionalParent",
+      "exit_code": 0,
+      "output": "[main (root-commit) 2dbab90] Original conditional trait fixture\n 2 files changed, 7 insertions(+)\n create mode 100644 Package.swift\n create mode 100644 Sources/ConditionalParent/Marker.swift\n"
+    },
+    {
+      "argv": [
+        "git",
+        "tag",
+        "1.0.0"
+      ],
+      "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/trait-edges/repos/ConditionalParent",
+      "exit_code": 0,
+      "output": ""
+    }
+  ]
+}

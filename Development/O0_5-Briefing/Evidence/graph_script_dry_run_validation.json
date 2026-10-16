@@ -1,0 +1,21 @@
+{
+  "qualification": "local dry-run generation + Python syntax only, no Swift 6.4 or Vapor network/build executed",
+  "three_cases_generated": true,
+  "cases": [
+    {
+      "case": "liquid-only",
+      "manifest_sha256": "22debf0faa018cd0603b9dcc95389d7efebf717451fb81580f9a637693bbd8b7",
+      "probe_source_sha256": "b56de239f0af234c723518cc594158dc08656df288b07827b563782b7d695b40"
+    },
+    {
+      "case": "vapor-only",
+      "manifest_sha256": "2a4a6129433875e6379a5b0d3629ebe64f2d838e5cb6ed6d060ad796c9a7e544",
+      "probe_source_sha256": "145649528e6857b36d1b927758643a4dd863ffca4232cdd3f6ce08e4cb99c842"
+    },
+    {
+      "case": "combined",
+      "manifest_sha256": "884664011739a62be1f21a33d3c2945b856743ab372a71bbf5a01816d93e0617",
+      "probe_source_sha256": "fe38757eacc6610f4dc710eecac79cd7ea06d98cf3dbe512cbb8c220323c197c"
+    }
+  ]
+}

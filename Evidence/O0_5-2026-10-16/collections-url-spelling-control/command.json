@@ -1,0 +1,51 @@
+{
+  "argv": [
+    "/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "package",
+    "--package-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-repro/url-spelling-control",
+    "--scratch-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-url-spelling-control/scratch",
+    "--cache-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-url-spelling-control/cache",
+    "--config-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-url-spelling-control/configuration",
+    "--security-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-url-spelling-control/security",
+    "--manifest-cache",
+    "local",
+    "--very-verbose",
+    "resolve"
+  ],
+  "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-repro/url-spelling-control",
+  "started_utc": "2026-10-16T00:52:15.341909+00:00",
+  "ended_utc": "2026-10-16T00:52:20.464812+00:00",
+  "pid": 67680,
+  "exit_code": 0,
+  "child_returncode": 0,
+  "timed_out": false,
+  "timeout_seconds": 120,
+  "elapsed_seconds": 5.12,
+  "stdout_stderr": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/Evidence/O0_5-2026-10-16/collections-url-spelling-control/resolve.log",
+  "log_sha256": "5647be2e0d149c69861963327557773206291ff8ba0a27d23eaaecb88576a954",
+  "disk_before": {
+    "total": 994662584320,
+    "used": 985457315840,
+    "free": 9205268480
+  },
+  "disk_after": {
+    "total": 994662584320,
+    "used": 985617768448,
+    "free": 9044815872
+  },
+  "samples": [],
+  "last_output": " 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx14.0\ndebug: Evaluated manifest for 'swift-collections' (from 'https://github.com/apple/swift-collections') in 0.08s\nwarning: 'swift-collections': /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-url-spelling-control/scratch/checkouts/swift-collections/Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -I /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -I /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -F /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -vfsoverlay /var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryDirectory.TxoSip/vfs.yaml -module-cache-path /Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-url-spelling-control/module-cache -no-color-diagnostics -Xcc -fno-color-diagnostics -swift-version 6 -package-description-version 6.2.0 -new-driver-path /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -empty-abi-descriptor -plugin-path /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -no-auto-bridging-header-chaining -module-name main -disable-clang-spi -target-sdk-version 27.2 -target-sdk-name macosx27.2 -external-plugin-path '/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins#/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server' -external-plugin-path '/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/local/lib/swift/host/plugins#/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server' -in-process-plugin-server-path /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryDirectory.rzx3XH/Package-1.o\n/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang /var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryDirectory.rzx3XH/Package-1.o -F /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks --sysroot /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk --target=arm64-apple-macosx14.0 -L /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift -rpath /usr/lib/swift -L /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -L /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -o /var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/TemporaryDirectory.zcaULs/swift-collections-manifest\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx14.0\ndebug: Loaded manifest for 'swift-async-algorithms' (from 'https://github.com/apple/swift-async-algorithms.git') in 0.65s\ndebug: Loaded manifest for 'swift-collections' (from 'https://github.com/apple/swift-collections') in 0.65s\ndebug: similar variants of package 'swift-collections' found at 'https://github.com/apple/swift-collections.git' and 'https://github.com/apple/swift-collections'. using preferred root variant 'https://github.com/apple/swift-collections'\ndebug: similar variants of package 'swift-collections' found at 'https://github.com/apple/swift-collections.git' and 'https://github.com/apple/swift-collections'. using preferred root variant 'https://github.com/apple/swift-collections'\ndebug: similar variants of package 'swift-collections' found at 'https://github.com/apple/swift-collections.git' and 'https://github.com/apple/swift-collections'. using preferred root variant 'https://github.com/apple/swift-collections'\ndebug: Dependencies resolved in (3.94s)\n",
+  "profile": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-url-spelling-control",
+  "selected_environment": {
+    "DEVELOPER_DIR": "/Applications/Xcode-beta.app/Contents/Developer",
+    "SDKROOT": "/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "CLANG_MODULE_CACHE_PATH": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-url-spelling-control/module-cache",
+    "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/collections-url-spelling-control/module-cache",
+    "SWIFT_EXEC": null
+  }
+}

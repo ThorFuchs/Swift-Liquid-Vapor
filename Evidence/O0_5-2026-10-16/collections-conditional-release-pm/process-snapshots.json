@@ -1,0 +1,11 @@
+[
+  {
+    "utc": "2026-10-16T00:50:27.920090+00:00",
+    "elapsed_seconds": 0.01,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n63975 63971    00:00   0.1    240 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift\n",
+    "other_swiftpm": [],
+    "log_bytes": 0,
+    "seconds_since_output": 0.1,
+    "disk_free_bytes": 7155367936
+  }
+]

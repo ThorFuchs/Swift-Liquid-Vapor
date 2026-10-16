@@ -1,0 +1,19 @@
+{
+  "url": "https://github.com/user-attachments/files/31694358/spm-trait-repro-real.zip",
+  "sha256": "50e8ad56921ad46a39289aaafae59b6813cfcdd891d63b1e748fe260e6470089",
+  "size_bytes": 3108,
+  "entries": [
+    "spm-trait-repro-real/",
+    "__MACOSX/._spm-trait-repro-real",
+    "spm-trait-repro-real/Package.swift",
+    "__MACOSX/spm-trait-repro-real/._Package.swift",
+    "spm-trait-repro-real/Sources/",
+    "__MACOSX/spm-trait-repro-real/._Sources",
+    "spm-trait-repro-real/Sources/MinimalRepro/",
+    "__MACOSX/spm-trait-repro-real/Sources/._MinimalRepro",
+    "spm-trait-repro-real/Sources/MinimalRepro/main.swift",
+    "__MACOSX/spm-trait-repro-real/Sources/MinimalRepro/._main.swift"
+  ],
+  "executed": false,
+  "vendored": false
+}

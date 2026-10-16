@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "cp",
+    "-cR",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/vapor-release-compatible/cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/full-native-release-pm/cache"
+  ],
+  "exit_code": 0,
+  "purpose": "Independent COW bare repository cache; fresh scratch; no lock seeded"
+}

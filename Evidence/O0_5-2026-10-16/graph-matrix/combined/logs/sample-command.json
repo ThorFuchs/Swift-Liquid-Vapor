@@ -1,0 +1,14 @@
+[
+  {
+    "argv": [
+      "sample",
+      "3677",
+      "1",
+      "10",
+      "-file",
+      "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/logs/process-sample.txt"
+    ],
+    "exit_code": 0,
+    "output": "Sampling process 3677 for 1 second with 10 milliseconds of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 3677 written to file /Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/matrix/combined/logs/process-sample.txt\n"
+  }
+]

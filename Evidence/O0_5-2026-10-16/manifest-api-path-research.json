@@ -1,0 +1,25 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/swiftlang/swift-package-manager/release/6.4.0/Sources/PackageModel/UserToolchain.swift",
+    "sha256": "4d96ee3f169546731b7253dd65b93e5c84ead506605633222ca0f240a2136a9e",
+    "lines": [
+      {
+        "line": 996,
+        "text": "        if let pathEnvVariable = environment[\"SWIFTPM_CUSTOM_LIBS_DIR\"] ?? environment[\"SWIFTPM_PD_LIBS\"] {"
+      },
+      {
+        "line": 998,
+        "text": "                print(\"SWIFTPM_PD_LIBS was deprecated in favor of SWIFTPM_CUSTOM_LIBS_DIR\")"
+      },
+      {
+        "line": 1017,
+        "text": "                \"Couldn't find the custom libraries location defined by SWIFTPM_CUSTOM_LIBS_DIR / SWIFTPM_PD_LIBS: \\(pathEnvVariable)\""
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/swiftlang/swift-package-manager/release/6.4.0/Sources/PackageModel/Toolchain.swift",
+    "sha256": "f0acac2bb87ed54a0a0d125a146b7d36b030d2744a43ccead33a252adb50a5e3",
+    "lines": []
+  }
+]

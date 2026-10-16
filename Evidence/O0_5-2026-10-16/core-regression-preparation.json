@@ -1,0 +1,15 @@
+{
+  "qualification": "Core only, excludes renderer and Vapor, no shims",
+  "manifest": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/O0_5-2026-10-16/core-regression/Package.swift",
+  "real_liquid_revision": "fb81cf4ff01f1bf098ceb5fff65638b1271294e0",
+  "source_snapshot": {
+    "Sources/LiquidVapor/LiquidVaporContextEncoder.swift": "f8e82b1833dbf356f057c1ba054c0e403a735497b44fb529da8adfdf36d5a31f",
+    "Sources/LiquidVapor/LiquidVaporTemplates.swift": "1d100947b85d939117f689bce9a59ef954177dbc42edbd71b55f3f9e904226aa",
+    "Sources/LiquidVapor/LiquidVaporError.swift": "325e9317a1460b53bcab7a609960e6df8e4172e8efdc077ece63ea92c21ea0f2",
+    "Tests/LiquidVaporTests/ContextEncodingTests.swift": "bacf7a00a77aa322d9bb32350be1eb105266b44417394c6d1da38c9d19fa08fc",
+    "Tests/LiquidVaporTests/EncoderAdversarialTests.swift": "14a33e7677ffc456807102bc96f18047e6967ac237b1a561fc207281fb70808b",
+    "Tests/LiquidVaporTests/TemplatesTests.swift": "de307834a38266e1d9a3fa4361070b3db814e22d40060517cf9c1e05d51d4b61",
+    "Tests/LiquidVaporTests/TemplateAdversarialTests.swift": "97f81186ea6368c77d21fb5b43acc05b62cf803733e64c49acf7bd47cfdc9ecd",
+    "Tests/LiquidVaporTests/CoreCompositionTests.swift": "eb1bf13eb103032929f9a3b6c0705b2cc687c59d139ebc9528eb6adb0246bc06"
+  }
+}

@@ -1,29 +1,21 @@
-// PROPOSED executable consumer, Swift 6.4. Compile against exact pinned beta.
-// No app.views.use(...) legacy API: Vapor 5 configures the view renderer at init.
-import Vapor
-import Liquid
+// Swift 6.4 public consumer. The caller owns the application's service lifecycle.
 import LiquidVapor
-import VaporTesting
+import Vapor
 
 struct Greeting: Encodable, Sendable { let name: String }
 
-func example() async throws {
+public func makeExampleApplication(environment: Environment = .development) throws -> Application {
     let sourceBundle = try LiquidVaporTemplates([
         .init("greeting", "<h1>Hello, {{ name | escape }}!</h1>")
     ])
     let renderer = LiquidVaporRenderer(
-        engine: LiquidEngine(limits: .default, strictFilters: true),
+        engine: .init(strictFilters: true),
         templates: sourceBundle
     )
     let services = Application.ServiceConfiguration(viewRenderer: .provided(renderer))
-    try await withApp(services: services) { app in
-        app.get("greeting") { req async throws -> View in
-            try await app.viewRenderer.for(req).render("greeting", Greeting(name: "Ada"))
-        }
-        // For this demo withApp manages the test app lifetime. Production app
-        // uses its normal ServiceGroup/start and shutdown policy instead.
-        try await app.testing { client in
-            _ = try await client.get("/greeting")
-        }
+    let app = try Application(environment, services: services)
+    app.get("greeting") { req async throws -> View in
+        try await app.viewRenderer.for(req).render("greeting", Greeting(name: "Ada"))
     }
+    return app
 }
