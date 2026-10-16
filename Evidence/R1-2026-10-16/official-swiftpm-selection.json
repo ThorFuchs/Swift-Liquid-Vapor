@@ -1,0 +1,38 @@
+{
+  "official_release_branch_commit_at_inspection": "18da3eb1e770679f6910890fbd52e95af53f67d2",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/swiftlang/swift-package-manager/18da3eb1e770679f6910890fbd52e95af53f67d2/Sources/PackageModel/UserToolchain.swift",
+      "sha256": "4d96ee3f169546731b7253dd65b93e5c84ead506605633222ca0f240a2136a9e",
+      "lines": [
+        {
+          "number": 996,
+          "text": "        if let pathEnvVariable = environment[\"SWIFTPM_CUSTOM_LIBS_DIR\"] ?? environment[\"SWIFTPM_PD_LIBS\"] {"
+        },
+        {
+          "number": 998,
+          "text": "                print(\"SWIFTPM_PD_LIBS was deprecated in favor of SWIFTPM_CUSTOM_LIBS_DIR\")"
+        },
+        {
+          "number": 1017,
+          "text": "                \"Couldn't find the custom libraries location defined by SWIFTPM_CUSTOM_LIBS_DIR / SWIFTPM_PD_LIBS: \\(pathEnvVariable)\""
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/swiftlang/swift-package-manager/18da3eb1e770679f6910890fbd52e95af53f67d2/Sources/PackageModel/ToolchainConfiguration.swift",
+      "sha256": "dc6e2ceacc3e0b576489ddcd849e9ae438ca1c23032fae98e4b2ac84aecb54c0",
+      "lines": [
+        {
+          "number": 150,
+          "text": "                manifestLibraryPath: root.appending(\"ManifestAPI\"),"
+        },
+        {
+          "number": 152,
+          "text": "                pluginLibraryPath: root.appending(\"PluginAPI\"),"
+        }
+      ]
+    }
+  ],
+  "claim": "Official library selection source support; local binary internal commit not independently mapped"
+}

@@ -1,0 +1,44 @@
+{
+  "auditor": "control tower, local binary/source checks",
+  "date": "2026-10-16",
+  "input_archive": "Swift-Liquid-Vapor-O0_5-2026-10-16.zip",
+  "zip_crc_ok": true,
+  "archive_items": 804,
+  "sha256_manifest_entries": 803,
+  "sha256_manifest_passed": 803,
+  "sha256_manifest_failed": 0,
+  "git_bundle_verified": true,
+  "git_bundle_complete": true,
+  "blob_verification": [
+    "Package.swift",
+    "Sources/LiquidVapor/LiquidVaporRenderer.swift",
+    "Tests/LiquidVaporTests/VaporIntegrationTests.swift"
+  ],
+  "package_resolved_identical_root_and_source": true,
+  "package_resolved_pins": 31,
+  "git_diff_check": {
+    "entire_return": "11 trailing whitespace findings, in development-only briefing/probe files",
+    "shipping_source_tests_package": "PASS (no warnings)"
+  },
+  "reported_native_tests": {
+    "debug": {
+      "tests": 57,
+      "suites": 9,
+      "exit": 0
+    },
+    "release": {
+      "tests": 57,
+      "suites": 9,
+      "exit": 0
+    }
+  },
+  "native_mac_builds_repeated_locally": false,
+  "known_deferred": [
+    "full Vapor ASan/TSan",
+    "macOS 26.2 runtime",
+    "remote CI",
+    "canonical-equivalent partial name runtime identity",
+    "full memory retention/shared cumulative meter",
+    "copyright/publication decision"
+  ]
+}

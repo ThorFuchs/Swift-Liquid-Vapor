@@ -1,0 +1,77 @@
+[
+  {
+    "utc": "2026-10-16T09:34:41.711498+00:00",
+    "elapsed_seconds": 0.13,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n99142 99072    00:00  16.1  18064 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-package\n99147 99142    00:00   3.8   3264 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver\n",
+    "other_swiftpm": [
+      "98572  1178 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+    ],
+    "log_bytes": 185,
+    "seconds_since_output": 0.28,
+    "disk_free_bytes": 4575150080
+  },
+  {
+    "utc": "2026-10-16T09:35:12.111852+00:00",
+    "elapsed_seconds": 30.53,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n  102 99142    00:15   0.0      0 <defunct>\n  103 99142    00:15   0.0      0 <defunct>\n  120 99142    00:15   0.0   4544 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n  126 99142    00:15   0.0      0 <defunct>\n  127 99142    00:15   0.0      0 <defunct>\n  129 99992    00:15   0.0   2592 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n  134   120    00:15   0.0   3024 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n  138   129    00:15   2.2   7072 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n  140   134    00:15   1.1   6816 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n  165   120    00:14   2.8   7584 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n  259 99992    00:09   5.2  10352 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n99142 99072    00:31   0.1  28000 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-package\n99983 99142    00:15   0.0      0 <defunct>\n99992 99142    00:15   0.2   7696 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n",
+    "other_swiftpm": [
+      "98572  1178 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+    ],
+    "log_bytes": 33295,
+    "seconds_since_output": 8.23,
+    "disk_free_bytes": 4474773504
+  },
+  {
+    "utc": "2026-10-16T09:35:42.469730+00:00",
+    "elapsed_seconds": 60.88,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n 1069 99142    00:16   0.0      0 <defunct>\n 1070 99142    00:16   0.0   3632 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n 1083  1070    00:16   0.0   2416 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n 1086  1083    00:16   0.9   6736 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n 1129  1070    00:13   1.8  19520 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n 1379 99142    00:12   0.0   4912 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n 1381  1379    00:12   0.0   2416 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n 1382  1381    00:12   0.6   6656 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n 1439  1379    00:09   1.2   6240 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n 1675 99142    00:04   0.0   8592 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n 1680 99142    00:04   0.1   5664 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n 1681 99142    00:04   0.0   6048 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n 1682  1681    00:04   0.0   4096 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n 1683  1680    00:04   0.0   4080 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n 1684  1675    00:04   0.0   4080 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n 1685  1684    00:04   0.1   9504 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n 1686  1682    00:04   0.3   9120 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n 1687  1683    00:04   1.5   8864 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n 1721  1680    00:02   4.6   7504 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n 1745  1681    00:01   0.6   5296 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n 1786 99142    00:01   0.1   4976 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n 1787  1786    00:01   0.0   4064 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n 1789  1787    00:01   1.5   8400 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n99142 99072    01:01   0.1  29328 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-package\n",
+    "other_swiftpm": [],
+    "log_bytes": 52897,
+    "seconds_since_output": 1.13,
+    "disk_free_bytes": 4385787904
+  },
+  {
+    "utc": "2026-10-16T09:36:11.750316+00:00",
+    "elapsed_seconds": 90.17,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n 1675 99142    00:33   0.0   4736 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n 1680 99142    00:33   0.0      0 <defunct>\n 1681 99142    00:33   0.0      0 <defunct>\n 1684  1675    00:33   0.0   2432 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n 1685  1684    00:33   0.8   6544 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n 1786 99142    00:30   0.1   4576 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n 1787  1786    00:30   0.0   2416 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n 1789  1787    00:30   2.1   6656 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n 1825  1675    00:28   1.6   9904 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n 1894  1786    00:27   5.1   7488 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n 2189 99142    00:16   0.0      0 <defunct>\n 2191 99142    00:16   0.0   4192 /Applications/Xcode-beta.app/Contents/Developer/usr/bin/git\n 2192  2191    00:16   0.0   2416 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n 2195  2192    00:16   0.3   6672 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git-remote-https\n 2359  2191    00:08   0.6   5024 /Applications/Xcode-beta.app/Contents/Developer/usr/libexec/git-core/git\n99142 99072    01:30   0.0  28592 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-package\n",
+    "other_swiftpm": [],
+    "log_bytes": 58543,
+    "seconds_since_output": 8.16,
+    "disk_free_bytes": 4307607552
+  },
+  {
+    "utc": "2026-10-16T09:36:42.032753+00:00",
+    "elapsed_seconds": 120.45,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n 3995 99142    00:03   0.0  34960 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver\n 4004  3995    00:03  21.6 226016 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n99142 99072    02:01   0.0  28768 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-package\n",
+    "other_swiftpm": [],
+    "log_bytes": 64676,
+    "seconds_since_output": 2.28,
+    "disk_free_bytes": 4221112320
+  },
+  {
+    "utc": "2026-10-16T09:37:12.481188+00:00",
+    "elapsed_seconds": 150.9,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n 6350 99142    00:00   0.1     32 (swift-service-co)\n99142 99072    02:31   1.4  27632 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-package\n",
+    "other_swiftpm": [
+      " 5024  1178 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build",
+      " 5289  1178 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build",
+      " 5294  4060 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build"
+    ],
+    "log_bytes": 248722,
+    "seconds_since_output": 0.22,
+    "disk_free_bytes": 3969744896
+  },
+  {
+    "utc": "2026-10-16T09:37:41.840172+00:00",
+    "elapsed_seconds": 180.25,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n10979 99142    00:00  12.7  34896 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver\n10980 10979    00:00   0.0  46272 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n99142 99072    03:00   4.4  33056 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-package\n",
+    "other_swiftpm": [
+      " 5024  1178 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build",
+      " 5289  1178 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build",
+      " 8726  4060 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build"
+    ],
+    "log_bytes": 592313,
+    "seconds_since_output": 0.17,
+    "disk_free_bytes": 3706601472
+  }
+]

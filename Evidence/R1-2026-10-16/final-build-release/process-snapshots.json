@@ -1,0 +1,135 @@
+[
+  {
+    "utc": "2026-10-16T09:45:52.159330+00:00",
+    "elapsed_seconds": 0.01,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n34486 34421    00:00   0.0   1248 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build\n",
+    "other_swiftpm": [
+      "31881 31847 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+      "34320 34315 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build"
+    ],
+    "log_bytes": 0,
+    "seconds_since_output": 0.17,
+    "disk_free_bytes": 4386828288
+  },
+  {
+    "utc": "2026-10-16T09:46:22.536794+00:00",
+    "elapsed_seconds": 30.39,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n34486 34421    00:30   6.7 166176 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build\n35480 34486    00:07  79.3 242048 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n35538 34486    00:05  79.3 218608 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n35540 34486    00:05  78.2 196320 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n35615 34486    00:00  15.6  46016 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n",
+    "other_swiftpm": [
+      "34896 31847 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+      "35221 34315 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build"
+    ],
+    "log_bytes": 1982,
+    "seconds_since_output": 0.13,
+    "disk_free_bytes": 3993374720
+  },
+  {
+    "utc": "2026-10-16T09:46:52.829897+00:00",
+    "elapsed_seconds": 60.68,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n34486 34421    01:00   2.1 151488 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build\n35480 34486    00:37  46.9 367328 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n36907 34486    00:00   0.6  15664 (clang)\n36908 36907    00:00  44.7  82112 (clang)\n36923 34486    00:00   0.7  15664 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang\n36924 36923    00:00   0.0  33232 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang\n36927 34486    00:00   0.0    176 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang\n",
+    "other_swiftpm": [
+      "34896 31847 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+      "36303 36200 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build"
+    ],
+    "log_bytes": 5094,
+    "seconds_since_output": 0.15,
+    "disk_free_bytes": 3894591488
+  },
+  {
+    "utc": "2026-10-16T09:47:23.132765+00:00",
+    "elapsed_seconds": 90.98,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n34486 34421    01:31   1.7 178784 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build\n38172 34486    00:01   0.7  15600 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang\n38173 38172    00:01  43.5  65296 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang\n38178 34486    00:01   1.3  15696 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang\n38179 34486    00:01   1.5  15728 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang\n38180 38178    00:01  34.3  54336 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang\n38181 38179    00:01  34.6  54208 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang\n38182 34486    00:00   2.0  15616 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang\n38183 38182    00:00   0.4  38960 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang\n",
+    "other_swiftpm": [
+      "34896 31847 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+      "36303 36200 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build"
+    ],
+    "log_bytes": 8616,
+    "seconds_since_output": 0.18,
+    "disk_free_bytes": 3769282560
+  },
+  {
+    "utc": "2026-10-16T09:47:52.563673+00:00",
+    "elapsed_seconds": 120.42,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n34486 34421    02:00  39.3 410896 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build\n39306 34486    00:09   0.0  13072 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang\n39307 39306    00:09  13.8 183792 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang\n39685 34486    00:02  15.3 116208 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n39713 34486    00:01  13.5  87120 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n",
+    "other_swiftpm": [
+      "34896 31847 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+      "36303 36200 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build"
+    ],
+    "log_bytes": 13185,
+    "seconds_since_output": 0.28,
+    "disk_free_bytes": 3535622144
+  },
+  {
+    "utc": "2026-10-16T09:48:22.992631+00:00",
+    "elapsed_seconds": 150.84,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n34486 34421    02:31   0.0 478752 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build\n40282 34486    00:13  86.9 275728 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n40326 34486    00:11  87.2 289664 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n40457 34486    00:06  87.4 324208 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n40515 34486    00:03  88.1 204896 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n40536 40515    00:03   0.0  10048 /Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\n",
+    "other_swiftpm": [
+      "34896 31847 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+      "40385 40343 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+    ],
+    "log_bytes": 14332,
+    "seconds_since_output": 2.18,
+    "disk_free_bytes": 3426717696
+  },
+  {
+    "utc": "2026-10-16T09:48:52.308092+00:00",
+    "elapsed_seconds": 180.16,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n34486 34421    03:00   1.2 499760 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build\n40791 34486    00:22  87.2 398400 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n41433 34486    00:03  93.4 253152 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n",
+    "other_swiftpm": [
+      "40649 31847 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+      "41435 40343 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+    ],
+    "log_bytes": 14954,
+    "seconds_since_output": 0.12,
+    "disk_free_bytes": 3359817728
+  },
+  {
+    "utc": "2026-10-16T09:49:22.580122+00:00",
+    "elapsed_seconds": 210.43,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n34486 34421    03:30   7.7 511632 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build\n42021 34486    00:06  20.9 157536 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n42029 34486    00:06  24.6 165184 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n42109 34486    00:03  20.8 125088 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n42179 34486    00:00  28.5  63744 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n",
+    "other_swiftpm": [
+      "40649 31847 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+      "41435 40343 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+    ],
+    "log_bytes": 15326,
+    "seconds_since_output": 0.18,
+    "disk_free_bytes": 2993455104
+  },
+  {
+    "utc": "2026-10-16T09:49:53.010882+00:00",
+    "elapsed_seconds": 240.86,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n34486 34421    04:01   0.0 380672 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build\n42697 34486    00:05  42.5 313008 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n",
+    "other_swiftpm": [
+      "40649 31847 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+      "41435 40343 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+    ],
+    "log_bytes": 16214,
+    "seconds_since_output": 3.17,
+    "disk_free_bytes": 2816552960
+  },
+  {
+    "utc": "2026-10-16T09:50:22.384280+00:00",
+    "elapsed_seconds": 270.24,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n34486 34421    04:30   0.0 336448 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build\n43072 34486    00:12  43.0 384784 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n43186 34486    00:09 268.3 404512 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n",
+    "other_swiftpm": [
+      "40649 31847 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+      "41435 40343 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+    ],
+    "log_bytes": 16415,
+    "seconds_since_output": 9.16,
+    "disk_free_bytes": 2473549824
+  },
+  {
+    "utc": "2026-10-16T09:50:52.648124+00:00",
+    "elapsed_seconds": 300.5,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n34486 34421    05:00   0.0 144384 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build\n43523 34486    00:23  17.5 488000 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n",
+    "other_swiftpm": [
+      "43790 31847 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build",
+      "43806 43804 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+      "44098 44096 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build"
+    ],
+    "log_bytes": 16505,
+    "seconds_since_output": 23.65,
+    "disk_free_bytes": 2225750016
+  }
+]

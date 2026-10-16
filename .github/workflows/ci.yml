@@ -10,28 +10,35 @@ jobs:
   swift-6-4-vapor-5:
     # An operator must provision this runner; no hosted image is claimed verified.
     runs-on: [self-hosted, macOS, ARM64, swift-6.4]
-    timeout-minutes: 45
+    timeout-minutes: 60
+    env:
+      # Required operator-provisioned runner variables; no default swift fallback.
+      R1_XCODE_DEVELOPER_DIR: ${{ vars.R1_XCODE_DEVELOPER_DIR }}
+      R1_SWIFT_TOOLCHAIN: ${{ vars.R1_SWIFT_TOOLCHAIN }}
+      PYTHONPYCACHEPREFIX: ${{ runner.temp }}/r1-python
     steps:
       - uses: actions/checkout@v4
-      - name: Show pinned toolchain
+      - name: Verify source integrity
         run: |
-          xcodebuild -version
-          swift --version
-          sw_vers
-          swift --version | python3 -c 'import sys; assert "Swift version 6.4" in sys.stdin.read()'
-      - name: Verify bootstrap integrity and direct dependencies
-        run: python3 Scripts/verify_bootstrap.py
-      - name: Resolve exact upstream dependencies
-        run: swift package resolve
-      - name: Build and test (Debug)
+          python3 Scripts/verify_bootstrap.py
+          git diff --check
+      - name: Cold normal resolution and frozen graph comparison
         run: |
-          swift build -c debug
-          swift test -c debug
-      - name: Build and test (Release)
+          cp Package.resolved "$RUNNER_TEMP/expected.Package.resolved"
+          rm Package.resolved
+          # The expected lock remains separate; resolution starts with no root lock.
+          python3 Scripts/ci_r1.py --require-cold --expected-lock "$RUNNER_TEMP/expected.Package.resolved" --profile "$RUNNER_TEMP/r1-profile" --logs Evidence/R1-CI --label cold-resolve --timeout 600 package resolve
+      - name: Native Debug and Release
         run: |
-          swift build -c release
-          swift test -c release
-      - name: Format and strict concurrency
-        run: |
-          swift format lint --strict --recursive Sources Tests
-          swift build -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors
+          for configuration in debug release; do
+            for operation in build test; do
+              python3 Scripts/ci_r1.py --profile "$RUNNER_TEMP/r1-profile" --logs Evidence/R1-CI --label "$operation-$configuration" "$operation" --disable-automatic-resolution -c "$configuration" --jobs 4 -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: R1-native-receipts
+          path: |
+            Evidence/R1-CI
+            Package.resolved

@@ -1,7 +1,7 @@
 # Control-Tower Review: Swift-Liquid-Vapor O0/O1 First Return
 
-**Date:** 2026-10-16  
-**Primary archive:** `Swift-Liquid-Vapor-O0O1-2026-10-16.zip`  
+**Date:** 2026-10-16
+**Primary archive:** `Swift-Liquid-Vapor-O0O1-2026-10-16.zip`
 **Review status:** core accepted provisionally; full integration blocked. No endorsement of release/publication.
 
 ## 1. Verified provenance and completeness

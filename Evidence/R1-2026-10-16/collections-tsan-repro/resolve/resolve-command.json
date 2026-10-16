@@ -1,0 +1,44 @@
+{
+  "argv": [
+    "/Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift",
+    "package",
+    "--package-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/Development/R1-Repro/collections-tsan",
+    "--scratch-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/collections-tsan/scratch",
+    "--cache-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/collections-tsan/cache",
+    "--config-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/collections-tsan/configuration",
+    "--security-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/collections-tsan/security",
+    "--manifest-cache",
+    "local",
+    "resolve"
+  ],
+  "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/Development/R1-Repro/collections-tsan",
+  "started_utc": "2026-10-16T10:11:36.203453+00:00",
+  "ended_utc": "2026-10-16T10:11:45.522341+00:00",
+  "pid": 86020,
+  "exit_code": 0,
+  "child_returncode": 0,
+  "timed_out": false,
+  "timeout_seconds": 300,
+  "resource_stop": false,
+  "minimum_free_bytes": 1073741824,
+  "elapsed_seconds": 9.32,
+  "stdout_stderr": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/Evidence/R1-2026-10-16/collections-tsan-repro/resolve/resolve.log",
+  "log_sha256": "44f21c74a0fdb6caa5f4fd8ebc04d436a299395273073d40827d69d8a415793f",
+  "disk_before": {
+    "total": 994662584320,
+    "used": 990999695360,
+    "free": 3662888960
+  },
+  "disk_after": {
+    "total": 994662584320,
+    "used": 991108988928,
+    "free": 3553595392
+  },
+  "samples": [],
+  "last_output": "Fetching https://github.com/apple/swift-collections.git from cache\nFetched https://github.com/apple/swift-collections.git from cache (3.77s)\nCreating working copy for https://github.com/apple/swift-collections.git\nWorking copy of https://github.com/apple/swift-collections.git resolved at a0cb0954ecb21e4e31b0070e6ed5674e8556685a\n"
+}

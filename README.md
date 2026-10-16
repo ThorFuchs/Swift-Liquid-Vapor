@@ -2,7 +2,17 @@
 
 **Vapor 5 integration for the dependency-free Swift-Liquid template engine.**
 
-> **Native qualification · 2026-10-16.** Full Swift 6.4 Debug and Release builds pass, with 57/57 tests in nine suites in each mode, actual Vapor witnesses, live HTTP/request isolation and an independent public consumer. Resolution requires the documented package-manager/compiler/SDK/library selection on this host. `Package.resolved` is genuine resolver output. Partial-name release policy and publication remain maintainer decisions. See `Documentation/Qualification/O0_5/STATUS.md`.
+> **R1 release hardening · 2026-10-16 — PARTIAL.** Native Swift 6.4 Debug,
+> Release and full ASan pass 62/62 tests each. Fresh cold resolution regenerated
+> the same genuine 31-pin lock; the independent TCP consumer passed 1/1. Full TSan
+> is blocked by a reproduced Swift Collections compilation diagnostic. Remote CI,
+> macOS 26.2 runtime and maintainer release decisions remain open. See the
+> [R1 dossier](Documentation/Qualification/R1/STATUS.md).
+
+The qualified selection uses the reviewed release SwiftPM with Xcode's matched
+compiler, SDK and manifest/plugin libraries. Default Vapor error responses and
+logging need a reviewed host policy before public deployment; the dossier includes
+actual disclosure probes and a tested middleware proposal. No release is published.
 
 This is a **standalone Git repository and a standalone SwiftPM package**, with one library product, `LiquidVapor`. Neither Swift-Liquid nor Vapor needs to depend on this package. It brings no additional JSON library or second Liquid language implementation.
 
@@ -33,6 +43,13 @@ Swift-Liquid                      vapor/vapor (Vapor 5 beta)
 - Preserves **Shopify Liquid escaping semantics**. Vapor returns `text/html`, but raw Liquid interpolation does **not** become automatically HTML-escaped. Use `| escape` for untrusted HTML-visible data.
 - Makes no automatic `Request` objects/headers/cookies/session data template-accessible; developers explicitly encode desired context.
 - Native Liquid engine errors, quota failures, unexpected custom filter errors, and `CancellationError` propagate. No success response on a failed render.
+
+Template declarations reject ambiguous names, but runtime root/include/render
+lookups use canonical-equivalent Swift String dictionary identity. ASCII names
+alone do not prevent non-ASCII aliases such as Kelvin sign and K. Use trusted
+templates and trusted selection values; do not authorize arbitrary template
+selection through this lookup API. The public policy choice remains deferred in
+[ADR-004](Documentation/Decisions/ADR-004-PARTIAL-NAME-RELEASE-POLICY.md).
 
 ## Developer usage — Vapor 5
 
@@ -82,8 +99,9 @@ python3 Scripts/verify_bootstrap.py
 ```
 
 Historical Swift 6.2.1 shim evidence and the earlier partial native return remain
-separate from the successful O0.5 native logs. Full Vapor sanitizers, other runtime
-platforms and a unified allocation ledger remain unqualified.
+separate from the successful O0.5 native logs. Current full-package sanitizer
+outcomes are recorded separately in the R1 dossier. Other runtime platforms and
+a unified allocation ledger remain unqualified.
 
 ## Status / roadmap
 

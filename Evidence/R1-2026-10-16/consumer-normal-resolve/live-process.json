@@ -1,0 +1,24 @@
+{
+  "pid": 88529,
+  "argv": [
+    "/Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift",
+    "package",
+    "--package-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/Development/R1-Consumer",
+    "--scratch-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/scratch",
+    "--cache-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/cache",
+    "--config-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/configuration",
+    "--security-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/security",
+    "--manifest-cache",
+    "local",
+    "resolve"
+  ],
+  "started_utc": "2026-10-16T10:13:24.717416+00:00",
+  "elapsed_seconds": 64.15,
+  "log_bytes": 13337,
+  "last_activity_seconds_ago": 6.2
+}

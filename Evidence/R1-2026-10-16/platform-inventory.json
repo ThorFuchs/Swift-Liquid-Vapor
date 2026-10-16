@@ -1,0 +1,17 @@
+{
+  "host_os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A5416b\n",
+  "host_arch": "arm64",
+  "local_vm_control_tools": {
+    "tart": null,
+    "prlctl": null,
+    "VBoxManage": null,
+    "utmctl": null
+  },
+  "available_execution_hosts": [
+    "local"
+  ],
+  "macOS_26_2_runtime": "NOT_EXECUTED: available host is macOS 27.0; no configured 26.2 test host/VM or VM controller discovered",
+  "linux": "NOT_EXECUTED",
+  "remote_ci": "BLOCKED: no configured git remote or external runner execution receipt",
+  "git_remotes": ""
+}

@@ -1,0 +1,25 @@
+{
+  "sanitizer": "address",
+  "disk_before": {
+    "total": 994662584320,
+    "used": 988791640064,
+    "free": 5870944256
+  },
+  "disk_after_completed_output_cleanup": {
+    "total": 994662584320,
+    "used": 986464677888,
+    "free": 8197906432
+  },
+  "normal_configuration_bytes": {
+    "Debug": 643921931,
+    "Release": 649650836
+  },
+  "required_free_bytes": 3022694332,
+  "safety_reserve_bytes": 1073741824,
+  "estimate": "reserve + three times largest measured native configuration; runtime reserve enforced",
+  "sanitizer_options": {
+    "ASAN_OPTIONS": null,
+    "TSAN_OPTIONS": null
+  },
+  "status": "LAUNCH"
+}

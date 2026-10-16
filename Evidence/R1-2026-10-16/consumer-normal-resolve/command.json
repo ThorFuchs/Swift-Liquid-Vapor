@@ -1,0 +1,56 @@
+{
+  "argv": [
+    "/Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift",
+    "package",
+    "--package-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/Development/R1-Consumer",
+    "--scratch-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/scratch",
+    "--cache-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/cache",
+    "--config-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/configuration",
+    "--security-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/security",
+    "--manifest-cache",
+    "local",
+    "resolve"
+  ],
+  "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/Development/R1-Consumer",
+  "started_utc": "2026-10-16T10:13:24.717416+00:00",
+  "ended_utc": "2026-10-16T10:14:29.882054+00:00",
+  "pid": 88529,
+  "exit_code": 0,
+  "child_returncode": 0,
+  "timed_out": false,
+  "timeout_seconds": 1200,
+  "resource_stop": false,
+  "minimum_free_bytes": 1073741824,
+  "elapsed_seconds": 65.16,
+  "stdout_stderr": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/Evidence/R1-2026-10-16/consumer-normal-resolve/resolve.log",
+  "log_sha256": "7bbbcc9a0ef6fff49fd1d94921894e1b255a9b0d53b784bc1120f3fb182451d8",
+  "disk_before": {
+    "total": 994662584320,
+    "used": 990867853312,
+    "free": 3794731008
+  },
+  "disk_after": {
+    "total": 994662584320,
+    "used": 990978990080,
+    "free": 3683594240
+  },
+  "samples": [],
+  "last_output": "beta.2 (0.47s)\nComputing version for https://github.com/vapor/routing-kit.git\nComputed https://github.com/vapor/routing-kit.git at 5.0.0-beta.3 (0.46s)\nCreating working copy for https://github.com/vapor/console-kit.git\nWorking copy of https://github.com/vapor/console-kit.git resolved at 5.0.0-beta.2\nCreating working copy for https://github.com/apple/swift-async-algorithms.git\nWorking copy of https://github.com/apple/swift-async-algorithms.git resolved at 1.1.5\nCreating working copy for https://github.com/apple/swift-http-types\nWorking copy of https://github.com/apple/swift-http-types resolved at 1.8.0\nCreating working copy for https://github.com/apple/swift-numerics.git\nWorking copy of https://github.com/apple/swift-numerics.git resolved at 1.1.1\nCreating working copy for https://github.com/apple/swift-nio.git\nWorking copy of https://github.com/apple/swift-nio.git resolved at 2.104.0\nCreating working copy for https://github.com/apple/swift-distributed-tracing.git\nWorking copy of https://github.com/apple/swift-distributed-tracing.git resolved at 1.5.0\nCreating working copy for https://github.com/vapor/multipart-kit.git\nWorking copy of https://github.com/vapor/multipart-kit.git resolved at 5.0.0-beta.2\nCreating working copy for https://github.com/apple/swift-nio-transport-services.git\nWorking copy of https://github.com/apple/swift-nio-transport-services.git resolved at 1.28.0\nCreating working copy for https://github.com/apple/swift-service-context.git\nWorking copy of https://github.com/apple/swift-service-context.git resolved at 1.3.0\nCreating working copy for https://github.com/apple/swift-http-api-proposal.git\nWorking copy of https://github.com/apple/swift-http-api-proposal.git resolved at 0.2.1\nCreating working copy for https://github.com/vapor/routing-kit.git\nWorking copy of https://github.com/vapor/routing-kit.git resolved at 5.0.0-beta.3\nCreating working copy for https://github.com/apple/swift-collections\nWorking copy of https://github.com/apple/swift-collections resolved at 1.6.0\nCreating working copy for https://github.com/apple/swift-asn1.git\nWorking copy of https://github.com/apple/swift-asn1.git resolved at 1.7.3\nCreating working copy for https://github.com/apple/swift-configuration.git\nWorking copy of https://github.com/apple/swift-configuration.git resolved at 1.2.2\nCreating working copy for https://github.com/vapor/vapor.git\nWorking copy of https://github.com/vapor/vapor.git resolved at 88754c79b3bb298e2ff2765b092691aae8c757b1\nCreating working copy for https://github.com/apple/swift-nio-ssl.git\nWorking copy of https://github.com/apple/swift-nio-ssl.git resolved at 2.37.5\nCreating working copy for https://github.com/apple/swift-http-structured-headers.git\nWorking copy of https://github.com/apple/swift-http-structured-headers.git resolved at 1.7.0\nCreating working copy for https://github.com/swift-server/async-http-client.git\nWorking copy of https://github.com/swift-server/async-http-client.git resolved at 1.35.0\nCreating working copy for https://github.com/swift-server/swift-http-server.git\nWorking copy of https://github.com/swift-server/swift-http-server.git resolved at 0.3.0\nCreating working copy for https://github.com/swiftlang/swift-syntax.git\nWorking copy of https://github.com/swiftlang/swift-syntax.git resolved at 602.0.0\nCreating working copy for https://github.com/apple/swift-certificates.git\nWorking copy of https://github.com/apple/swift-certificates.git resolved at 1.21.0\nCreating working copy for https://github.com/apple/swift-crypto.git\nWorking copy of https://github.com/apple/swift-crypto.git resolved at 5.0.1\nCreating working copy for https://github.com/apple/swift-system.git\nWorking copy of https://github.com/apple/swift-system.git resolved at 1.8.1\nCreating working copy for https://github.com/apple/swift-nio-http2.git\nWorking copy of https://github.com/apple/swift-nio-http2.git resolved at 1.46.0\nCreating working copy for https://github.com/apple/swift-nio-extras.git\nWorking copy of https://github.com/apple/swift-nio-extras.git resolved at 1.35.1\nCreating working copy for https://github.com/ThorFuchs/Swift-Liquid.git\nWorking copy of https://github.com/ThorFuchs/Swift-Liquid.git resolved at fb81cf4ff01f1bf098ceb5fff65638b1271294e0\nCreating working copy for https://github.com/apple/swift-algorithms.git\nWorking copy of https://github.com/apple/swift-algorithms.git resolved at 1.2.1\nCreating working copy for https://github.com/swift-server/swift-service-lifecycle.git\nWorking copy of https://github.com/swift-server/swift-service-lifecycle.git resolved at 2.13.0\nCreating working copy for https://github.com/apple/swift-atomics.git\nWorking copy of https://github.com/apple/swift-atomics.git resolved at 1.3.1\nCreating working copy for https://github.com/apple/swift-log.git\nWorking copy of https://github.com/apple/swift-log.git resolved at 1.16.1\nCreating working copy for https://github.com/apple/swift-metrics.git\nWorking copy of https://github.com/apple/swift-metrics.git resolved at 2.12.0\n",
+  "source_before": {
+    "Package.swift": "ce52ff9f8811ba18f8fedc431a730521caf011fe4c0e0462942f1110c4f58f34",
+    "Sources/R1Consumer/Example.swift": "e2403a2dc5990eecc4c4c05944ba1095f4e704029b0cd021a7f519ae3589609e",
+    "Tests/R1ConsumerTests/LifecycleTests.swift": "e2de4de6aa83d63372a2380db0479cf7ec7283e23f794f48a192ab76f04f9337"
+  },
+  "source_after": {
+    "Package.swift": "ce52ff9f8811ba18f8fedc431a730521caf011fe4c0e0462942f1110c4f58f34",
+    "Sources/R1Consumer/Example.swift": "e2403a2dc5990eecc4c4c05944ba1095f4e704029b0cd021a7f519ae3589609e",
+    "Tests/R1ConsumerTests/LifecycleTests.swift": "e2de4de6aa83d63372a2380db0479cf7ec7283e23f794f48a192ab76f04f9337"
+  },
+  "lock_before": null,
+  "lock_after": "3c6a4cd26c6f32c4bbb17afc47e6b00458e20b1b99f1f14e386d4651b81b27c6"
+}

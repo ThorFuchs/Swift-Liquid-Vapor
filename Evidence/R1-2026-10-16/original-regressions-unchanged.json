@@ -1,0 +1,22 @@
+{
+  "unchanged_accepted_shipping_files": {
+    "Sources/LiquidVapor/LiquidVaporContextEncoder.swift": "f8e82b1833dbf356f057c1ba054c0e403a735497b44fb529da8adfdf36d5a31f",
+    "Sources/LiquidVapor/LiquidVaporError.swift": "325e9317a1460b53bcab7a609960e6df8e4172e8efdc077ece63ea92c21ea0f2",
+    "Sources/LiquidVapor/LiquidVaporRenderer.swift": "315692bf6e7e1f8735e2c996020de2e76dfc992c1ffebb39089e86fd8421e755",
+    "Sources/LiquidVapor/LiquidVaporTemplates.swift": "1d100947b85d939117f689bce9a59ef954177dbc42edbd71b55f3f9e904226aa",
+    "Tests/LiquidVaporTests/ContextEncodingTests.swift": "bacf7a00a77aa322d9bb32350be1eb105266b44417394c6d1da38c9d19fa08fc",
+    "Tests/LiquidVaporTests/CoreCompositionTests.swift": "eb1bf13eb103032929f9a3b6c0705b2cc687c59d139ebc9528eb6adb0246bc06",
+    "Tests/LiquidVaporTests/EncoderAdversarialTests.swift": "14a33e7677ffc456807102bc96f18047e6967ac237b1a561fc207281fb70808b",
+    "Tests/LiquidVaporTests/Fixtures/card.liquid": "207fee9b89cc77659bb2234d42e5099a695d9ee4c06ac5111524fdcb8d024e74",
+    "Tests/LiquidVaporTests/Fixtures/hello.liquid": "857d607517e15998fd1edc9e1007de9f8a660575db8243cb8b0c9792d20dce7e",
+    "Tests/LiquidVaporTests/Fixtures/partial.liquid": "4b3471382e5977565ed633e228348b0a11974d5835e39df5cb8a882bd906c5a7",
+    "Tests/LiquidVaporTests/PublicationBoundaryTests.swift": "162bfd258b93196ee28583c00353077a8659712a958451d21e713366919b6d59",
+    "Tests/LiquidVaporTests/RendererTests.swift": "29e060d5b81ae5ffc7eb2fc2f2217c28b78520c1df753127ac4d0df008acb962",
+    "Tests/LiquidVaporTests/SemanticQualificationTests.swift": "0430e0e75e8ad5d23e673a1c0fe67823016bc87f5a4842d3ff33da69d45ba406",
+    "Tests/LiquidVaporTests/TemplateAdversarialTests.swift": "97f81186ea6368c77d21fb5b43acc05b62cf803733e64c49acf7bd47cfdc9ecd",
+    "Tests/LiquidVaporTests/TemplatesTests.swift": "de307834a38266e1d9a3fa4361070b3db814e22d40060517cf9c1e05d51d4b61",
+    "Tests/LiquidVaporTests/VaporIntegrationTests.swift": "1852c45d9beced86da5c08601d1659a5450dc28da34f605e7c9088d90dc8fcfb",
+    "Examples/MinimalVapor5.swift.example": "e2403a2dc5990eecc4c4c05944ba1095f4e704029b0cd021a7f519ae3589609e"
+  },
+  "qualification": "All original Sources, Tests, fixtures and Examples byte-identical to accepted c1fea231; R1 tests added separately"
+}

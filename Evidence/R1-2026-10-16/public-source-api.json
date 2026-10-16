@@ -1,0 +1,82 @@
+{
+  "shipping_files": [
+    {
+      "path": "Package.swift",
+      "sha256": "528d76f08a1da88fd57371a9872e441684d36ffff89ce3bbd6f551d22f0e308f",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "Sources/LiquidVapor/LiquidVaporContextEncoder.swift",
+      "sha256": "f8e82b1833dbf356f057c1ba054c0e403a735497b44fb529da8adfdf36d5a31f",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "Sources/LiquidVapor/LiquidVaporError.swift",
+      "sha256": "325e9317a1460b53bcab7a609960e6df8e4172e8efdc077ece63ea92c21ea0f2",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "Sources/LiquidVapor/LiquidVaporRenderer.swift",
+      "sha256": "315692bf6e7e1f8735e2c996020de2e76dfc992c1ffebb39089e86fd8421e755",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "Sources/LiquidVapor/LiquidVaporTemplates.swift",
+      "sha256": "1d100947b85d939117f689bce9a59ef954177dbc42edbd71b55f3f9e904226aa",
+      "unchanged_from_baseline": true
+    }
+  ],
+  "compiler_abi_snapshot_sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+  "public_declarations": {
+    "Sources/LiquidVapor/LiquidVaporContextEncoder.swift": [
+      "public struct LiquidVaporContextEncoder: Sendable {",
+      "public struct Limits: Sendable, Equatable {",
+      "public var maxNodes: Int",
+      "public var maxDepth: Int",
+      "public var maxUTF8Bytes: Int",
+      "public init(maxNodes: Int = 100_000, maxDepth: Int = 64, maxUTF8Bytes: Int = 8_388_608) {",
+      "public let limits: Limits",
+      "public init(limits: Limits = .init()) { self.limits = limits }",
+      "public func encode<T: Encodable>(_ value: T) throws -> LiquidObject {"
+    ],
+    "Sources/LiquidVapor/LiquidVaporError.swift": [
+      "public enum LiquidVaporError: Error, Sendable, Equatable, CustomStringConvertible {",
+      "public var description: String {"
+    ],
+    "Sources/LiquidVapor/LiquidVaporRenderer.swift": [
+      "public struct LiquidVaporRenderer: ViewRenderer, Sendable {",
+      "public let engine: LiquidEngine",
+      "public let templates: LiquidVaporTemplates",
+      "public let encoder: LiquidVaporContextEncoder",
+      "public init(",
+      "public func `for`(_ request: Request) -> any ViewRenderer { self }",
+      "public func render<E: Encodable>(_ name: String, _ context: E) async throws -> View {",
+      "public func renderLiquid(_ name: String, context: LiquidObject) async throws -> View {"
+    ],
+    "Sources/LiquidVapor/LiquidVaporTemplates.swift": [
+      "public struct LiquidVaporTemplates: Sendable {",
+      "public struct Source: Sendable {",
+      "public let name: String",
+      "public let text: String",
+      "public init(_ name: String, _ text: String) {",
+      "public init(_ name: String, utf8: [UInt8]) throws {",
+      "public let compiled: [String: LiquidTemplate]",
+      "public let count: Int",
+      "public init(",
+      "public func template(named name: String) throws -> LiquidTemplate {"
+    ]
+  },
+  "abi_compatibility_claim": "No binary stability promise; compiler-produced public ABI snapshot and unchanged source signatures",
+  "compiler_abi_snapshot_status": "NONQUALIFYING NO_MODULE placeholder: no ABI stability or populated ABI dump claimed",
+  "optional_symbolgraph_attempts": [
+    "Initial invocation failed with private-cache selection omitted (cache write denied, then signal 11); corrected private cache invocation reached 60-second bound. Public source signatures and native witness symbols are separate evidence."
+  ],
+  "public_symbolgraph": [
+    {
+      "file": "Evidence/R1-2026-10-16/public-symbolgraph-final/LiquidVapor.symbols.json",
+      "sha256": "6a7bbd7e826127076dcdee7c625d47d9c216eeb5f7e8327b0a809c87db03a262",
+      "symbol_count": 53
+    }
+  ],
+  "public_symbolgraph_status": "PASS: actual native module, with generated Clang module maps; original failed tool setup retained"
+}

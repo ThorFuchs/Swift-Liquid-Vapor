@@ -1,0 +1,12 @@
+[
+  {
+    "override": "SWIFT_EXEC",
+    "result": "REJECTED_BEFORE_PACKAGE_MANAGER_VERSION_OR_OPERATION",
+    "reason": "Conflicting override: SWIFT_EXEC"
+  },
+  {
+    "override": "SWIFTPM_CUSTOM_LIBS_DIR",
+    "result": "REJECTED_BEFORE_PACKAGE_MANAGER_VERSION_OR_OPERATION",
+    "reason": "Conflicting override: SWIFTPM_CUSTOM_LIBS_DIR"
+  }
+]

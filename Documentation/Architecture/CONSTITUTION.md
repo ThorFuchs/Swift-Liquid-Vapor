@@ -1,6 +1,7 @@
 # LiquidVapor architecture constitution v1.0
 
-**Status:** normative constraints for an unqualified bootstrap; no release conformance claim.
+**Status:** normative constraints; O0.5 native engineering accepted, R1 release
+hardening tracked separately. No public release conformance claim.
 
 **LV-001 Dependency direction.** `LiquidVapor` imports `Liquid` and `Vapor`; Swift-Liquid imports neither `LiquidVapor` nor `Vapor` and retains zero external SwiftPM dependencies.
 

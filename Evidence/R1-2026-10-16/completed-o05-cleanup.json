@@ -1,0 +1,29 @@
+{
+  "reason": "Completed O0.5 build output cleanup after immutable original ZIP integrity verification; source checkouts and all logs retained",
+  "disk_before": {
+    "total": 994662584320,
+    "used": 990967992320,
+    "free": 3694592000
+  },
+  "paths": [
+    {
+      "path": ".build/O0_5-2026-10-16/full-native-release-pm/scratch/out",
+      "files": 9543,
+      "bytes": 1117128048,
+      "executables": {
+        "Products/Release/LiquidVaporTests.xctest/Contents/MacOS/LiquidVaporTests": "db0b8cee1947ea9df4f2f2b30d122b897d928b4f6567af03fbe16b7fa7ccb39f"
+      }
+    },
+    {
+      "path": ".build/O0_5-2026-10-16/public-consumer-native/scratch/out",
+      "files": 23861,
+      "bytes": 1046267622,
+      "executables": {}
+    }
+  ],
+  "disk_after": {
+    "total": 994662584320,
+    "used": 988764344320,
+    "free": 5898240000
+  }
+}

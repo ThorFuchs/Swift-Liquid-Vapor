@@ -1,0 +1,42 @@
+[
+  {
+    "process_lifetime_peak_before_bytes": 43712512,
+    "process_lifetime_peak_after_bytes": 49512448,
+    "registry_plus_root_source_charge": 22,
+    "model_value_utf8_bytes": 786432,
+    "output_utf8_bytes": 786432,
+    "source_utf8_bytes": 11,
+    "model_key_utf8_bytes": 5,
+    "lane": "fresh-test-debug-third"
+  },
+  {
+    "registry_plus_root_source_charge": 22,
+    "model_value_utf8_bytes": 786432,
+    "source_utf8_bytes": 11,
+    "model_key_utf8_bytes": 5,
+    "process_lifetime_peak_after_bytes": 50544640,
+    "process_lifetime_peak_before_bytes": 46907392,
+    "output_utf8_bytes": 786432,
+    "lane": "final-test-release"
+  },
+  {
+    "model_value_utf8_bytes": 786432,
+    "registry_plus_root_source_charge": 22,
+    "process_lifetime_peak_after_bytes": 129974272,
+    "source_utf8_bytes": 11,
+    "model_key_utf8_bytes": 5,
+    "process_lifetime_peak_before_bytes": 120504320,
+    "output_utf8_bytes": 786432,
+    "lane": "full-address"
+  },
+  {
+    "process_lifetime_peak_after_bytes": 43417600,
+    "model_value_utf8_bytes": 786432,
+    "registry_plus_root_source_charge": 22,
+    "process_lifetime_peak_before_bytes": 39845888,
+    "model_key_utf8_bytes": 5,
+    "output_utf8_bytes": 786432,
+    "source_utf8_bytes": 11,
+    "lane": "isolated-memory"
+  }
+]

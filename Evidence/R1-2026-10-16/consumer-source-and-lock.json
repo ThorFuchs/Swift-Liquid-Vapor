@@ -1,0 +1,13 @@
+{
+  "source_copy_sha256": "e2403a2dc5990eecc4c4c05944ba1095f4e704029b0cd021a7f519ae3589609e",
+  "byte_identical_public_example": true,
+  "product_imports": [
+    "import LiquidVapor",
+    "import Vapor"
+  ],
+  "actual_consumer_lock_sha256": "3c6a4cd26c6f32c4bbb17afc47e6b00458e20b1b99f1f14e386d4651b81b27c6",
+  "pin_states_equal": true,
+  "pin_count": 31,
+  "consumer_originHash": "ce52ff9f8811ba18f8fedc431a730521caf011fe4c0e0462942f1110c4f58f34",
+  "root_originHash": "528d76f08a1da88fd57371a9872e441684d36ffff89ce3bbd6f551d22f0e308f"
+}

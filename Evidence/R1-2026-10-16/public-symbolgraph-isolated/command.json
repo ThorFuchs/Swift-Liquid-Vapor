@@ -1,0 +1,11 @@
+{
+  "tool": "xcrun swift-symbolgraph-extract",
+  "module": "LiquidVapor",
+  "target": "arm64-apple-macos26.2",
+  "module_cache": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/api-module-cache",
+  "timeout_seconds": 60,
+  "exit_code": 124,
+  "child_terminated_by": "Python subprocess.run timeout; process killed and reaped",
+  "status": "NONQUALIFYING",
+  "capture_limitation": "Timeout exception was printed to command terminal; no complete stderr file was saved. Do not interpret as a compiler defect."
+}

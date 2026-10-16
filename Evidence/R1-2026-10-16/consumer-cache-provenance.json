@@ -1,0 +1,14 @@
+{
+  "utc": "2026-10-16T09:58:21.450793+00:00",
+  "argv": [
+    "cp",
+    "-cR",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/cold/cache",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/cache"
+  ],
+  "exit_code": 0,
+  "provenance": "Independent writable APFS clone of this task completed resolver repository cache; consumer resolution is WARM, not cold",
+  "shared_global_cache_modified": false,
+  "consumer_scratch_preexisting": false,
+  "consumer_root_lock_preexisting": false
+}

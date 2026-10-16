@@ -1,0 +1,69 @@
+0000000000001f68 S mangled name ref for type metadata for Foundation.ContiguousBytes
+00000000000020a0 D demangling cache variable for type metadata for Foundation.ContiguousBytes
+0000000000001e60 T outlined init with take of Foundation.ContiguousBytes
+00000000000012a4 T function signature specialization <Arg[1] = Dead> of Foundation.Data._Representation.init(count: Swift.Int) -> Foundation.Data._Representation
+0000000000001de0 T outlined consume of Foundation.Data._Representation
+0000000000001e20 T outlined copy of Foundation.Data._Representation
+000000000000119c T function signature specialization <Arg[1] = Dead> of Foundation.Data._Representation.init(Swift.UnsafeRawBufferPointer) -> Foundation.Data._Representation
+00000000000008a0 T generic specialization <Swift.String.UTF8View> of Foundation.Data.init<A where A: Swift.Sequence, A.Element == Swift.UInt8>(A) -> Foundation.Data
+0000000000001170 T closure #2 (Swift.UnsafeRawBufferPointer) -> Foundation.Data._Representation in Foundation.Data.init<A where A: Swift.Sequence, A.Element == Swift.UInt8>(A) -> Foundation.Data
+0000000000000e70 T generic specialization <Swift.String.UTF8View> of closure #4 (Swift.UnsafeMutableRawBufferPointer) -> () in Foundation.Data.init<A where A: Swift.Sequence, A.Element == Swift.UInt8>(A) -> Foundation.Data
+0000000000001f08 S mangled name ref for type metadata for Foundation.Date?
+0000000000002000 D demangling cache variable for type metadata for Foundation.Date?
+0000000000000538 T LiquidVapor.LiquidVaporRenderer.renderLiquid(_: Swift.String, context: Liquid.LiquidObject) async throws -> Vapor.View
+0000000000001ee0 S async function pointer to LiquidVapor.LiquidVaporRenderer.renderLiquid(_: Swift.String, context: Liquid.LiquidObject) async throws -> Vapor.View
+0000000000001ee8 S protocol conformance descriptor for LiquidVapor.LiquidVaporRenderer : Vapor.ViewRenderer in LiquidVapor
+0000000000001fb8 S protocol witness table for LiquidVapor.LiquidVaporRenderer : Vapor.ViewRenderer in LiquidVapor
+0000000000000780 T protocol witness for Vapor.ViewRenderer.for(Vapor.Request) -> Vapor.ViewRenderer in conformance LiquidVapor.LiquidVaporRenderer : Vapor.ViewRenderer in LiquidVapor
+00000000000007b0 T protocol witness for Vapor.ViewRenderer.render<A where A1: Swift.Encodable>(Swift.String, A1) async throws -> Vapor.View in conformance LiquidVapor.LiquidVaporRenderer : Vapor.ViewRenderer in LiquidVapor
+0000000000001ef8 S async function pointer to protocol witness for Vapor.ViewRenderer.render<A where A1: Swift.Encodable>(Swift.String, A1) async throws -> Vapor.View in conformance LiquidVapor.LiquidVaporRenderer : Vapor.ViewRenderer in LiquidVapor
+0000000000001340 T function signature specialization <Arg[1] = Dead> of static LiquidVapor.LiquidVaporRenderer.finalizeView(Swift.String) throws -> Vapor.View
+0000000000000168 T LiquidVapor.LiquidVaporRenderer.for(Vapor.Request) -> Vapor.ViewRenderer
+0000000000000000 T LiquidVapor.LiquidVaporRenderer.engine.getter : Liquid.LiquidEngine
+0000000000001f00 S property descriptor for LiquidVapor.LiquidVaporRenderer.engine : Liquid.LiquidEngine
+00000000000000b8 T LiquidVapor.LiquidVaporRenderer.init(engine: Liquid.LiquidEngine, templates: LiquidVapor.LiquidVaporTemplates, encoder: LiquidVapor.LiquidVaporContextEncoder) -> LiquidVapor.LiquidVaporRenderer
+0000000000000240 T LiquidVapor.LiquidVaporRenderer.render<A where A: Swift.Encodable>(Swift.String, A) async throws -> Vapor.View
+0000000000001ed8 S async function pointer to LiquidVapor.LiquidVaporRenderer.render<A where A: Swift.Encodable>(Swift.String, A) async throws -> Vapor.View
+0000000000000090 T LiquidVapor.LiquidVaporRenderer.encoder.getter : LiquidVapor.LiquidVaporContextEncoder
+0000000000001f00 S property descriptor for LiquidVapor.LiquidVaporRenderer.encoder : LiquidVapor.LiquidVaporContextEncoder
+0000000000000024 T LiquidVapor.LiquidVaporRenderer.templates.getter : LiquidVapor.LiquidVaporTemplates
+0000000000001f00 S property descriptor for LiquidVapor.LiquidVaporRenderer.templates : LiquidVapor.LiquidVaporTemplates
+00000000000020f8 S reflection metadata field descriptor LiquidVapor.LiquidVaporRenderer
+0000000000000058 T type metadata accessor for LiquidVapor.LiquidVaporRenderer
+0000000000002070 D full type metadata for LiquidVapor.LiquidVaporRenderer
+0000000000002060 D type metadata singleton initialization cache for LiquidVapor.LiquidVaporRenderer
+00000000000020b4 S nominal type descriptor for LiquidVapor.LiquidVaporRenderer
+0000000000001d64 T type metadata completion function for LiquidVapor.LiquidVaporRenderer
+0000000000002080 D type metadata for LiquidVapor.LiquidVaporRenderer
+0000000000002008 D value witness table for LiquidVapor.LiquidVaporRenderer
+0000000000001498 T initializeBufferWithCopyOfBuffer value witness for LiquidVapor.LiquidVaporRenderer
+00000000000017f8 T assignWithCopy value witness for LiquidVapor.LiquidVaporRenderer
+00000000000016cc T initializeWithCopy value witness for LiquidVapor.LiquidVaporRenderer
+0000000000001c58 T getEnumTagSinglePayload value witness for LiquidVapor.LiquidVaporRenderer
+0000000000001ce0 T storeEnumTagSinglePayload value witness for LiquidVapor.LiquidVaporRenderer
+0000000000001ad0 T assignWithTake value witness for LiquidVapor.LiquidVaporRenderer
+00000000000019b8 T initializeWithTake value witness for LiquidVapor.LiquidVaporRenderer
+0000000000001640 T destroy value witness for LiquidVapor.LiquidVaporRenderer
+00000000000020a8 S module descriptor LiquidVapor
+0000000000000124 T outlined init with take of Liquid.LiquidEngine
+00000000000004fc T outlined consume of Liquid.ASTNode
+00000000000001c0 T ___swift_allocate_boxed_opaque_existential_1
+0000000000001e9c T ___swift_destroy_boxed_opaque_existential_1
+00000000000015f0 T ___swift_instantiateConcreteTypeFromMangledNameV2
+0000000000001e78 T ___swift_project_boxed_opaque_existential_1
+0000000000001f70 S ___swift_reflection_version
+0000000000001f90 S __swift_FORCE_LOAD_$_swiftCoreFoundation_$_LiquidVapor
+0000000000001f98 S __swift_FORCE_LOAD_$_swiftDispatch_$_LiquidVapor
+0000000000001f78 S __swift_FORCE_LOAD_$_swiftFoundation_$_LiquidVapor
+0000000000001fa8 S __swift_FORCE_LOAD_$_swiftIOKit_$_LiquidVapor
+0000000000001f88 S __swift_FORCE_LOAD_$_swiftObjectiveC_$_LiquidVapor
+0000000000001fa0 S __swift_FORCE_LOAD_$_swiftXPC_$_LiquidVapor
+0000000000001f80 S __swift_FORCE_LOAD_$_swift_Builtin_float_$_LiquidVapor
+0000000000001fb0 S __swift_FORCE_LOAD_$_swiftos_$_LiquidVapor
+0000000000001460 T __swift_implicitisolationactor_to_executor_cast
+0000000000001ff2 S _symbolic _____ 11LiquidVapor0aB14ContextEncoderV
+0000000000001fe0 S _symbolic _____ 11LiquidVapor0aB8RendererV
+0000000000001fec S _symbolic _____ 11LiquidVapor0aB9TemplatesV
+0000000000001fe6 S _symbolic _____ 6Liquid0A6EngineV
+0000000000001fd8 S _symbolic _____Sg 10Foundation4DateV
+0000000000001ff8 S _symbolic ______p 10Foundation15ContiguousBytesP

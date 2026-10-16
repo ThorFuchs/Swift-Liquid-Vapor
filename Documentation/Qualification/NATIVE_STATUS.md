@@ -1,3 +1,11 @@
+# R1 follow-up
+
+O0.5 is accepted for its executed native scope. Current release-hardening evidence,
+62-test Debug/Release qualification, cold-resolution reproducibility, actual HTTP
+disclosure probes, sanitizer outcomes and remaining decisions are in
+`Documentation/Qualification/R1/STATUS.md`. The original O0.5 receipts below remain
+historical and unchanged; no remote CI or macOS 26.2 runtime pass is inferred.
+
 # Native qualification — 2026-10-16, O0.5 return
 
 **Full local native Debug/Release qualification PASS; maintainer review pending.**

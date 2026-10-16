@@ -1,8 +1,8 @@
 # Swift-Liquid-Vapor — O0/O1 Control-Tower Review and O0.5 Next Wave
 
-**Issued:** 16 October 2026 · **Scope:** rigorous review of first return; focused next-wave authorization proposal.  
-**Primary evidence:** user-supplied `Swift-Liquid-Vapor-O0O1-2026-10-16.zip`; preserve that archive unchanged.  
-**Returned commit:** `c594cd30527bb725a31662144df5efcf0e4aaea5` on `codex/o0-o1-native-qualification`.  
+**Issued:** 16 October 2026 · **Scope:** rigorous review of first return; focused next-wave authorization proposal.
+**Primary evidence:** user-supplied `Swift-Liquid-Vapor-O0O1-2026-10-16.zip`; preserve that archive unchanged.
+**Returned commit:** `c594cd30527bb725a31662144df5efcf0e4aaea5` on `codex/o0-o1-native-qualification`.
 **Disposition:** **ACCEPT native core qualification provisionally; HOLD full O0/O1 completion and every release/publication claim.**
 
 The return contains successful native Liquid-core tests and clean sanitizer lanes, but no native Vapor 5 full-graph build, ViewRenderer conformance witness, VaporTesting route result, or HTTP response qualification. The next wave is not a new feature sprint. It is the **O0.5 SwiftPM graph/build unblock and native integration qualification** wave.

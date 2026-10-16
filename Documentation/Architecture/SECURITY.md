@@ -27,3 +27,22 @@ Tests must verify raw `<script>` strings remain raw without a filter, and `| esc
 8. Sandbox future file sources and ensure no ambient credentials, network or disk access.
 
 **Release criterion:** source-backed security tests, threat analysis and explicit claim scope. Never advertise 'secure templates' in the abstract without specifying trust assumptions, permissions and output contexts.
+
+## Pinned Vapor error middleware
+
+Thrown render failures do not publish a View, but the application's error and
+logging middleware own the resulting response. Vapor beta.4 can disclose host
+error descriptions in Debug, even when Environment.production is selected:
+Environment.isRelease follows compilation. Release hides ordinary error reasons,
+while AbortError reasons/headers and DebuggableError reasons have distinct exposed
+branches. Default error logging also receives error and User-Agent metadata.
+Review these surfaces before public deployment. R1's actual HTTP probes and
+test-only fixed-envelope middleware proposal are described in
+`Documentation/Qualification/R1/HTTP_ERROR_REDACTION.md`; the adapter does not
+install or silently choose that application policy.
+
+Template declaration validation does not make runtime template lookup scalar-exact.
+ASCII declarations can still alias non-ASCII spellings, including K/Kelvin sign.
+Use trusted templates/selection values and exact caller validation at every dynamic
+lookup boundary when selection affects authorization. ADR-004 keeps public release
+policy pending maintainer sign-off.

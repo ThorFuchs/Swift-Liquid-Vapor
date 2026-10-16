@@ -1,0 +1,39 @@
+[
+  {
+    "utc": "2026-10-16T10:13:24.723747+00:00",
+    "elapsed_seconds": 0.01,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n88529 88309    00:00   0.0   8624 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-package\n",
+    "other_swiftpm": [
+      "86119 74777 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-test",
+      "86640 52653 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+      "88209 83769 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+    ],
+    "log_bytes": 0,
+    "seconds_since_output": 0.59,
+    "disk_free_bytes": 3794272256
+  },
+  {
+    "utc": "2026-10-16T10:13:55.446633+00:00",
+    "elapsed_seconds": 30.73,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n88529 88309    00:31   1.7  28160 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-package\n91456 88529    00:00   0.1     32 (async-http-clien)\n",
+    "other_swiftpm": [
+      "86119 74777 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-test",
+      "86640 52653 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+      "88209 83769 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+    ],
+    "log_bytes": 5671,
+    "seconds_since_output": 0.1,
+    "disk_free_bytes": 3404800000
+  },
+  {
+    "utc": "2026-10-16T10:14:25.686091+00:00",
+    "elapsed_seconds": 60.97,
+    "tree": "  PID  PPID  ELAPSED  %CPU    RSS COMM\n88529 88309    01:01   4.1  34960 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-package\n96192 88529    00:00  10.8  34928 (swift-driver)\n96215 96192    00:00   1.8  14992 (clang)\n96216 96215    00:00   4.8  47456 (ld)\n96219 88529    00:00   0.0      0 (swift-package)\n",
+    "other_swiftpm": [
+      "96190 83769 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+    ],
+    "log_bytes": 13337,
+    "seconds_since_output": 3.19,
+    "disk_free_bytes": 3676938240
+  }
+]

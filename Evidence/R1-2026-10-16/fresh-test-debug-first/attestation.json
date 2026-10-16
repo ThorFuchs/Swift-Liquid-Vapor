@@ -1,0 +1,81 @@
+{
+  "swiftpm_version": "Swift Package Manager - Swift 6.4.0-dev",
+  "compiler_version": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "xcode": "Xcode 27.2\nBuild version 27B5019j",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A5416b",
+  "architecture": "arm64",
+  "hardware": "MacBookPro18,2",
+  "environment": {
+    "DEVELOPER_DIR": "/Applications/Xcode-beta.app/Contents/Developer",
+    "SDKROOT": "/Applications/Xcode-beta.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "SWIFT_EXEC": "/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "SWIFTPM_CUSTOM_LIBS_DIR": "/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm"
+  },
+  "binary_sha256": {
+    "/Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift": "79ae5c26645489fb783ae980f0f1bdae810f90fb180c9ac39808807b65e9fd69",
+    "/Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-package": "dcfa941b8ffec3aa150e016db96581b6856c69c0ba8a8d843f4bc8224bd238a3",
+    "/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc": "74f6a25ef096e0379e02c88437af61b4f5d3d4a2ce731fd12ed0cd98ff597650",
+    "/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI/libPackageDescription.dylib": "de3ab8b107be97ca7bcae47d41bf1a6d36e2eb4ac5f13c1b6f3cecb71f59e339",
+    "/Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/PluginAPI/libPackagePlugin.dylib": "bca0ddb69c98b77126c8b1cccdad9009346878768506090593e887c0ec21477b"
+  },
+  "remote_ci": false,
+  "runner_name": null,
+  "paths": {
+    "scratch": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/cold/scratch",
+    "cache": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/cold/cache",
+    "configuration": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/cold/configuration",
+    "security": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/cold/security",
+    "module-cache": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/cold/module-cache"
+  },
+  "cache_before": {
+    "scratch": {
+      "existed": true,
+      "empty": false
+    },
+    "cache": {
+      "existed": true,
+      "empty": false
+    },
+    "configuration": {
+      "existed": true,
+      "empty": true
+    },
+    "security": {
+      "existed": true,
+      "empty": false
+    },
+    "module-cache": {
+      "existed": true,
+      "empty": false
+    }
+  },
+  "disk_before": {
+    "total": 994662584320,
+    "used": 989742596096,
+    "free": 4919988224
+  },
+  "source_before": {
+    "Examples/MinimalVapor5.swift.example": "e2403a2dc5990eecc4c4c05944ba1095f4e704029b0cd021a7f519ae3589609e",
+    "Package.swift": "528d76f08a1da88fd57371a9872e441684d36ffff89ce3bbd6f551d22f0e308f",
+    "Sources/LiquidVapor/LiquidVaporContextEncoder.swift": "f8e82b1833dbf356f057c1ba054c0e403a735497b44fb529da8adfdf36d5a31f",
+    "Sources/LiquidVapor/LiquidVaporError.swift": "325e9317a1460b53bcab7a609960e6df8e4172e8efdc077ece63ea92c21ea0f2",
+    "Sources/LiquidVapor/LiquidVaporRenderer.swift": "315692bf6e7e1f8735e2c996020de2e76dfc992c1ffebb39089e86fd8421e755",
+    "Sources/LiquidVapor/LiquidVaporTemplates.swift": "1d100947b85d939117f689bce9a59ef954177dbc42edbd71b55f3f9e904226aa",
+    "Tests/LiquidVaporTests/ContextEncodingTests.swift": "bacf7a00a77aa322d9bb32350be1eb105266b44417394c6d1da38c9d19fa08fc",
+    "Tests/LiquidVaporTests/CoreCompositionTests.swift": "eb1bf13eb103032929f9a3b6c0705b2cc687c59d139ebc9528eb6adb0246bc06",
+    "Tests/LiquidVaporTests/EncoderAdversarialTests.swift": "14a33e7677ffc456807102bc96f18047e6967ac237b1a561fc207281fb70808b",
+    "Tests/LiquidVaporTests/Fixtures/card.liquid": "207fee9b89cc77659bb2234d42e5099a695d9ee4c06ac5111524fdcb8d024e74",
+    "Tests/LiquidVaporTests/Fixtures/hello.liquid": "857d607517e15998fd1edc9e1007de9f8a660575db8243cb8b0c9792d20dce7e",
+    "Tests/LiquidVaporTests/Fixtures/partial.liquid": "4b3471382e5977565ed633e228348b0a11974d5835e39df5cb8a882bd906c5a7",
+    "Tests/LiquidVaporTests/PublicationBoundaryTests.swift": "162bfd258b93196ee28583c00353077a8659712a958451d21e713366919b6d59",
+    "Tests/LiquidVaporTests/R1HTTPErrorTests.swift": "9b6a45942b5364310396a2f5822a2b2e9f105cb38dae0e4b491a2ea5b6c3013b",
+    "Tests/LiquidVaporTests/R1NamingTests.swift": "b0dffbc8d16f00028ed8647673fb044cc61e4b7380e6907ec0d59e35c5447386",
+    "Tests/LiquidVaporTests/R1ResourceTests.swift": "7602452e127673ce9c4172ee9122405e08ced0a0e9141282172cf7a07b5e9c5e",
+    "Tests/LiquidVaporTests/RendererTests.swift": "29e060d5b81ae5ffc7eb2fc2f2217c28b78520c1df753127ac4d0df008acb962",
+    "Tests/LiquidVaporTests/SemanticQualificationTests.swift": "0430e0e75e8ad5d23e673a1c0fe67823016bc87f5a4842d3ff33da69d45ba406",
+    "Tests/LiquidVaporTests/TemplateAdversarialTests.swift": "97f81186ea6368c77d21fb5b43acc05b62cf803733e64c49acf7bd47cfdc9ecd",
+    "Tests/LiquidVaporTests/TemplatesTests.swift": "de307834a38266e1d9a3fa4361070b3db814e22d40060517cf9c1e05d51d4b61",
+    "Tests/LiquidVaporTests/VaporIntegrationTests.swift": "1852c45d9beced86da5c08601d1659a5450dc28da34f605e7c9088d90dc8fcfb"
+  },
+  "lock_before": "96607a33c9927fbc73932604c86343a667dd5c5aabb6783778f93566cc39394e"
+}
