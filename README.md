@@ -24,8 +24,10 @@ logging need a reviewed host policy before public deployment; the dossier includ
 actual disclosure probes and a tested middleware proposal. No release is published.
 
 The independent [development host policy example](Development/R2-HostPolicy/README.md)
-replaces default error serialization and arbitrary framework log export only when
-the host explicitly opts in. It preserves defined 4xx classifications and typed
+constructs a complete reviewed middleware stack for a fresh application. It does
+not preserve arbitrary existing middleware or automatically configure logging.
+The host separately binds a scoped NoOp ambient logger and a dedicated typed sink;
+benign diagnostics are discarded too, and other sinks are outside that policy. It preserves defined 4xx classifications and typed
 cancellation, and rebuilds private failures from closed public fields. Review its
 authentication/header/observability trade-offs before adoption; the adapter does
 not install middleware or make default Vapor error responses confidential.

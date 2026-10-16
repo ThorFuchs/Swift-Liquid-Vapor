@@ -1,0 +1,12 @@
+{
+  "archive": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/Return/Swift-Liquid-Vapor-R3-Return-2026-10-16.zip",
+  "sha256": "decc134ce36e423969e2c5b9eeb0ffe5976216b8c923137ce14b9448509942bf",
+  "bytes": 46368889,
+  "retained_unchanged": true,
+  "r3_commit": "f5ac3c8f3fbaf6bcbe478e8fa4c07beca98227ce",
+  "r3_tree": "82626703caf0fd0d1acb3f7f2e4c49d216cee5ae",
+  "manifest_entries": 795,
+  "includes_original_R2_archive_and_R1_failure_history": true,
+  "new_native_execution": false,
+  "verification": "R3_ARCHIVE_VERIFICATION.json and R3_BUNDLE_AND_PATCH_VERIFICATION.json"
+}

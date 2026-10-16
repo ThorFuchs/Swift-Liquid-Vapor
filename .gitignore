@@ -20,3 +20,10 @@ Evidence/R3-2026-10-16/*
 !Evidence/R3-2026-10-16/INDEX.json
 !Evidence/R3-2026-10-16/FINAL_NATIVE_VERIFICATION.json
 !Evidence/R3-2026-10-16/RECEIPTS.sha256
+
+# R4 compact private receipts are included in the return with a tracked index.
+Evidence/R4-2026-10-16/*
+!Evidence/R4-2026-10-16/R4_BASELINE.json
+!Evidence/R4-2026-10-16/FINAL_NATIVE_VERIFICATION.json
+!Evidence/R4-2026-10-16/INDEX.json
+!Evidence/R4-2026-10-16/RECEIPTS.sha256
