@@ -24,12 +24,24 @@ def sha(p):
 
 assert not git('status', '--porcelain').strip(), 'Commit the complete reviewed return source first'
 assert not PACKET.exists() and not ZIP.exists(), 'Never overwrite an immutable return'
+tracked = [ROOT / n for n in git('ls-files', '-z').decode().split('\0') if n]
+source_bytes = sum(p.stat().st_size for p in tracked)
+evidence_bytes = sum(p.stat().st_size for p in (ROOT / 'Evidence/R1-2026-10-16').rglob('*') if p.is_file())
+git_object_bytes = sum(p.stat().st_size for p in (ROOT / '.git/objects').rglob('*') if p.is_file())
+prior_bytes = (ROOT / 'Return/Swift-Liquid-Vapor-O0_5-2026-10-16.zip').stat().st_size
+required = 256 * 1024**2 + 4 * (source_bytes + evidence_bytes + git_object_bytes + prior_bytes)
+preflight = {'tracked_source_bytes': source_bytes, 'evidence_bytes': evidence_bytes,
+             'git_object_bytes': git_object_bytes, 'prior_zip_bytes': prior_bytes,
+             'required_free_bytes': required, 'actual_free_bytes': shutil.disk_usage(ROOT).free,
+             'estimate': '256 MiB reserve plus four times measured inputs for source, logs, diff, bundle and ZIP'}
+assert preflight['actual_free_bytes'] >= required, 'Insufficient packaging headroom: ' + json.dumps(preflight)
 verification = json.loads((ROOT / 'Evidence/R1-2026-10-16/FINAL_NATIVE_VERIFICATION.json').read_text())
 assert verification['source_snapshot'] == json.loads((ROOT / 'Evidence/R1-2026-10-16/final-test-release/command.json').read_text())['source_after']
 for relative, digest in verification['source_snapshot'].items():
     assert sha(ROOT / relative) == digest, relative
 assert sha(ROOT / 'Package.resolved') == verification['resolved_sha256']
 PACKET.mkdir(parents=True)
+(PACKET / 'BUILD_PREFLIGHT.json').write_text(json.dumps(preflight, indent=2) + '\n')
 for name in git('ls-files', '-z').decode().split('\0'):
     if not name:
         continue

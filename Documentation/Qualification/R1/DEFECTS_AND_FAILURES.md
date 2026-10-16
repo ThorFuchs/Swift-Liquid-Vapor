@@ -42,6 +42,13 @@ instrumentation reproduces the diagnostic in 6.21 seconds. TSAN_BLOCKER.md retai
 the minimal fixture and proposed separately approved report. No workaround was
 applied, and no full TSan runtime/race-free claim is made.
 
+The first return assembly failed with errno 28 (no space left on device) while
+copying evidence. No valid ZIP was produced. The failure receipt is retained;
+completed consumer build outputs were hashed and reclaimed, and the incomplete
+packet directory removed. Packaging now calculates headroom from actual source,
+log, Git-object and prior-ZIP bytes before creating the candidate directory.
+This recovery does not change shipping source, test inputs or native results.
+
 No new renderer behavior, direct dependency, upstream patch, loader, cache,
 LiquidCodable product or request projection was introduced. No merge, push, remote
 PR, tag, license decision or release was performed.
