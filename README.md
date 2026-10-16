@@ -4,7 +4,7 @@
 
 > **R1 release hardening · 2026-10-16 — PARTIAL.** Native Swift 6.4 Debug,
 > Release and full ASan pass 62/62 tests each. Fresh cold resolution regenerated
-> the same genuine 31-pin lock; the independent TCP consumer passed 1/1. Full TSan
+> the same genuine 31-pin lock; the independent TCP consumer passed 2/2. Full TSan
 > is blocked by a reproduced Swift Collections compilation diagnostic. Remote CI,
 > macOS 26.2 runtime and maintainer release decisions remain open. See the
 > [R1 dossier](Documentation/Qualification/R1/STATUS.md).

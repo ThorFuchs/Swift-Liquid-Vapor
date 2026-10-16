@@ -8,13 +8,13 @@ ev = root / 'Evidence/R1-2026-10-16'
 docs = root / 'Documentation/Qualification/R1'
 v = json.loads((ev / 'FINAL_NATIVE_VERIFICATION.json').read_text())
 lanes = v['lanes']
-consumer = lanes.get('consumer-test-debug')
+consumer = lanes.get('consumer-test-debug-suspended-accepted', lanes.get('consumer-test-debug'))
 consumer_result = 'NOT_EXECUTED' if not consumer else f"exit {consumer['exit_code']}; {consumer['test_summary']['tests']} test(s)" if consumer['test_summary'] else f"exit {consumer['exit_code']}; no executed test summary"
 table = '| Native lane | Exit | Seconds | Tests / suites |\n|---|---:|---:|---|\n'
-for label in ['cold-normal-resolve', *v['qualified_lanes'], 'isolated-memory', 'full-address', 'full-thread', 'consumer-normal-resolve', 'consumer-test-debug']:
+for label in ['cold-normal-resolve', *v['qualified_lanes'], 'isolated-memory', 'full-address', 'full-thread', 'consumer-normal-resolve', 'consumer-test-debug', 'consumer-test-debug-suspended', 'consumer-test-debug-suspended-accepted']:
     if label in lanes:
         r = lanes[label]
-        tests = f"{r['test_summary']['tests']} / {r['test_summary']['suites']}" if r['test_summary'] else ('NOT_EXECUTED (compile failed)' if r['argv'][1] == 'test' and r['exit_code'] != 0 else 'build/resolve')
+        tests = f"{r['test_summary']['tests']} / {r['test_summary']['suites']}" if r['test_summary'] else ('NOT_EXECUTED (disk guard)' if r.get('resource_stop') else 'NOT_EXECUTED (compile failed)' if r['argv'][1] == 'test' and r['exit_code'] != 0 else 'build/resolve')
         table += f"| {label} | {r['exit_code']} | {r['elapsed_seconds']} | {tests} |\n"
 gate_rows = [
     ('R1G0', 'PASS', 'Clean c1fea231 baseline; original 803-entry archive verified; frozen direct pins and generated lock preserved'),
@@ -124,7 +124,7 @@ for case in plan['cases']:
     elif n == 20:
         case.update(status='NOT_EXECUTED', evidence='Only configured host is macOS 27.0; deployment target is not runtime proof')
     elif n == 23:
-        case.update(status='PASS' if consumer and consumer['exit_code'] == 0 and consumer['test_summary'] == {'tests': 1, 'suites': 1} else 'PARTIAL', evidence=consumer_result)
+        case.update(status='PASS' if consumer and consumer['exit_code'] == 0 and consumer['test_summary'] == {'tests': 2, 'suites': 2} else 'PARTIAL', evidence=consumer_result)
     elif n == 24:
         case.update(status='PARTIAL', evidence='31-checkout/47-file provenance inventory and NOTICE proposal; copyright/license approval pending')
 plan['status'] = 'Executed or explicitly deferred R1 obligations; not 25 passing test functions'

@@ -33,8 +33,10 @@ Vapor 88754c7. Cold resolution generated the same 31-pin lock without a candidat
 | full-thread | 1 | 195.4 | NOT_EXECUTED (compile failed) |
 | consumer-normal-resolve | 0 | 65.16 | build/resolve |
 | consumer-test-debug | 0 | 237.94 | 1 / 1 |
+| consumer-test-debug-suspended | 125 | 100.18 | NOT_EXECUTED (disk guard) |
+| consumer-test-debug-suspended-accepted | 0 | 113.97 | 2 / 2 |
 
-Independent consumer: exit 0; 1 test(s). Its product imports only LiquidVapor and
+Independent consumer: exit 0; 2 test(s). Its product imports only LiquidVapor and
 Vapor; its separate test target executes scoped real TCP and application shutdown.
 Consumer repository cache is a declared independent writable warm APFS clone;
 the adapter's first cold normal resolve used empty paths and no lock.

@@ -9,7 +9,7 @@ only disclosure booleans are exported. Error response samples replace sentinels
 with [REDACTED]. No real credentials are used.
 
 The 15 failure categories are missing root, unknown strict filter, missing partial,
-throwing host filter, cancellation while an async filter suspends, throwing model,
+throwing host filter, self-cancellation at an attempted async-filter await, throwing model,
 integer overflow, nonfinite input, Date/Data/Decimal rejection, wrong-kind root,
 native source/output quotas, and a deliberately sensitive host Abort. Assertions
 cover 500, JSON media type, decoded error envelope, absence of partial prefix/suffix,
@@ -17,6 +17,15 @@ known-secret presence/absence in bodies and headers, and captured logs. All 57
 original regressions remain in the full suite, including 17-operation concurrent
 isolation, exact raw/escape Unicode bytes, early cancellation and cancellation
 after actual output before the shared production View finalizer.
+
+The root await_cancel fixture cancels before Task.sleep; it does not by itself
+prove cancellation after suspension. A separate independent-consumer TCP test
+stores a checked continuation inside an actor, waits for actor re-entry to observe
+the parked filter, cancels the child render, then releases that continuation.
+The resumed filter checks cancellation and publishes no View; HTTP is 500/JSON
+without prefix, suffix or model sentinel. This controlled suspension witness is
+qualified in its own native Debug consumer lane, separately from the 62-test root
+Debug/Release/ASan receipts. It is not a client-disconnect claim.
 
 Pinned Vapor's default middleware uses Environment.isRelease, which is based on
 the compiler configuration, not the environment's name. A Debug .production app

@@ -1,0 +1,52 @@
+{
+  "argv": [
+    "/Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/Development/R1-Consumer",
+    "--scratch-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/scratch",
+    "--cache-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/cache",
+    "--config-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/configuration",
+    "--security-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/security",
+    "--manifest-cache",
+    "local",
+    "--disable-automatic-resolution",
+    "-c",
+    "debug",
+    "--jobs",
+    "4",
+    "-Xswiftc",
+    "-strict-concurrency=complete",
+    "-Xswiftc",
+    "-warnings-as-errors"
+  ],
+  "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/Development/R1-Consumer",
+  "started_utc": "2026-10-16T10:25:56.389402+00:00",
+  "ended_utc": "2026-10-16T10:27:36.568584+00:00",
+  "pid": 15667,
+  "exit_code": 125,
+  "child_returncode": -2,
+  "timed_out": false,
+  "timeout_seconds": 1200,
+  "resource_stop": true,
+  "minimum_free_bytes": 1073741824,
+  "elapsed_seconds": 100.18,
+  "stdout_stderr": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/Evidence/R1-2026-10-16/consumer-test-debug-suspended/resolve.log",
+  "log_sha256": "69c5d4d42d09a7414f2ed9a812dc0428b199141303f4ce7dbfcb5810204ef864",
+  "disk_before": {
+    "total": 994662584320,
+    "used": 992429314048,
+    "free": 2233270272
+  },
+  "disk_after": {
+    "total": 994662584320,
+    "used": 993593290752,
+    "free": 1069293568
+  },
+  "samples": [],
+  "last_output": "tilities\n[1728\u2009/\u20092342] HTTPTypes\n[1731\u2009/\u20092342] HTTPTypes\n[1733\u2009/\u20092342] HTTPTypes-product\n[1735\u2009/\u20092342] HTTPTypes-product\n[1738\u2009/\u20092342] CryptoBoringWrapper\n[1740\u2009/\u20092342] HTTPTypes\n[1742\u2009/\u20092342] CryptoBoringWrapper\n[1748\u2009/\u20092342] CryptoBoringWrapper\n[1750\u2009/\u20092342] CryptoBoringWrapper\n[1752\u2009/\u20092342] Crypto\n[1757\u2009/\u20092342] CryptoExtras\n[1761\u2009/\u20092342] CoreMetrics\n[1767\u2009/\u20092342] UnixSignals\n[1782\u2009/\u20092343] CNIOSHA1\n[1798\u2009/\u20092353] CNIOLLHTTP\n[1813\u2009/\u20092363]\n[1830\u2009/\u20092373] CNIOPosix\n[1843\u2009/\u20092376] CNIOBoringSSL\n[1849\u2009/\u20092391] CNIOLLHTTP\n[1865\u2009/\u20092394] CNIOLLHTTP\n[1869\u2009/\u20092394]\n[1875\u2009/\u20092394]\n[1878\u2009/\u20092394] CAsyncHTTPClient\n[1880\u2009/\u20092395]\n[1884\u2009/\u20092395]\n[1885\u2009/\u20092395] Atomics\n[1888\u2009/\u20092395] CNIODarwin\n[1889\u2009/\u20092395] Atomics-product\n[1892\u2009/\u20092395] Atomics\n[1894\u2009/\u20092395] Atomics\n[1895\u2009/\u20092395] Atomics\n[1900\u2009/\u20092395] ServiceContextModule\n[1909\u2009/\u20092395]\n[1912\u2009/\u20092397] SwiftASN1\n[1914\u2009/\u20092408] _RopeModule\n[1915\u2009/\u20092411] UnixSignals\n[1919\u2009/\u20092411] _RopeModule\n[1930\u2009/\u20092411] _RopeModule\n[1931\u2009/\u20092411] _RopeModule\n[1932\u2009/\u20092411] _RopeModule\n[1934\u2009/\u20092411] _RopeModule\n[1936\u2009/\u20092411] _RopeModule\n[1938\u2009/\u20092411] UnixSignals\n[1939\u2009/\u20092411] SwiftASN1\n[1944\u2009/\u20092424] OrderedCollections\n[1946\u2009/\u20092424] Metrics\n[1949\u2009/\u20092426] OrderedCollections\n[1958\u2009/\u20092426] OrderedCollections\n[1961\u2009/\u20092426] OrderedCollections\n[1969\u2009/\u20092426] OrderedCollections\n[1973\u2009/\u20092432] HashTreeCollections\n[1977\u2009/\u20092448] HashTreeCollections\n[1991\u2009/\u20092458] HeapModule\n[2003\u2009/\u20092469] Instrumentation\n[2004\u2009/\u20092469] CryptoExtras\n[2005\u2009/\u20092481] Instrumentation\n[2010\u2009/\u20092481] CryptoExtras\n[2015\u2009/\u20092481] HeapModule\n[2022\u2009/\u20092481] HeapModule\n[2024\u2009/\u20092481] CryptoExtras\n[2034\u2009/\u20092481] HashTreeCollections\n[2036\u2009/\u20092481] HashTreeCollections\n[2042\u2009/\u20092481] HashTreeCollections\n[2044\u2009/\u20092481] HashTreeCollections\n[2046\u2009/\u20092481] HashTreeCollections\n[2049\u2009/\u20092481] CryptoExtras\n[2051\u2009/\u20092481] CryptoExtras\n[2052\u2009/\u20092481] _CryptoExtras\n[2055\u2009/\u20092481] CryptoExtras\n[2056\u2009/\u20092481] CryptoExtras\n[2058\u2009/\u20092481] ContainersPreview\n[2060\u2009/\u20092481] ContainersPreview\n[2061\u2009/\u20092481] DequeModule\n[2066\u2009/\u20092481] ContainersPreview\n[2069\u2009/\u20092483] Tracing\n[2070\u2009/\u20092483]\n[2074\u2009/\u20092484] OrderedCollections\n[2080\u2009/\u20092495] _CryptoExtras\n[2093\u2009/\u20092495] Tracing\n[2098\u2009/\u20092498] Tracing\n[2101\u2009/\u20092498] Tracing\n[2103\u2009/\u20092498] Tracing\n[2112\u2009/\u20092499] OrderedCollections\n[2116\u2009/\u20092513] MetricsTestKit\n[2122\u2009/\u20092535] Algorithms\n[2124\u2009/\u20092546] X509\n[2126\u2009/\u20092546] Algorithms\n[2133\u2009/\u20092546] DequeModule\n[2146\u2009/\u20092546] X509\n[2147\u2009/\u20092546] X509\n[2148\u2009/\u20092546] X509\n[2155\u2009/\u20092546] X509\n[2156\u2009/\u20092546] X509\n[2157\u2009/\u20092546] X509-product\n[2159\u2009/\u20092546] X509\n[2162\u2009/\u20092546] DequeModule\n[2163\u2009/\u20092546] DequeModule\n[2166\u2009/\u20092546] DequeModule-product\n[2168\u2009/\u20092546] DequeModule\n[2171\u2009/\u20092546] BitCollections\n[2174\u2009/\u20092546] BitCollections\n[2177\u2009/\u20092546] Collections\n[2180\u2009/\u20092546] AsyncAlgorithms\n[2183\u2009/\u20092546] Algorithms\n[2187\u2009/\u20092546] Algorithms-product\n[2189\u2009/\u20092546] Algorithms\n[2192\u2009/\u20092546] ContainersPreview\n[2194\u2009/\u20092548] UnixSignals\n[2197\u2009/\u20092560] InMemoryTracing\n[2201\u2009/\u20092575] NIOConcurrencyHelpers\n[2205\u2009/\u20092575] RoutingKit\n[2218\u2009/\u20092575] RoutingKit-product\n[2229\u2009/\u20092575] NIOConcurrencyHelpers\n[2234\u2009/\u20092575] InMemoryTracing\n[2239\u2009/\u20092575] BasicContainers\n[2243\u2009/\u20092575] BasicContainers\n[2244\u2009/\u20092575] BasicContainers\n[2250\u2009/\u20092579] AsyncAlgorithms\n[2253\u2009/\u20092585] Collections\n[2262\u2009/\u20092609] Collections\n[2270\u2009/\u20092620] NIOCore\n[2271\u2009/\u20092620] NIOCore\n[2271\u2009/\u20092620] AsyncAlgorithms\n[2274\u2009/\u20092620] Configuration\n[2281\u2009/\u20092620] AsyncAlgorithms\n[2288\u2009/\u20092620] NIOCore\n[2289\u2009/\u20092620] NIOCore\n[2290\u2009/\u20092620] NIOCore\n[2291\u2009/\u20092620] NIOCore\n[2292\u2009/\u20092620] NIOCore\n[2293\u2009/\u20092620] Configuration\n[2294\u2009/\u20092620] Configuration\n[2296\u2009/\u20092620] Configuration\n[2302\u2009/\u20092620] NIOCore\n[2303\u2009/\u20092620] NIOPosix\n[2308\u2009/\u20092620] Configuration\n[2311\u2009/\u20092620] Configuration\n[2313\u2009/\u20092620] AsyncAlgorithms\n[2315\u2009/\u20092620] AsyncAlgorithms-product\n[2316\u2009/\u20092620] AsyncAlgorithms\n[2317\u2009/\u20092620] ServiceLifecycle\n[2319\u2009/\u20092620]\n[2321\u2009/\u20092621] HashTreeCollections\n[2325\u2009/\u20092634] NIOFoundationEssentialsCompat\n[2328\u2009/\u20092634] ServiceLifecycle\n[2335\u2009/\u20092634] ServiceLifecycle\n[2337\u2009/\u20092651] NIOHTTPTypes\n[2350\u2009/\u20092654]\n[2353\u2009/\u20092654] ServiceLifecycle\n[2362\u2009/\u20092654] NIOPosix\n[2363\u2009/\u20092654] NIOPosix\n[2364\u2009/\u20092654] NIOPosix\n[2367\u2009/\u20092654] NIOPosix\n[2369\u2009/\u20092654] NIOPosix\n[2376\u2009/\u20092654] NIOPosix\n[2378\u2009/\u20092654] NIOPosix-product\n[2380\u2009/\u20092654] NIOFoundationEssentialsCompat-product\n[2385\u2009/\u20092656] MultipartKit\n[2385\u2009/\u20092656] MetricsTestKit\n[2388\u2009/\u20092661] MultipartKit\n[2393\u2009/\u20092683] NIOEmbedded\n[2401\u2009/\u20092683] MultipartKit\n[2404\u2009/\u20092683] NIOEmbedded\n[2418\u2009/\u20092683] MultipartKit\n[2420\u2009/\u20092683] MultipartKit-product\n[2421\u2009/\u20092683] MultipartKit-product\n[2424\u2009/\u20092683] AsyncStreaming\n[2428\u2009/\u20092683] MultipartKit\n[2430\u2009/\u20092683] HTTPAPIs\n[2434\u2009/\u20092683] AsyncStreaming\n[2437\u2009/\u20092684] BasicContainers\n[2441\u2009/\u20092687] InMemoryTracing\n[2444\u2009/\u20092699] HTTPAPIs\n[2461\u2009/\u20092720] _NIOFileSystem\n[2463\u2009/\u20092720] _NIOFileSystem\n[2475\u2009/\u20092720] _NIOFileSystem\n[2478\u2009/\u20092720] _NIOFileSystem\n[2480\u2009/\u20092720] _NIOFileSystem\n[2481\u2009/\u20092720] NIOTLS\n[2483\u2009/\u20092720] NIOSOCKS\n[2487\u2009/\u20092720] HTTPAPIs-product\n[2492\u2009/\u20092720] HTTPAPIs\n[2495\u2009/\u20092720] ConsoleLogger\n[2500\u2009/\u20092720] ConsoleLogger-product\n[2506\u2009/\u20092723] NIOSOCKS\n"
+}

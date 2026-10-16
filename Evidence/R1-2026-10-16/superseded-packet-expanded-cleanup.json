@@ -1,0 +1,15 @@
+{
+  "reason": "Reclaim redundant expanded copy; immutable verified superseded R1 ZIP and verification receipt remain intact",
+  "archive_sha256": "82af2e808121caba25bb67d5c79632e0f9615f09433e902a40496bf2dadf178a",
+  "removed_expanded_directory": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/Return/Swift-Liquid-Vapor-R1-2026-10-16",
+  "disk_before": {
+    "total": 994662584320,
+    "used": 993740984320,
+    "free": 921600000
+  },
+  "disk_after": {
+    "total": 994662584320,
+    "used": 993663160320,
+    "free": 999424000
+  }
+}

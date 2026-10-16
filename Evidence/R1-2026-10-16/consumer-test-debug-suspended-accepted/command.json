@@ -1,0 +1,66 @@
+{
+  "argv": [
+    "/Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/Development/R1-Consumer",
+    "--scratch-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/scratch",
+    "--cache-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/cache",
+    "--config-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/configuration",
+    "--security-path",
+    "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/R1-2026-10-16/consumer/security",
+    "--manifest-cache",
+    "local",
+    "--disable-automatic-resolution",
+    "-c",
+    "debug",
+    "--jobs",
+    "4",
+    "-Xswiftc",
+    "-strict-concurrency=complete",
+    "-Xswiftc",
+    "-warnings-as-errors"
+  ],
+  "cwd": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/Development/R1-Consumer",
+  "started_utc": "2026-10-16T10:29:03.936247+00:00",
+  "ended_utc": "2026-10-16T10:30:57.917106+00:00",
+  "pid": 22594,
+  "exit_code": 0,
+  "child_returncode": 0,
+  "timed_out": false,
+  "timeout_seconds": 1200,
+  "resource_stop": false,
+  "minimum_free_bytes": 1073741824,
+  "elapsed_seconds": 113.97,
+  "stdout_stderr": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/Evidence/R1-2026-10-16/consumer-test-debug-suspended-accepted/resolve.log",
+  "log_sha256": "6dfba00304c1775123e82ef77f1d038a1c6db426edc58aa090436613c0fdf8cc",
+  "disk_before": {
+    "total": 994662584320,
+    "used": 993158516736,
+    "free": 1504067584
+  },
+  "disk_after": {
+    "total": 994662584320,
+    "used": 987142881280,
+    "free": 7519703040
+  },
+  "samples": [],
+  "last_output": "_NIOFileSystemFoundationCompat\n[2093\u2009/\u20092339] ServiceLifecycle\n[2096\u2009/\u20092339] ServiceLifecycle\n[2097\u2009/\u20092339] ServiceLifecycle-product\n[2100\u2009/\u20092339] NIOFileSystem\n[2106\u2009/\u20092339] NIO\n[2108\u2009/\u20092339] HTTPAPIs\n[2111\u2009/\u20092339] AsyncStreaming\n[2114\u2009/\u20092339] AsyncStreaming\n[2118\u2009/\u20092341] AsyncStreaming\n[2120\u2009/\u20092342] RoutingKit\n[2125\u2009/\u20092361] NIOSOCKS\n[2125\u2009/\u20092361] NIOHTTP1\n[2134\u2009/\u20092373]\n[2142\u2009/\u20092373] NIOTLS\n[2145\u2009/\u20092380] _NIOFileSystemFoundationCompat\n[2147\u2009/\u20092380] NIOHTTP1\n[2160\u2009/\u20092380] _NIOFileSystemFoundationCompat-product\n[2172\u2009/\u20092380] NIOSSL\n[2177\u2009/\u20092380] NIOSOCKS\n[2180\u2009/\u20092380] NIOHTTP1\n[2182\u2009/\u20092380] NIOHTTP1\n[2185\u2009/\u20092380] NIOHTTP1\n[2186\u2009/\u20092380] NIOHTTPTypesHTTP1\n[2189\u2009/\u20092380] NIOHPACK\n[2190\u2009/\u20092380] NIOFoundationCompat\n[2194\u2009/\u20092382] NIOTransportServices\n[2199\u2009/\u20092383] NIOConcurrencyHelpers-product\n[2202\u2009/\u20092396] HTTPAPIs\n[2205\u2009/\u20092410] NIOWebSocket\n[2219\u2009/\u20092423] NIOSSL\n[2222\u2009/\u20092436] NIOWebSocket\n[2231\u2009/\u20092436] NIOWebSocket\n[2233\u2009/\u20092436] NIOWebSocket\n[2238\u2009/\u20092436] NIOWebSocket\n[2247\u2009/\u20092436] NIOWebSocket\n[2248\u2009/\u20092436] NIOSSL\n[2257\u2009/\u20092436] NIOSSL\n[2258\u2009/\u20092436] NIOTransportServices-product\n[2262\u2009/\u20092436] NIOTransportServices\n[2263\u2009/\u20092436] NIOSSL\n[2265\u2009/\u20092436] NIOTransportServices\n[2266\u2009/\u20092436] NIOSSL\n[2268\u2009/\u20092436] NIOSSL-product\n[2272\u2009/\u20092436] NIOSSL\n[2274\u2009/\u20092436] NIOFileSystem\n[2275\u2009/\u20092436] _NIOFileSystem-product\n[2278\u2009/\u20092436] _NIOFileSystem-product\n[2283\u2009/\u20092436] NIOSSL\n[2289\u2009/\u20092439] NIOHPACK\n[2291\u2009/\u20092440] CryptoBoringWrapper\n[2297\u2009/\u20092474] NIOHTTPTypesHTTP1\n[2311\u2009/\u20092474] NIOHTTPTypesHTTP1\n[2327\u2009/\u20092477] NIOCertificateReloading\n[2329\u2009/\u20092477] NIOHTTPCompression-product\n[2340\u2009/\u20092477] NIOHPACK\n[2342\u2009/\u20092477] NIOHPACK\n[2346\u2009/\u20092477] NIOHPACK\n[2351\u2009/\u20092477] NIOExtras\n[2353\u2009/\u20092477] NIOExtras\n[2357\u2009/\u20092477] NIOExtras\n[2360\u2009/\u20092477] NIOExtras-product\n[2367\u2009/\u20092477] NIOFoundationEssentialsCompat\n[2371\u2009/\u20092478] NIOHTTPTypes\n[2379\u2009/\u20092478] _NIOFileSystemFoundationCompat-product\n[2389\u2009/\u20092478]\n[2391\u2009/\u20092478] NIOHTTP2\n[2396\u2009/\u20092489] NIOHTTP2\n[2397\u2009/\u20092489] NIOHTTP2\n[2398\u2009/\u20092489] NIOHTTP2\n[2400\u2009/\u20092489] NIOHTTP2\n[2407\u2009/\u20092489] NIOHTTP2-product\n[2408\u2009/\u20092489] NIOHTTP2-product\n[2409\u2009/\u20092490]\n[2410\u2009/\u20092491]\n[2412\u2009/\u20092495] NIOHTTPTypesHTTP2\n[2414\u2009/\u20092509] NIOHTTPTypesHTTP2\n[2424\u2009/\u20092509] NIOHTTP2\n[2428\u2009/\u20092509] NIOHTTP2\n[2429\u2009/\u20092509] AsyncHTTPClient\n[2432\u2009/\u20092509] AsyncHTTPClient\n[2434\u2009/\u20092509] AsyncHTTPClient\n[2440\u2009/\u20092509] AsyncHTTPClient\n[2441\u2009/\u20092509] AsyncHTTPClient-product\n[2442\u2009/\u20092509] AsyncHTTPClient-product\n[2443\u2009/\u20092509] AsyncHTTPClient-product\n[2445\u2009/\u20092510] NIOHTTPTypesHTTP2\n[2445\u2009/\u20092510] AsyncHTTPClient\n[2445\u2009/\u20092510] NIOHTTPServer\n[2450\u2009/\u20092526]\n[2457\u2009/\u20092526] NIOHTTPServer\n[2458\u2009/\u20092526] NIOHTTPServer\n[2461\u2009/\u20092526] NIOHTTPServer\n[2466\u2009/\u20092526] NIOHTTPServer\n[2467\u2009/\u20092526] NIOHTTPServer\n[2470\u2009/\u20092527]\n[2470\u2009/\u20092527] NIOHTTPServer\n[2472\u2009/\u20092527] Vapor\n[2477\u2009/\u20092543]\n[2482\u2009/\u20092543] Vapor\n[2483\u2009/\u20092543] Vapor\n[2484\u2009/\u20092543] Vapor\n[2485\u2009/\u20092543] Vapor\n[2486\u2009/\u20092543] Vapor\n[2492\u2009/\u20092543] Vapor\n[2494\u2009/\u20092543] Vapor\n[2495\u2009/\u20092544]\n[2496\u2009/\u20092545]\n[2497\u2009/\u20092557] LiquidVapor\n[2499\u2009/\u20092574]\n[2504\u2009/\u20092574]\n[2508\u2009/\u20092574]\n[2513\u2009/\u20092574] VaporTesting\n[2514\u2009/\u20092574] LiquidVapor\n[2516\u2009/\u20092574] Vapor\n[2530\u2009/\u20092574] VaporTesting-product\n[2533\u2009/\u20092574] VaporTesting\n[2537\u2009/\u20092574] LiquidVapor\n[2539\u2009/\u20092574] LiquidVapor\n[2540\u2009/\u20092574] LiquidVapor\n[2542\u2009/\u20092575] LiquidVapor\n[2544\u2009/\u20092575] R1Consumer\n[2546\u2009/\u20092577] R1Consumer\n[2555\u2009/\u20092577] R1Consumer\n[2567\u2009/\u20092578] R1Consumer-product\n[2567\u2009/\u20092578] R1ConsumerTests-product\n[2568\u2009/\u20092584]\n[2573\u2009/\u20092584] R1ConsumerTests-product\n[2578\u2009/\u20092584] R1ConsumerTests-product\n[2580\u2009/\u20092584] R1ConsumerTests-product\n[2582\u2009/\u20092584] R1ConsumerTests-product\nBuild complete! (108,18 sec)\nTest Suite 'All tests' started at 2026-10-16 12:30:57.195.\nTest Suite 'All tests' passed at 2026-10-16 12:30:57.207.\n\t Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.012) seconds\n\udbc1\udfc8  Test run started.\n\udbc0\udd35  Testing Library Version: 2401\n\udbc0\udd35  Target Platform: arm64e-apple-macos14.0\n\udbc1\udfc8  Suite PublicConsumerLifecycleTests started.\n\udbc1\udfc8  Suite SuspendedCancellationTests started.\n\udbc1\udfc8  Test publicExampleServesTCPAndShutsDown() started.\n\udbc1\udfc8  Test cancellingAnAlreadySuspendedFilterReturnsNoViewOverTCP() started.\n2026-10-16T12:30:57+0200 notice: host=127.0.0.1 port=49233 [Vapor] Server started\n2026-10-16T12:30:57+0200 notice: host=127.0.0.1 port=49234 [Vapor] Server started\n2026-10-16T12:30:57+0200 info: method=GET path=/cancel-suspended request-id=FEE67872-899E-4A37-86C4-6F62D33A5F7B [Vapor] Request\n2026-10-16T12:30:57+0200 info: method=GET path=/greeting request-id=70D18534-A241-47AA-8455-D8A55A4A794E [Vapor] Request\n\udbc4\udc5b  Test publicExampleServesTCPAndShutsDown() passed after 0.019 seconds.\n\udbc4\udc5b  Suite PublicConsumerLifecycleTests passed after 0.019 seconds.\nR1_SUSPENDED_CANCEL status=500 content_type=application/json; charset=utf-8 body_utf8=eyJlcnJvciI6dHJ1ZSwicmVhc29uIjoiQ2FuY2VsbGF0aW9uRXJyb3IoKSJ9\n\udbc4\udc5b  Test cancellingAnAlreadySuspendedFilterReturnsNoViewOverTCP() passed after 0.019 seconds.\n\udbc4\udc5b  Suite SuspendedCancellationTests passed after 0.019 seconds.\n\udbc4\udc5b  Test run with 2 tests in 2 suites passed after 0.020 seconds.\n",
+  "source_before": {
+    "Package.swift": "ce52ff9f8811ba18f8fedc431a730521caf011fe4c0e0462942f1110c4f58f34",
+    "Sources/R1Consumer/Example.swift": "e2403a2dc5990eecc4c4c05944ba1095f4e704029b0cd021a7f519ae3589609e",
+    "Tests/R1ConsumerTests/LifecycleTests.swift": "e2de4de6aa83d63372a2380db0479cf7ec7283e23f794f48a192ab76f04f9337",
+    "Tests/R1ConsumerTests/SuspendedCancellationTests.swift": "0fa5d9b242d073d096fe68625a3c0b94d454f800c6e0a104d71396a637ddc73e"
+  },
+  "source_after": {
+    "Package.swift": "ce52ff9f8811ba18f8fedc431a730521caf011fe4c0e0462942f1110c4f58f34",
+    "Sources/R1Consumer/Example.swift": "e2403a2dc5990eecc4c4c05944ba1095f4e704029b0cd021a7f519ae3589609e",
+    "Tests/R1ConsumerTests/LifecycleTests.swift": "e2de4de6aa83d63372a2380db0479cf7ec7283e23f794f48a192ab76f04f9337",
+    "Tests/R1ConsumerTests/SuspendedCancellationTests.swift": "0fa5d9b242d073d096fe68625a3c0b94d454f800c6e0a104d71396a637ddc73e"
+  },
+  "lock_before": "3c6a4cd26c6f32c4bbb17afc47e6b00458e20b1b99f1f14e386d4651b81b27c6",
+  "lock_after": "3c6a4cd26c6f32c4bbb17afc47e6b00458e20b1b99f1f14e386d4651b81b27c6"
+}

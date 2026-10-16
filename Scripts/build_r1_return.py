@@ -9,7 +9,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'c1fea23150a9e82ee935db1b64f480be76ebb646'
-NAME = 'Swift-Liquid-Vapor-R1-2026-10-16'
+NAME = 'Swift-Liquid-Vapor-R1-Final-2026-10-16'
 PACKET = ROOT / 'Return' / NAME
 ZIP = PACKET.with_suffix('.zip')
 
@@ -71,6 +71,9 @@ source = {'source_commit': commit, 'parent': git('rev-parse', 'HEAD^').decode().
           'source_tree': git('rev-parse', 'HEAD^{tree}').decode().strip(),
           'changed_files': git('diff', '--name-status', BASE, commit).decode().splitlines(),
           'prior_O0_5_zip_sha256': sha(prior)}
+superseded = ROOT / 'Return/Swift-Liquid-Vapor-R1-2026-10-16.zip'
+source['superseded_R1_zip_sha256'] = sha(superseded)
+source['superseded_R1_reason'] = 'Final controlled-suspension coverage added in independent consumer; prior verified ZIP preserved separately'
 (PACKET / 'PINNED_BASELINE.json').write_text(json.dumps(source, indent=2) + '\n')
 (PACKET / 'SOURCE_DIFF.patch').write_bytes(git('diff', '--binary', BASE, commit))
 subprocess.run(['git', 'bundle', 'create', str(PACKET / 'source.git.bundle'), '--all'], cwd=ROOT, check=True)

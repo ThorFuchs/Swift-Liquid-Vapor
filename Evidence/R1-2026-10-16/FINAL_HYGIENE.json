@@ -1,16 +1,16 @@
 {
-  "all_r1_json_files_parse": 116,
+  "all_r1_json_files_parse": 130,
   "source_and_test_snapshot_sha256": "86d0aeae1e7db66c4650bd313e6c492a273814e8cbea77e4a0528200f4520b55",
   "generated_lock_sha256": "96607a33c9927fbc73932604c86343a667dd5c5aabb6783778f93566cc39394e",
   "full_asan": "PASS 62/62",
   "full_tsan": "BLOCKED before tests; one-pin Debug PASS, TSan compile fail",
-  "independent_consumer": "PASS 1/1 real TCP lifecycle",
+  "independent_consumer": "PASS 2/2 native Debug TCP lifecycle and controlled suspended-filter cancellation",
   "diff_check_working_tree": "PASS",
   "diff_check_from_c594": "PASS, prior 11 whitespace warnings fixed",
   "bootstrap_manifest": "PASS",
   "git_remotes": "",
   "tags": [],
   "new_file_whitespace": "PASS",
-  "source_manifest_sha256": "5b378661d640af1e1dd70779b71dab85e66bec72af4aab94e481662f34afbf93",
+  "source_manifest_sha256": "9433c16a798f29355973c70341e1edd644c9b6247a5cf4958bbcd0d166d34c66",
   "packaging_recovery": "First ENOSPC attempt preserved; completed consumer outputs hashed/reclaimed; measured packaging preflight added"
 }

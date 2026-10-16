@@ -76,4 +76,22 @@ for label in ['fresh-test-debug-third', 'final-test-release', 'full-address', 'f
 (ev / 'UNICODE_PARTIAL_PROBES.json').write_text(json.dumps(unicode, ensure_ascii=True, indent=2) + '\n')
 (ev / 'HTTP_ERROR_RESPONSES.json').write_text(json.dumps(http, ensure_ascii=True, indent=2) + '\n')
 (ev / 'MEMORY_PROBES.json').write_text(json.dumps(memory, indent=2) + '\n')
+supplement = lanes.get('consumer-test-debug-suspended-accepted')
+if supplement:
+    assert supplement['exit_code'] == 0 and supplement['test_summary'] == {'tests': 2, 'suites': 2}
+    assert supplement['source_before'] == supplement['source_after']
+    package = root / 'Development/R1-Consumer'
+    for relative, digest in supplement['source_after'].items():
+        assert hashlib.sha256((package / relative).read_bytes()).hexdigest() == digest
+    log = (ev / 'consumer-test-debug-suspended-accepted/resolve.log').read_text()
+    match = re.search(r'R1_SUSPENDED_CANCEL status=(\d+) content_type=(.*?) body_utf8=(\S+)', log)
+    assert match
+    body = base64.b64decode(match[3])
+    (ev / 'SUSPENDED_CANCELLATION.json').write_text(json.dumps({
+        'lane': 'consumer-test-debug-suspended-accepted', 'exit_code': 0,
+        'consumer_tests': 2, 'consumer_suites': 2, 'status': int(match[1]), 'content_type': match[2],
+        'response_body_utf8_hex': body.hex(), 'response_body_sha256': hashlib.sha256(body).hexdigest(),
+        'fixture_assertions': ['actor-confirmed stored continuation / parkedCount == 1', 'child render cancelled before continuation released', 'handler observed CancellationError', 'no completed View, prefix/suffix or model sentinel'],
+        'source_snapshot': supplement['source_after'], 'scope': 'Independent native Debug TCP supplement; root 62-test matrix unchanged'
+    }, indent=2) + '\n')
 print('Verified final-source Debug/Release 62/62; extracted', len(unicode), 'Unicode rows,', len(http), 'HTTP responses,', len(memory), 'memory rows')

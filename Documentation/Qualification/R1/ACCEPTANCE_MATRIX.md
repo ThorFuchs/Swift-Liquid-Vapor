@@ -21,6 +21,8 @@
 | full-thread | 1 | 195.4 | NOT_EXECUTED (compile failed) |
 | consumer-normal-resolve | 0 | 65.16 | build/resolve |
 | consumer-test-debug | 0 | 237.94 | 1 / 1 |
+| consumer-test-debug-suspended | 125 | 100.18 | NOT_EXECUTED (disk guard) |
+| consumer-test-debug-suspended-accepted | 0 | 113.97 | 2 / 2 |
 
 Gate status distinguishes executed engineering evidence from maintainer decisions.
 G2 PASS qualifies the decision-ready evidence, not scalar-exact identity or a chosen

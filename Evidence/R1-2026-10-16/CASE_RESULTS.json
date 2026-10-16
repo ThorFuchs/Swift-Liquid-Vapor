@@ -209,7 +209,7 @@
       "required_assertion": "Consumer compiled and route executed; no hidden upstream dependencies",
       "gate": "G5",
       "status": "PASS",
-      "evidence": "exit 0; 1 test(s)"
+      "evidence": "exit 0; 2 test(s)"
     },
     {
       "id": "R1-024",
