@@ -151,3 +151,7 @@ a unified allocation ledger remain unqualified.
 ## License
 
 Apache-2.0 for the new original scaffold, subject to the maintainer's final approval prior to publication. Upstreams are third-party packages fetched through SwiftPM; no Swift-Liquid or Vapor source is copied into this starter. See `NOTICE` and `THIRD_PARTY_NOTICES.md`.
+
+## Content Collections interface response
+
+The [23 October owner response](Documentation/Interfaces/ContentCollections/2026-10-23/README.md) maps the requested rich and exact-template interfaces to actual APIs, staged blockers and the prepared upstream handoff. Existing ordinary APIs and frozen dependencies remain unchanged; no rich or Content end-to-end acceptance is claimed.

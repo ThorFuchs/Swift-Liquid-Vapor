@@ -1,0 +1,888 @@
+{
+  "profile": "scc-liquid-vapor-s12-traceability-v1",
+  "rows": [
+    {
+      "sourceRequirement": "S12-R001",
+      "contract": "Capture one generation atomically and never fall back on active change",
+      "sourceScenario": "S12-Q001",
+      "sourceFixtures": [
+        "S12-C001",
+        "S12-C002"
+      ],
+      "interfaceRequirements": [
+        "LVIR-18"
+      ],
+      "acceptanceCases": [
+        "LVIC-030",
+        "LVIC-031"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R002",
+      "contract": "Prepare complete resident products; no renderer-initiated store/source work",
+      "sourceScenario": "S12-Q002",
+      "sourceFixtures": [
+        "S12-C003",
+        "S12-C004"
+      ],
+      "interfaceRequirements": [
+        "LVIR-18",
+        "LVIR-27"
+      ],
+      "acceptanceCases": [
+        "LVIC-001",
+        "LVIC-030",
+        "LVIC-031",
+        "LVIC-045"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R003",
+      "contract": "Retain prepared handles and leases after parent scope close",
+      "sourceScenario": "S12-Q003",
+      "sourceFixtures": [
+        "S12-C005",
+        "S12-C006"
+      ],
+      "interfaceRequirements": [
+        "LVIR-19"
+      ],
+      "acceptanceCases": [
+        "LVIC-020",
+        "LVIC-031",
+        "LVIC-032"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R004",
+      "contract": "Admit exact unique root binding names and concrete selectors",
+      "sourceScenario": "S12-Q004",
+      "sourceFixtures": [
+        "S12-C007",
+        "S12-C008",
+        "S12-C009"
+      ],
+      "interfaceRequirements": [
+        "LVIR-10",
+        "LVIR-27"
+      ],
+      "acceptanceCases": [
+        "LVIC-001",
+        "LVIC-018",
+        "LVIC-045"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R005",
+      "contract": "Keep missing, null and empty values distinct",
+      "sourceScenario": "S12-Q005",
+      "sourceFixtures": [
+        "S12-C010",
+        "S12-C011",
+        "S12-C012",
+        "S12-C013"
+      ],
+      "interfaceRequirements": [
+        "LVIR-07",
+        "LVIR-08",
+        "LVIR-09"
+      ],
+      "acceptanceCases": [
+        "LVIC-004",
+        "LVIC-011",
+        "LVIC-012",
+        "LVIC-013",
+        "LVIC-014",
+        "LVIC-015",
+        "LVIC-016",
+        "LVIC-017"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R006",
+      "contract": "Distinguish complete records/views from explicit finite pages",
+      "sourceScenario": "S12-Q006",
+      "sourceFixtures": [
+        "S12-C014",
+        "S12-C015",
+        "S12-C016",
+        "S12-C017"
+      ],
+      "interfaceRequirements": [
+        "LVIR-18",
+        "LVIR-27"
+      ],
+      "acceptanceCases": [
+        "LVIC-001",
+        "LVIC-030",
+        "LVIC-031",
+        "LVIC-045"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R007",
+      "contract": "Preserve canonical values and original view owners/ordinals",
+      "sourceScenario": "S12-Q007",
+      "sourceFixtures": [
+        "S12-C018",
+        "S12-C019"
+      ],
+      "interfaceRequirements": [
+        "LVIR-10",
+        "LVIR-27"
+      ],
+      "acceptanceCases": [
+        "LVIC-001",
+        "LVIC-018",
+        "LVIC-045"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R008",
+      "contract": "Allowlist descriptor fields without leaking schema/source/private metadata",
+      "sourceScenario": "S12-Q008",
+      "sourceFixtures": [
+        "S12-C020",
+        "S12-C021"
+      ],
+      "interfaceRequirements": [
+        "LVIR-07",
+        "LVIR-09",
+        "LVIR-27"
+      ],
+      "acceptanceCases": [
+        "LVIC-001",
+        "LVIC-004",
+        "LVIC-011",
+        "LVIC-017",
+        "LVIC-045"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R009",
+      "contract": "Prepare only explicit qualified representation selections with immutable availability",
+      "sourceScenario": "S12-Q009",
+      "sourceFixtures": [
+        "S12-C022",
+        "S12-C023",
+        "S12-C024"
+      ],
+      "interfaceRequirements": [
+        "LVIR-07",
+        "LVIR-09",
+        "LVIR-15"
+      ],
+      "acceptanceCases": [
+        "LVIC-004",
+        "LVIC-011",
+        "LVIC-017",
+        "LVIC-026",
+        "LVIC-027"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R010",
+      "contract": "Account one finite outer exposure ledger including aliases and failed work",
+      "sourceScenario": "S12-Q010",
+      "sourceFixtures": [
+        "S12-C025",
+        "S12-C026",
+        "S12-C027"
+      ],
+      "interfaceRequirements": [
+        "LVIR-11"
+      ],
+      "acceptanceCases": [
+        "LVIC-019",
+        "LVIC-020"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R011",
+      "contract": "Reject cancellation/late failures without returning partial accepted exposure",
+      "sourceScenario": "S12-Q011",
+      "sourceFixtures": [
+        "S12-C028",
+        "S12-C029"
+      ],
+      "interfaceRequirements": [
+        "LVIR-12",
+        "LVIR-18"
+      ],
+      "acceptanceCases": [
+        "LVIC-008",
+        "LVIC-021",
+        "LVIC-022",
+        "LVIC-030",
+        "LVIC-031"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R012",
+      "contract": "Map actual public LiquidValue cases directly with ordered scalar-exact object entries",
+      "sourceScenario": "S12-Q012",
+      "sourceFixtures": [
+        "S12-C030",
+        "S12-C031",
+        "S12-C032",
+        "S12-C033"
+      ],
+      "interfaceRequirements": [
+        "LVIR-03",
+        "LVIR-10"
+      ],
+      "acceptanceCases": [
+        "LVIC-003",
+        "LVIC-004",
+        "LVIC-018"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R013",
+      "contract": "Use public exact integer/double conversion and reject unsupported default numbers",
+      "sourceScenario": "S12-Q013",
+      "sourceFixtures": [
+        "S12-C034",
+        "S12-C035",
+        "S12-C036",
+        "S12-C037",
+        "S12-C038",
+        "S12-C039"
+      ],
+      "interfaceRequirements": [
+        "LVIR-10"
+      ],
+      "acceptanceCases": [
+        "LVIC-018"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R014",
+      "contract": "Declare uniform all-number decimal text and finite-rounded policies explicitly",
+      "sourceScenario": "S12-Q014",
+      "sourceFixtures": [
+        "S12-C040",
+        "S12-C041",
+        "S12-C042",
+        "S12-C043"
+      ],
+      "interfaceRequirements": [
+        "LVIR-10"
+      ],
+      "acceptanceCases": [
+        "LVIC-018"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R015",
+      "contract": "Do not confuse boundary fidelity with downstream Liquid arithmetic semantics",
+      "sourceScenario": "S12-Q015",
+      "sourceFixtures": [
+        "S12-C044"
+      ],
+      "interfaceRequirements": [
+        "LVIR-10"
+      ],
+      "acceptanceCases": [
+        "LVIC-018"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R016",
+      "contract": "Use separate ordinary and required closed-system profiles with no automatic fallback",
+      "sourceScenario": "S12-Q016",
+      "sourceFixtures": [
+        "S12-C045",
+        "S12-C046"
+      ],
+      "interfaceRequirements": [
+        "LVIR-03",
+        "LVIR-09",
+        "LVIR-32"
+      ],
+      "acceptanceCases": [
+        "LVIC-002",
+        "LVIC-003",
+        "LVIC-004",
+        "LVIC-011",
+        "LVIC-017",
+        "LVIC-047"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R017",
+      "contract": "Conserve latest optional public JSON structural ownership and local ordinal limits",
+      "sourceScenario": "S12-Q017",
+      "sourceFixtures": [
+        "S12-C047",
+        "S12-C048",
+        "S12-C049"
+      ],
+      "interfaceRequirements": [
+        "LVIR-27"
+      ],
+      "acceptanceCases": [
+        "LVIC-001",
+        "LVIC-045"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R018",
+      "contract": "Require real upstream closed constructors/environment and extended namespace APIs",
+      "sourceScenario": "S12-Q018",
+      "sourceFixtures": [
+        "S12-C050"
+      ],
+      "interfaceRequirements": [
+        "LVIR-03",
+        "LVIR-06",
+        "LVIR-07"
+      ],
+      "acceptanceCases": [
+        "LVIC-003",
+        "LVIC-004",
+        "LVIC-009",
+        "LVIC-010",
+        "LVIC-011"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R019",
+      "contract": "Preserve ordinary keys and standard syntax rejection of dot-dollar",
+      "sourceScenario": "S12-Q019",
+      "sourceFixtures": [
+        "S12-C051",
+        "S12-C052",
+        "S12-C053",
+        "S12-C054"
+      ],
+      "interfaceRequirements": [
+        "LVIR-06"
+      ],
+      "acceptanceCases": [
+        "LVIC-009",
+        "LVIC-010"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R020",
+      "contract": "Qualify primary behavior and decoration preservation/loss through actual operations",
+      "sourceScenario": "S12-Q020",
+      "sourceFixtures": [
+        "S12-C055",
+        "S12-C056",
+        "S12-C057",
+        "S12-C058"
+      ],
+      "interfaceRequirements": [
+        "LVIR-08"
+      ],
+      "acceptanceCases": [
+        "LVIC-012",
+        "LVIC-013",
+        "LVIC-014",
+        "LVIC-015",
+        "LVIC-016"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R021",
+      "contract": "Throw on unavailable system products; never lazy-convert or recover empty success",
+      "sourceScenario": "S12-Q021",
+      "sourceFixtures": [
+        "S12-C059"
+      ],
+      "interfaceRequirements": [
+        "LVIR-09"
+      ],
+      "acceptanceCases": [
+        "LVIC-011",
+        "LVIC-017"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R022",
+      "contract": "Require finite system admission and property-work accounting",
+      "sourceScenario": "S12-Q022",
+      "sourceFixtures": [
+        "S12-C060"
+      ],
+      "interfaceRequirements": [
+        "LVIR-11"
+      ],
+      "acceptanceCases": [
+        "LVIC-019",
+        "LVIC-020"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R023",
+      "contract": "Bind trusted template review to exact immutable root and partial sources",
+      "sourceScenario": "S12-Q023",
+      "sourceFixtures": [
+        "S12-C061"
+      ],
+      "interfaceRequirements": [
+        "LVIR-14"
+      ],
+      "acceptanceCases": [
+        "LVIC-025"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R024",
+      "contract": "Use actual public inspector as dependency evidence, never exposure/context proof",
+      "sourceScenario": "S12-Q024",
+      "sourceFixtures": [
+        "S12-C062",
+        "S12-C063"
+      ],
+      "interfaceRequirements": [
+        "LVIR-13"
+      ],
+      "acceptanceCases": [
+        "LVIC-023",
+        "LVIC-024"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R025",
+      "contract": "Reject dynamic/missing/cyclic partials and custom host callbacks in initial profile",
+      "sourceScenario": "S12-Q025",
+      "sourceFixtures": [
+        "S12-C064",
+        "S12-C065",
+        "S12-C066",
+        "S12-C067"
+      ],
+      "interfaceRequirements": [
+        "LVIR-13"
+      ],
+      "acceptanceCases": [
+        "LVIC-023",
+        "LVIC-024"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R026",
+      "contract": "Restrict current partial inventory and qualify actual suffix resolution",
+      "sourceScenario": "S12-Q026",
+      "sourceFixtures": [
+        "S12-C068",
+        "S12-C069",
+        "S12-C070",
+        "S12-C071"
+      ],
+      "interfaceRequirements": [
+        "LVIR-04",
+        "LVIR-05",
+        "LVIR-13",
+        "LVIR-31"
+      ],
+      "acceptanceCases": [
+        "LVIC-005",
+        "LVIC-006",
+        "LVIC-007",
+        "LVIC-008",
+        "LVIC-023",
+        "LVIC-024",
+        "LVIC-028",
+        "LVIC-048"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R027",
+      "contract": "Emit qualified HTML text and fragments exactly once at compatible reviewed sites",
+      "sourceScenario": "S12-Q027",
+      "sourceFixtures": [
+        "S12-C072",
+        "S12-C073",
+        "S12-C074"
+      ],
+      "interfaceRequirements": [
+        "LVIR-15"
+      ],
+      "acceptanceCases": [
+        "LVIC-026",
+        "LVIC-027"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R028",
+      "contract": "Reject unsupported output contexts and untrusted rich-template mode",
+      "sourceScenario": "S12-Q028",
+      "sourceFixtures": [
+        "S12-C075",
+        "S12-C076",
+        "S12-C077"
+      ],
+      "interfaceRequirements": [
+        "LVIR-16",
+        "LVIR-31"
+      ],
+      "acceptanceCases": [
+        "LVIC-024",
+        "LVIC-027",
+        "LVIC-028",
+        "LVIC-048"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R029",
+      "contract": "Use deterministic time, strict filters and throwing bounded buffered render",
+      "sourceScenario": "S12-Q029",
+      "sourceFixtures": [
+        "S12-C078",
+        "S12-C079"
+      ],
+      "interfaceRequirements": [
+        "LVIR-12",
+        "LVIR-17"
+      ],
+      "acceptanceCases": [
+        "LVIC-008",
+        "LVIC-021",
+        "LVIC-022",
+        "LVIC-029"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R030",
+      "contract": "Key response caches on all content/template/renderer/policy dependencies",
+      "sourceScenario": "S12-Q030",
+      "sourceFixtures": [
+        "S12-C080",
+        "S12-C081"
+      ],
+      "interfaceRequirements": [
+        "LVIR-14"
+      ],
+      "acceptanceCases": [
+        "LVIC-025"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R031",
+      "contract": "Map explicit accepted resources to generation-qualified immutable delivery descriptors",
+      "sourceScenario": "S12-Q031",
+      "sourceFixtures": [
+        "S12-C082",
+        "S12-C083",
+        "S12-C084"
+      ],
+      "interfaceRequirements": [
+        "LVIR-22"
+      ],
+      "acceptanceCases": [
+        "LVIC-036",
+        "LVIC-042"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R032",
+      "contract": "Plan resource publication dependencies before fragment qualification and sealing",
+      "sourceScenario": "S12-Q032",
+      "sourceFixtures": [
+        "S12-C085"
+      ],
+      "interfaceRequirements": [
+        "LVIR-22"
+      ],
+      "acceptanceCases": [
+        "LVIC-036",
+        "LVIC-042"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R033",
+      "contract": "Require actual-byte media qualification before inline image publication",
+      "sourceScenario": "S12-Q033",
+      "sourceFixtures": [
+        "S12-C086",
+        "S12-C087",
+        "S12-C088"
+      ],
+      "interfaceRequirements": [
+        "LVIR-22",
+        "LVIR-23",
+        "LVIR-25"
+      ],
+      "acceptanceCases": [
+        "LVIC-036",
+        "LVIC-037",
+        "LVIC-038",
+        "LVIC-039",
+        "LVIC-041",
+        "LVIC-042"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R034",
+      "contract": "Authorize routes and fully verify buffered GET/HEAD bytes before success headers",
+      "sourceScenario": "S12-Q034",
+      "sourceFixtures": [
+        "S12-C089",
+        "S12-C090",
+        "S12-C091"
+      ],
+      "interfaceRequirements": [
+        "LVIR-23",
+        "LVIR-25"
+      ],
+      "acceptanceCases": [
+        "LVIC-037",
+        "LVIC-038",
+        "LVIC-039",
+        "LVIC-041",
+        "LVIC-042"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R035",
+      "contract": "Protect publications for future resource requests and retain in-flight leases",
+      "sourceScenario": "S12-Q035",
+      "sourceFixtures": [
+        "S12-C092",
+        "S12-C093"
+      ],
+      "interfaceRequirements": [
+        "LVIR-19",
+        "LVIR-24"
+      ],
+      "acceptanceCases": [
+        "LVIC-020",
+        "LVIC-031",
+        "LVIC-032",
+        "LVIC-037",
+        "LVIC-040"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R036",
+      "contract": "Keep unsupported streaming/range/conditional features distinct and fail retired routes",
+      "sourceScenario": "S12-Q036",
+      "sourceFixtures": [
+        "S12-C094",
+        "S12-C095",
+        "S12-C096"
+      ],
+      "interfaceRequirements": [
+        "LVIR-24",
+        "LVIR-25"
+      ],
+      "acceptanceCases": [
+        "LVIC-032",
+        "LVIC-037",
+        "LVIC-038",
+        "LVIC-040",
+        "LVIC-041",
+        "LVIC-042"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R037",
+      "contract": "Ground Vapor composition in actual accessible public source before compiled claims",
+      "sourceScenario": "S12-Q037",
+      "sourceFixtures": [
+        "S12-C097"
+      ],
+      "interfaceRequirements": [
+        "LVIR-02",
+        "LVIR-28",
+        "LVIR-29",
+        "LVIR-30"
+      ],
+      "acceptanceCases": [
+        "LVIC-002",
+        "LVIC-003",
+        "LVIC-044",
+        "LVIC-045",
+        "LVIC-046",
+        "LVIC-047"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R038",
+      "contract": "Retain root graph and separate Liquid adapter distribution/import boundaries",
+      "sourceScenario": "S12-Q038",
+      "sourceFixtures": [
+        "S12-C098"
+      ],
+      "interfaceRequirements": [
+        "LVIR-01",
+        "LVIR-27"
+      ],
+      "acceptanceCases": [
+        "LVIC-001",
+        "LVIC-045"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R039",
+      "contract": "Restrict accepted handle constructors and keep request policies bounded",
+      "sourceScenario": "S12-Q039",
+      "sourceFixtures": [
+        "S12-C099"
+      ],
+      "interfaceRequirements": [
+        "LVIR-07",
+        "LVIR-27"
+      ],
+      "acceptanceCases": [
+        "LVIC-001",
+        "LVIC-004",
+        "LVIC-011",
+        "LVIC-045"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R040",
+      "contract": "Reconcile one qualified current sibling pin without laundering historical evidence",
+      "sourceScenario": "S12-Q040",
+      "sourceFixtures": [
+        "S12-C100"
+      ],
+      "interfaceRequirements": [
+        "LVIR-02",
+        "LVIR-29"
+      ],
+      "acceptanceCases": [
+        "LVIC-002",
+        "LVIC-046"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R041",
+      "contract": "Preserve typed cancellation/integrity/generation and projection failure causes",
+      "sourceScenario": "S12-Q041",
+      "sourceFixtures": [
+        "S12-C101"
+      ],
+      "interfaceRequirements": [
+        "LVIR-09",
+        "LVIR-12",
+        "LVIR-21"
+      ],
+      "acceptanceCases": [
+        "LVIC-008",
+        "LVIC-011",
+        "LVIC-017",
+        "LVIC-021",
+        "LVIC-022",
+        "LVIC-034",
+        "LVIC-035"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    },
+    {
+      "sourceRequirement": "S12-R042",
+      "contract": "Keep pending JSONTransform/host/scaffold gates visible and readiness false",
+      "sourceScenario": "S12-Q042",
+      "sourceFixtures": [
+        "S12-C102"
+      ],
+      "interfaceRequirements": [
+        "LVIR-28",
+        "LVIR-29",
+        "LVIR-32"
+      ],
+      "acceptanceCases": [
+        "LVIC-002",
+        "LVIC-017",
+        "LVIC-044",
+        "LVIC-045",
+        "LVIC-046",
+        "LVIC-047"
+      ],
+      "interpretation": "Ownership allocation and requested coverage only; complete S12/Content qualification remains with actual owning services.",
+      "state": "NOT_PROMOTED"
+    }
+  ],
+  "historicObservationCorrections": {
+    "S12-C097": "Historical 404 observation is superseded: public source is accessible at the inspected 2026-10-23 commit. Runtime/rich gates remain unaccepted.",
+    "S12-C098": "Historical S12 root count 26 predates final S16 implementation-target count 27. Current fixed graph is 16 products/27 implementation targets/17 root test targets; no graph change requested.",
+    "S12-C100": "Historical JSON inspection pins remain historical; no current pin acceptance inferred.",
+    "S12-C102": "Historical absent/unavailable tuple is not a current-source assertion. JSONTransform candidate exists on a branch; rich public APIs and Content adoption still need actual qualification."
+  }
+}
