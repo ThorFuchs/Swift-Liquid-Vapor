@@ -13,7 +13,13 @@ hardening tracked separately. No public release conformance claim.
 
 **LV-005 Request isolation.** Shared renderer, compiled templates and engine are `Sendable`. Per-call Encodable boxing and runtime scopes never cross invocation boundaries; Vapor `Request`, cookies, auth, sessions and headers are not implicitly exposed.
 
-**LV-006 Typed context.** Only typed `LiquidObject` values enter the core. Model encoding must reject overflows, nonfinite values, unsupported Foundation types, exact decoded duplicate keys, incomplete encoding and unacceptable depth/size. Canonical-equivalent Swift strings cannot silently substitute for scalar-distinct keys.
+**LV-005a Render scope.** With the owner-selected `902ecad` candidate, isolated
+`render` partials retain original host inputs while hiding caller-local
+assignments; explicit bindings are available. This deliberately differs from
+the former 1.3.1 baseline and does not authorize arbitrary template access or
+make template scope a security boundary.
+
+**LV-006 Typed context.** Ordinary model encoding produces typed `LiquidObject` values and must reject overflows, nonfinite values, unsupported Foundation types, exact decoded duplicate keys, incomplete encoding and unacceptable depth/size. The separately authorized rich route accepts the core-owned admitted `LiquidSystemEnvironment` directly; it does not flatten or re-encode it. Canonical-equivalent Swift strings cannot silently substitute for scalar-distinct keys.
 
 **LV-007 Missing vs null.** Missing keyed fields are absent; explicit `encodeNil` is `.null`. Avoid constructing keys from `Dictionary` where distinctions have already been lost. Defaults not invented.
 
@@ -25,7 +31,7 @@ hardening tracked separately. No public release conformance claim.
 
 **LV-011 Async work.** No blocking loop on Vapor's request executor, no synchronous remote/network template IO. Async operations propagate cancellation before response delivery. Future host adapters must be explicitly `Sendable` and bounded.
 
-**LV-012 Released baseline and stability.** Pin Liquid 1.3.1 and Vapor 5.0.0-beta.4 for first qualification. No forward compatibility promise with future Vapor 5 betas until their APIs and tests are rechecked.
+**LV-012 Released baseline and stability.** The original qualification used Liquid 1.3.1 and Vapor 5.0.0-beta.4. The 30 October local integration explicitly selects Liquid commit `902ecadadf9bca20adc5b496ddec47f058e016a3`; it is a local unreleased candidate requiring new qualification, not Liquid 1.3.1. Vapor remains pinned to 5.0.0-beta.4. No forward compatibility promise or release approval follows.
 
 **LV-013 Ownership, tests, documentation.** Source belongs to new sibling repo. Required native Swift6.4 build, Vapor route integration, tests, accuracy of version claims and issue logs. Research/shim tests are insufficient for public release.
 

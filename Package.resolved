@@ -1,5 +1,5 @@
 {
-  "originHash" : "528d76f08a1da88fd57371a9872e441684d36ffff89ce3bbd6f551d22f0e308f",
+  "originHash" : "bdc312e68e4779bb0afd5bc888b1589f56bd35e02d7c69c5eac1fed2b4b825d8",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -159,7 +159,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-Liquid.git",
       "state" : {
-        "revision" : "fb81cf4ff01f1bf098ceb5fff65638b1271294e0"
+        "revision" : "902ecadadf9bca20adc5b496ddec47f058e016a3"
       }
     },
     {

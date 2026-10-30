@@ -2,7 +2,7 @@
 
 No external source files have been copied into this bootstrap's `Sources` tree.
 
-- **Swift-Liquid 1.3.1**, by Thorsten Fuchs, Apache-2.0, https://github.com/ThorFuchs/Swift-Liquid — direct SwiftPM library dependency.
+- **Swift-Liquid**, by Thor Fuchs, Apache-2.0, https://github.com/ThorFuchs/Swift-Liquid — direct SwiftPM library dependency. The original qualification used release 1.3.1; this local candidate selects unreleased revision `902ecadadf9bca20adc5b496ddec47f058e016a3`. Public reachability and release qualification remain separate. The candidate's own NOTICE retains its source and fixture attributions.
 - **Vapor 5.0.0-beta.4**, Vapor Project contributors, MIT, https://github.com/vapor/vapor — direct SwiftPM library dependency. `VaporTesting` is a test-only product. This has a separate transitive dependency tree (SwiftNIO, logging, crypto, etc.) managed through SwiftPM. The package has NOT copied those source files.
 - **Leaf/LeafKit**, Vapor Project, MIT, is a source of architectural reference only (Vapor4 package APIs are intentionally not used).
 

@@ -1,0 +1,28 @@
+{
+  "record_version": 1,
+  "recorded_at": "2026-10-30",
+  "status": "local_rich_candidate_not_public_release",
+  "historical_record": "Documentation/References/UPSTREAM_LOCK.json",
+  "package_manifest_sha256": "bdc312e68e4779bb0afd5bc888b1589f56bd35e02d7c69c5eac1fed2b4b825d8",
+  "package_resolved_sha256": "e44a55ca8e2f18bb81b4a3ab3626abbe0f948a44e98d9f14471cf53a26c8139c",
+  "pin_count": 31,
+  "swift_liquid": {
+    "identity": "swift-liquid",
+    "repo": "https://github.com/ThorFuchs/Swift-Liquid.git",
+    "release": null,
+    "commit": "902ecadadf9bca20adc5b496ddec47f058e016a3",
+    "tree": "52f2e8555464996ab616be71038661837375a1c2",
+    "product": "Liquid",
+    "license": "Apache-2.0",
+    "availability": "github_commit_lookup_not_found_2026_10_30"
+  },
+  "vapor": {
+    "identity": "vapor",
+    "repo": "https://github.com/vapor/vapor.git",
+    "release": "5.0.0-beta.4",
+    "commit": "88754c79b3bb298e2ff2765b092691aae8c757b1",
+    "products": ["Vapor", "VaporTesting (test only)"],
+    "license": "MIT"
+  },
+  "qualification": "See Documentation/Qualification/Rich-Local-2026-10-30/STATUS.md; local tests do not establish public availability, external CI, full TSan, minimum-runtime support, Content end-to-end, or release approval."
+}
