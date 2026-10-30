@@ -6,7 +6,7 @@ let package = Package(
     name: "RichConsumer",
     platforms: [.macOS("26.2")],
     dependencies: [
-        .package(path: "../.."),
+        .package(name: "Swift-Liquid-Vapor", path: "../.."),
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git",
                  revision: "902ecadadf9bca20adc5b496ddec47f058e016a3")
     ],

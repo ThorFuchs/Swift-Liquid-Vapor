@@ -22,6 +22,15 @@ caches and a local Liquid mirror, not a cold public resolve. The independent
 33-pin combined-graph receipts below still predate the source change and must
 not be relabeled as post-fix results.
 
+The consumer fixture originally relied on the name of its parent checkout;
+an isolated checkout named `Package` reproduced an unknown-package error. The
+fixture now declares the local dependency name explicitly, and the same renamed
+checkout resolved, built and ran successfully with the original 31 pins forced.
+An initial normal resolution of the revised fixture selected newer
+`swift-configuration` and `swift-crypto` versions in the disposable consumer;
+that drift was detected and retained, then the original lock was restored and
+validated with `--force-resolved-versions`. The owner lock never changed.
+
 The candidate exists in a local checkout and is not represented as available
 from GitHub. Local resolution used an ignored package-local mirror to a task-owned
 bare repository, and a task-scoped Git configuration for the exact cached

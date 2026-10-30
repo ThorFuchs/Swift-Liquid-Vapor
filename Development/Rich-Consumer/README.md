@@ -8,6 +8,8 @@ Content qualification.
 
 It also compiles an exhaustive switch written against the original public
 `LiquidVaporError` cases, guarding source compatibility for existing clients.
+The local dependency has an explicit package name, so the fixture does not
+depend on the name of the parent checkout directory.
 
 The selected Liquid revision is a local unpublished candidate. A task-local
 SwiftPM mirror to that exact revision is needed until it is available to clean

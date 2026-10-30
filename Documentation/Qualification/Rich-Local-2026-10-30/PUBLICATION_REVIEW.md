@@ -76,6 +76,9 @@ any public CI must have a separately reviewed trust model and real run evidence.
   ASan. Fresh post-fix source-matched Debug, Release and ASan runs also passed
   69/69 each; a separate public-API consumer, including an exhaustive legacy
   error switch, built and ran using locally cached pins and a local Liquid mirror.
+  The consumer's explicit local package name was also checked from a differently
+  named checkout, with the original 31 pins enforced; an initial temporary
+  resolution drift is retained separately.
   The deprecated-native-engine Release abort remains recorded. An independent
   online cold consumer has not been established.
 - The pre-fix rich candidate added a case to the existing `LiquidVaporError`,
