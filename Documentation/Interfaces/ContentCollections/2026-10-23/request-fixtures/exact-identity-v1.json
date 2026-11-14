@@ -1,0 +1,30 @@
+{
+  "profile": "scc-interface-exact-identity-v1",
+  "status": "EXPECTED_NOT_EXECUTED",
+  "pairs": [
+    {
+      "a": "é",
+      "aUTF8Hex": "c3a9",
+      "b": "é",
+      "bUTF8Hex": "65cc81",
+      "expected": "distinct exact names/members"
+    },
+    {
+      "a": "K",
+      "aUTF8Hex": "4b",
+      "b": "K",
+      "bUTF8Hex": "e284aa",
+      "expected": "distinct exact registry names"
+    }
+  ],
+  "genericExactSuffixCase": {
+    "entries": [
+      "card",
+      "card.liquid"
+    ],
+    "request": "card",
+    "resolvedStoredName": "card",
+    "ContentInitialPolicy": "reject suffix-collision inventory before use"
+  },
+  "qualification": "Core/adapter generic exact capability tests; initial Content host still restricts template names/requests to its approved ASCII profile."
+}

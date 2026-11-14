@@ -1,8 +1,14 @@
 # Swift-Liquid-Vapor
 
+> **Swift-Liquid 2.0 integration — PUBLIC RELEASE HOLD.** This branch selects
+> the published Swift-Liquid 2.0.0 release for the additive exact-name and rich
+> rendering route. The local adapter graph passed 74 tests each in Debug,
+> Release and ASan; real Content-issued exposure integration remains open.
+> See the [current qualification record](Documentation/Qualification/Liquid2-2026-11-14/STATUS.md).
+
 > **R3 host composition · 2026-10-16 — PUBLIC RELEASE HOLD.** The development-only
 > [R3 dossier](Documentation/Qualification/R3/STATUS.md) supersedes R2's generic host
-> installation guidance. Shipping adapter and frozen graph remain unchanged.
+> installation guidance. Its historical receipts describe the former frozen graph.
 
 **Vapor 5 integration for the dependency-free Swift-Liquid template engine.**
 
@@ -18,8 +24,8 @@
 > macOS 26.2 runtime and maintainer release decisions remain open. See the
 > [R1 dossier](Documentation/Qualification/R1/STATUS.md).
 
-The qualified selection uses the reviewed release SwiftPM with Xcode's matched
-compiler, SDK and manifest/plugin libraries. Default Vapor error responses and
+The historical qualification used the reviewed release SwiftPM with Xcode's
+matched compiler, SDK and manifest/plugin libraries. Default Vapor error responses and
 logging need a reviewed host policy before public deployment; the dossier includes
 actual disclosure probes and a tested middleware proposal. No release is published.
 
@@ -69,7 +75,32 @@ templates and trusted selection values; do not authorize arbitrary template
 selection through this lookup API. The public policy choice remains deferred in
 [ADR-004](Documentation/Decisions/ADR-004-PARTIAL-NAME-RELEASE-POLICY.md).
 
+**Render-scope migration:** Swift-Liquid 2.0 makes original host
+inputs visible inside `{% render %}` partials. Caller-local assignments remain
+isolated, and explicit partial bindings remain available. The earlier Liquid
+1.3.1 baseline hid those host inputs. Treat every reachable template as able to
+read the host values supplied for that render; do not use partial scope as an
+authorization boundary. The adapter does not automatically add request data.
+Liquid 2.0 also rejects an `include` executed inside a `render` subtree.
+
+Liquid 2.0 evaluates dynamic include names first in this adapter's ordinary
+parsed-template dictionary. Its source-dictionary APIs also parse selected
+partials lazily; this adapter's ordinary bundle remains eagerly parsed. The
+explicit exact registry retains literal-first include lookup. Neither adapter
+route implicitly installs the source-dictionary resolver or performs template I/O.
+
 ## Developer usage — Vapor 5
+
+For the additive `LiquidVaporExactTemplates` and `LiquidVaporExactRenderer`,
+use `.standard` for ordinary Encodable/`LiquidObject` rendering, or explicitly
+select `.closedSystemV1` and call `renderRich(_:environment:)` with an admitted
+`LiquidSystemEnvironment`. This generic core environment does not certify Content
+issuance, trusted HTML placement or response-owner lifetime. It is not an
+automatic request projection and is not a replacement for host error policy.
+An unavailable system property throws; a failed render never returns a partial
+successful view. A profile mismatch throws `LiquidVaporExactError` without
+adding a case to the existing `LiquidVaporError` enum. Exact identity is not a
+template authorization policy.
 
 ```swift
 import LiquidVapor
@@ -99,16 +130,20 @@ Vapor 5's `Application` is initialized with the services; the example omits appl
 
 ## Install / qualify
 
-Pin snapshot revisions in `Package.swift` (also recorded in `Documentation/References/UPSTREAM_LOCK.json`):
+The local integration branch selects these revisions in `Package.swift`:
 
-- Swift-Liquid **1.3.1**, commit `fb81cf4ff01f1bf098ceb5fff65638b1271294e0`.
+- Swift-Liquid **2.0.0**, commit `390016a96a64a558bdc7844a0a456bf601156307`.
 - Vapor **5.0.0-beta.4**, commit `88754c79b3bb298e2ff2765b092691aae8c757b1`.
 - Tools **Swift 6.4**; Vapor 5 declares a **macOS 26.2** minimum; Linux requires a separately qualified toolchain.
 
-The exact native tool selection and bounded reproduction commands are documented
+`Documentation/References/UPSTREAM_LOCK.json` describes the historical Liquid
+1.3.1 baseline; it is retained as historical evidence. The preceding local
+candidate `902ecad` and its qualification remain historical as well.
+
+The historical native tool selection and bounded reproduction commands are documented
 in `Documentation/Qualification/O0_5/TOOLCHAIN_SELECTION.md` and the return's
 `TOOLCHAIN_AND_COMMANDS.json`. Setting only DEVELOPER_DIR did not unblock the
-bundled Xcode package manager. The qualified selection uses installed SwiftPM 6.4
+bundled Xcode package manager. That qualified selection used installed SwiftPM 6.4
 release with Xcode's real compiler, SDK and manifest/plugin libraries, retaining
 SDK validation and sandboxing. Do not infer support for every Swift 6.4 binary.
 
@@ -117,11 +152,15 @@ python3 Scripts/verify_bootstrap.py
 ```
 
 Historical Swift 6.2.1 shim evidence and the earlier partial native return remain
-separate from the successful O0.5 native logs. Current full-package sanitizer
-outcomes are recorded separately in the R1 dossier. Other runtime platforms and
-a unified allocation ledger remain unqualified.
+separate from the successful O0.5 native logs. The current graph's sanitizer
+outcomes are recorded in the Liquid 2.0 integration status; the R1 dossier
+describes its earlier graph. Other runtime platforms and a unified allocation
+ledger remain unqualified.
 
 ## Status / roadmap
+
+The table records the earlier baseline. See the [Liquid 2.0 integration status](Documentation/Qualification/Liquid2-2026-11-14/STATUS.md)
+for the current graph and test results.
 
 | Layer | Observed qualification | Remaining gate |
 |---|---|---|
@@ -151,3 +190,7 @@ a unified allocation ledger remain unqualified.
 ## License
 
 Apache-2.0 for the new original scaffold, subject to the maintainer's final approval prior to publication. Upstreams are third-party packages fetched through SwiftPM; no Swift-Liquid or Vapor source is copied into this starter. See `NOTICE` and `THIRD_PARTY_NOTICES.md`.
+
+## Content Collections interface response
+
+The [23 October owner response](Documentation/Interfaces/ContentCollections/2026-10-23/README.md) records the historical API and upstream handoff. The later [integration checkpoint](Documentation/Interfaces/ContentCollections/2026-10-29/END-TO-END-COORDINATION.md) tracks the selected candidate and real Content-owned prerequisites. Existing ordinary APIs remain available; Content end-to-end acceptance is not claimed.

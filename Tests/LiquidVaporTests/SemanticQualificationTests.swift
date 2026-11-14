@@ -31,8 +31,8 @@ struct SemanticQualificationTests {
         let bundle = try LiquidVaporTemplates([
             .init(
                 "root",
-                "{% assign local = 'parent' %}{% include 'parts/card' %}|{% render 'parts/card', local: 'child' %}"),
-            .init("parts/card.liquid", "{{ local }}:{{ value }}"),
+                "{% assign local = 'parent' %}{% assign scratch = 'caller' %}{% include 'parts/card' %}|{% render 'parts/card', local: 'child' %}"),
+            .init("parts/card.liquid", "{{ local }}:{{ value }}:{{ scratch }}"),
         ])
         let renderer = LiquidVaporRenderer(templates: bundle)
         let context: LiquidObject = ["value": "V"]
@@ -40,7 +40,8 @@ struct SemanticQualificationTests {
             try bundle.template(named: "root"), context: context, templates: bundle.compiled)
         let view = try await renderer.renderLiquid("root", context: context)
         #expect(String(decoding: view.data, as: UTF8.self) == expected)
-        #expect(expected == "parent:V|child:")
+        // Original host inputs remain visible; caller-local assignments do not.
+        #expect(expected == "parent:V:caller|child:V:")
     }
 
     @Test func collectionsAndCustomFiltersMatchEngineHTML() async throws {

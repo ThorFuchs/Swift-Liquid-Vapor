@@ -1,0 +1,368 @@
+{
+  "profile": "scc-liquid-vapor-interface-request-v1",
+  "date": "2026-10-23",
+  "status": "REQUESTED_NOT_IMPLEMENTED_OR_QUALIFIED_BY_THIS_PACKET",
+  "rows": [
+    {
+      "id": "LVIR-01",
+      "owner": "Joint",
+      "title": "Preserve package ownership",
+      "contract": "Liquid stays dependency-free. LiquidVapor remains the existing integration product with Liquid and Vapor dependencies. ContentCollectionsLiquid remains a separate Content-owned distribution. No mandatory Content/JSON dependency is added to Liquid or LiquidVapor.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-001"
+      ]
+    },
+    {
+      "id": "LVIR-02",
+      "owner": "LiquidVapor",
+      "title": "Reconcile the actual base and pins",
+      "contract": "Identify the active checkout/revision and all relevant concurrent work; compare this request to the current R4 checkpoint. Keep the current exact Liquid/Vapor pins until a deliberate coordinated migration is selected and evidenced.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-002"
+      ]
+    },
+    {
+      "id": "LVIR-03",
+      "owner": "LiquidVapor",
+      "title": "Provide a direct typed rich render route",
+      "contract": "Accept the actual upstream admitted rich environment through a public async throwing route, preserving wrappers and exact entries. Do not route it through Encodable, JSON text, a String dictionary or an ordinary LiquidObject conversion. The current renderLiquid route remains ordinary-only.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-003",
+        "LVIC-004"
+      ]
+    },
+    {
+      "id": "LVIR-04",
+      "owner": "Swift-Liquid + LiquidVapor",
+      "title": "Use exact identity for roots and nested partials",
+      "contract": "Use one upstream exact registry throughout nested include/render and a corresponding exact root bundle in the adapter. Resolve exact base then .liquid suffix on genuine miss only. Carry stored spelling through inspection, cycle identity and provenance.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-005",
+        "LVIC-006",
+        "LVIC-007",
+        "LVIC-008",
+        "LVIC-048"
+      ]
+    },
+    {
+      "id": "LVIR-05",
+      "owner": "Swift-Liquid + LiquidVapor",
+      "title": "Admit exact ordered template entries",
+      "contract": "Construct registries directly from ordered entries with finite counts/name/source/query bytes. Reject exact duplicates before insertion; preserve canonically equivalent distinct spellings. Retain legacy dictionary semantics through additive APIs.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-005",
+        "LVIC-006"
+      ]
+    },
+    {
+      "id": "LVIR-06",
+      "owner": "Swift-Liquid",
+      "title": "Select a separate system syntax profile",
+      "contract": "Standard syntax rejects dot-dollar. Extended profile parses a distinct system segment. strict2 is not an extension switch. Ordinary bracket dollar keys and Unicode data members retain ordinary lookup.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-009",
+        "LVIC-010"
+      ]
+    },
+    {
+      "id": "LVIR-07",
+      "owner": "Swift-Liquid",
+      "title": "Expose the five required closed properties",
+      "contract": "Supply value, descriptor, plain, htmlText and html through typed admitted immutable values and explicit availability/context. Vocabulary is closed/versioned; markdown remains a separate optional extension.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-004",
+        "LVIC-011"
+      ]
+    },
+    {
+      "id": "LVIR-08",
+      "owner": "Swift-Liquid",
+      "title": "Specify decoration propagation",
+      "contract": "Primary printing/truthiness/comparison/filter inputs retain ordinary semantics. Admitted selection/pass-through preserves existing wrappers; value-changing operations lose qualification. Publish and execute the complete operation matrix; value extraction cannot recreate trust.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-012",
+        "LVIC-013",
+        "LVIC-014",
+        "LVIC-015",
+        "LVIC-016"
+      ]
+    },
+    {
+      "id": "LVIR-09",
+      "owner": "Swift-Liquid + LiquidVapor",
+      "title": "Preserve availability and typed failures",
+      "contract": "Known unsupplied representation access throws with bounded notRequested/unavailable/optionalFailure diagnostics. Unknown system names are rejected. Neither rich failures nor operational errors become missing, null, empty output or ordinary fallback.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-011",
+        "LVIC-017"
+      ]
+    },
+    {
+      "id": "LVIR-10",
+      "owner": "ContentCollectionsLiquid",
+      "title": "Keep numeric projection at its owner",
+      "contract": "Project through actual public JSONNumber APIs under an explicit exact-native, uniform decimal-text or opt-in finite-rounded policy. LiquidVapor consumes the resulting type without a second conversion. Do not promise arbitrary-decimal Liquid arithmetic.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-018"
+      ]
+    },
+    {
+      "id": "LVIR-11",
+      "owner": "Joint",
+      "title": "Enforce actual finite accounting",
+      "contract": "Admit primary values, keys/text, descriptor/representation occurrences, aliases, system lookup work, template/name/source bytes and output with checked arithmetic and finite per-stage capacities. Engine invocation counters cover its own work; independent meters are not a unified RSS/time guarantee.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-019",
+        "LVIC-020"
+      ]
+    },
+    {
+      "id": "LVIR-12",
+      "owner": "Swift-Liquid + LiquidVapor",
+      "title": "Propagate cancellation and forbid partial Views",
+      "contract": "Check cancellation through owner loops/suspensions and before/after output conversion. Limits, cancellation and late render failure return no successful partial View or fallback. Distinguish Swift task cancellation from actual transport disconnect evidence.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-008",
+        "LVIC-021",
+        "LVIC-022"
+      ]
+    },
+    {
+      "id": "LVIR-13",
+      "owner": "Host",
+      "title": "Preflight every supplied source",
+      "contract": "Use actual public inspection for root and all partials, including unused sources. Initial Content host rejects dynamic/missing/cyclic partials and installs no custom filters. Inspection is neither a field allowlist nor HTML placement proof.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-023",
+        "LVIC-024"
+      ]
+    },
+    {
+      "id": "LVIR-14",
+      "owner": "Host",
+      "title": "Bind trusted bundles and rendering identities",
+      "contract": "Review exact immutable root/partial source bytes and resolved inventory, syntax/extension profile, Liquid and adapter revisions, exposure/numeric/visibility/placement/publication policies, fixed clock and access partition. Changed dependencies invalidate the attestation and any later cache key.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-025"
+      ]
+    },
+    {
+      "id": "LVIR-15",
+      "owner": "Swift-Liquid + LiquidVapor + Host",
+      "title": "Emit qualified text and fragments exactly once",
+      "contract": "Already qualified htmlText and DIV-flow fragments retain exact UTF-8 payload at reviewed compatible sites, without extra escape, escape_once or decode. Ordinary strings have no qualification even if bytes match.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-026",
+        "LVIC-027"
+      ]
+    },
+    {
+      "id": "LVIR-16",
+      "owner": "Host",
+      "title": "Enforce the initial output placement profile",
+      "contract": "Host admits trusted reviewed placement attestations. Qualified htmlText supports text nodes and html fragments DIV-flow content only. Reject unsupported attribute/JS/CSS/raw-text/foreign/table placements during trusted bundle admission. Do not claim a universal automatic context checker.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-024",
+        "LVIC-027",
+        "LVIC-028"
+      ]
+    },
+    {
+      "id": "LVIR-17",
+      "owner": "Host",
+      "title": "Use deterministic throwing rendering",
+      "contract": "Select strictFilters true, an explicit fixed referenceTime and one recorded syntax/extension profile. Use the throwing rich route and buffer complete output before success headers. Ambient clock/request data cannot enter silently.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-022",
+        "LVIC-029"
+      ]
+    },
+    {
+      "id": "LVIR-18",
+      "owner": "Content + Host",
+      "title": "Prepare one generation before rendering",
+      "contract": "Authorize, capture one generation, prepare complete exposure/publication dependencies and project before render. No reader, scope, source grant, continuation loader, Compiler or I/O callback reaches Liquid. Active replacement does not change the captured request.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-030",
+        "LVIC-031"
+      ]
+    },
+    {
+      "id": "LVIR-19",
+      "owner": "Content + Host",
+      "title": "Retain values and delivery owners correctly",
+      "contract": "Prepared projection retains its source owners after parent scope close. Host retains required owners until response completion/cancellation; output ownership must cover String/Data copies. Rendering library is not required to understand Content pin IDs or invent a lease protocol.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-020",
+        "LVIC-031",
+        "LVIC-032"
+      ]
+    },
+    {
+      "id": "LVIR-20",
+      "owner": "LiquidVapor + Host",
+      "title": "Keep shared configuration immutable and invocations isolated",
+      "contract": "Share only checked Sendable immutable engine/bundle/environment backing. Mutable budgets/builders remain invocation-owned; concurrency is explicitly finite. for(Request) does not expose or retain an ambient Request in templates.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-033"
+      ]
+    },
+    {
+      "id": "LVIR-21",
+      "owner": "Host",
+      "title": "Separate errors and disclosure policy",
+      "contract": "Preserve native typed errors at the library boundary. Host chooses a complete reviewed middleware/logging policy, bounded public envelopes and isolated typed diagnostics. Do not copy raw Error descriptions, source text, headers or credentials into responses/logs.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-034",
+        "LVIC-035"
+      ]
+    },
+    {
+      "id": "LVIR-22",
+      "owner": "Content Compiler/Storage + Host",
+      "title": "Consume an immutable publication map",
+      "contract": "Content plans the map after resource admission and before dependent representation qualification/seal, then Storage verifies it. Vapor host consumes exact entries; it does not invent publication identity, remap sealed URLs or qualify media.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-036",
+        "LVIC-042"
+      ]
+    },
+    {
+      "id": "LVIR-23",
+      "owner": "Host",
+      "title": "Deliver buffered GET and HEAD from verified bytes",
+      "contract": "Authorize partition first; select exact generation/resource/revision/descriptor; fully prepare and verify bounded bytes before success headers. HEAD performs the same preparation and emits no body. Corrupt required bytes fail before success.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-037",
+        "LVIC-038",
+        "LVIC-039",
+        "LVIC-042"
+      ]
+    },
+    {
+      "id": "LVIR-24",
+      "owner": "Content + Host",
+      "title": "Protect published history beyond one response",
+      "contract": "Protect the published generation before HTML delivery for the declared publication/cache lifetime. Digest URLs are not authorization or pins. In-flight owners release exactly once on success/cancel; retired explicit generations never substitute the active one.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-032",
+        "LVIC-037",
+        "LVIC-040"
+      ]
+    },
+    {
+      "id": "LVIR-25",
+      "owner": "Host",
+      "title": "Use exact resource headers and explicit unsupported features",
+      "contract": "Use fixed admitted media/length/disposition/nosniff and S12 ETag profile, identity bytes and private no-store by default. Initial range/304/compression/streaming remain unsupported; permitted Range behavior is full verified 200, never improvised 206.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-038",
+        "LVIC-041",
+        "LVIC-042"
+      ]
+    },
+    {
+      "id": "LVIR-26",
+      "owner": "Swift-Liquid + LiquidVapor",
+      "title": "Preserve legacy source and behavior compatibility",
+      "contract": "Retain legacy render/renderLiquid and existing dictionary APIs/defaults. Exact registry affects all eight raw/parsed output/diagnostics/metrics core families, including immediate/general evaluator behavior. Rich production hosting uses only throwing success semantics.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-043"
+      ]
+    },
+    {
+      "id": "LVIR-27",
+      "owner": "ContentCollectionsLiquid",
+      "title": "Maintain the projection boundary",
+      "contract": "Adapter accepts only PreparedContentExposure, converts finite in-memory data and retains its owners/report. It depends on Content Core, Liquid and public JSON as directly needed; it has no Storage/Compiler/Vapor dependency or hidden data loader.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-001",
+        "LVIC-045"
+      ]
+    },
+    {
+      "id": "LVIR-28",
+      "owner": "Joint",
+      "title": "Qualify real public consumers in stages",
+      "contract": "First prove actual public Liquid and LiquidVapor APIs with a separate package. Later run an actual Content-owned prepared generation/exposure through the host. Synthetic environments/resource bytes can prove host mechanics but cannot qualify Content issuing or durability.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-044",
+        "LVIC-045"
+      ]
+    },
+    {
+      "id": "LVIR-29",
+      "owner": "Joint",
+      "title": "Report exact evidence and remaining gates",
+      "contract": "Record final source/tree, resolver/toolchain/SDK/architecture/configuration, commands/results, source/API/fixture identities and failed attempts. R4 historic counts, blocked CI/TSan/minimum runtime and owner release holds do not transfer as new passes.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-002",
+        "LVIC-046"
+      ]
+    },
+    {
+      "id": "LVIR-30",
+      "owner": "LiquidVapor",
+      "title": "Return a concrete API response and migration plan",
+      "contract": "For every required operation give the actual public symbol/signature, owner, input/output types, errors, limits, source URL and status, or a precise upstream gap. Return source-compatible migration examples and reached checks; do not present proposed names as existing APIs.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-003",
+        "LVIC-044",
+        "LVIC-047"
+      ]
+    },
+    {
+      "id": "LVIR-31",
+      "owner": "Host",
+      "title": "Keep rich template trust explicit",
+      "contract": "Initial qualified HTML accepts only immutable host-reviewed template bundles. Request/source/descriptor/Markdown data cannot become template source or arbitrary template selection. Generic exact APIs may be broader; Content host policy stays restrictive.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-028",
+        "LVIC-048"
+      ]
+    },
+    {
+      "id": "LVIR-32",
+      "owner": "Joint",
+      "title": "Keep full RC1 rich gate intact",
+      "contract": "Ordinary rendering and exact-registry migration are useful separately scoped results. Neither completes closed-system rich hosting. No automatic downgrade, required feature exclusion, pin update, upstream edit or publication is implied by this interface request.",
+      "state": "requested",
+      "acceptanceCases": [
+        "LVIC-002",
+        "LVIC-017",
+        "LVIC-047"
+      ]
+    }
+  ]
+}

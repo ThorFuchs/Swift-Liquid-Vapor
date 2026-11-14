@@ -27,13 +27,13 @@ struct CoreCompositionTests {
         let bundle = try LiquidVaporTemplates([
             .init(
                 "root",
-                "{% assign local = 'parent' %}{% include 'parts/card' %}|{% render 'parts/card', local: 'child' %}"),
-            .init("parts/card.liquid", "{{ local }}:{{ value }}"),
+                "{% assign local = 'parent' %}{% assign scratch = 'caller' %}{% include 'parts/card' %}|{% render 'parts/card', local: 'child' %}"),
+            .init("parts/card.liquid", "{{ local }}:{{ value }}:{{ scratch }}"),
         ])
         let context = try LiquidVaporContextEncoder().encode(Model(value: "V"))
         let output = try await LiquidEngine().render(
             try bundle.template(named: "root"), context: context, templates: bundle.compiled)
-        #expect(output == "parent:V|child:")
+        #expect(output == "parent:V:caller|child:V:")
     }
 
     @Test func rawEscapedCollectionsAndFilters() async throws {

@@ -11,7 +11,7 @@ let package = Package(
     dependencies: [
         // Reviewed, exact upstream commits. See Documentation/References/UPSTREAM_LOCK.json.
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git",
-                 revision: "fb81cf4ff01f1bf098ceb5fff65638b1271294e0"),
+                 exact: "2.0.0"),
         .package(url: "https://github.com/vapor/vapor.git",
                  revision: "88754c79b3bb298e2ff2765b092691aae8c757b1")
     ],

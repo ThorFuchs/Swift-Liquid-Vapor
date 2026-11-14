@@ -92,7 +92,7 @@ public struct LiquidVaporTemplates: Sendable {
         name.hasSuffix(".liquid") ? String(name.dropLast(7)) : name
     }
 
-    private static func validateName(_ name: String) throws {
+    static func validateName(_ name: String) throws {
         if name.isEmpty { throw LiquidVaporError.emptyTemplateName }
         if name.hasPrefix("/") || name.contains("\\") || name.unicodeScalars.contains(where: { $0.value == 0 }) {
             throw LiquidVaporError.invalidTemplateName(name)

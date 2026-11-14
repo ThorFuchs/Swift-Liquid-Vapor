@@ -8,14 +8,49 @@ args=parser.parse_args()
 ROOT=Path(__file__).resolve().parents[1]
 problems=[]
 manifest_path=ROOT/'MANIFEST.sha256'
-lock=json.loads((ROOT/'Documentation/References/UPSTREAM_LOCK.json').read_text(encoding='utf8'))
+historical_lock=json.loads((ROOT/'Documentation/References/UPSTREAM_LOCK.json').read_text(encoding='utf8'))
+active_lock_path=ROOT/'Documentation/References/ACTIVE_UPSTREAM_LOCK.json'
+lock=json.loads(active_lock_path.read_text(encoding='utf8')) if active_lock_path.exists() else historical_lock
 pkg=(ROOT/'Package.swift').read_text(encoding='utf8')
 if len(re.findall(r'\.package\(url:', pkg)) != 2:
     problems.append('shipping manifest must have exactly two direct dependencies')
 if len(re.findall(r'\.library\(', pkg)) != 1:
     problems.append('shipping manifest must export exactly one library product')
-for sha in (lock['swift_liquid']['commit'],lock['vapor']['commit']):
-    if sha not in pkg: problems.append('pinned source revision not found in Package.swift: '+sha)
+for key in ('swift_liquid','vapor'):
+    source=lock[key]
+    requirement=source.get('requirement', {'kind':'revision','value':source['commit']})
+    kind=requirement['kind']
+    label={'revision':'revision','exactVersion':'exact'}.get(kind)
+    if not label:
+        problems.append('unsupported manifest requirement: '+str(kind))
+        continue
+    pattern=(r'\.package\(\s*url:\s*"'+re.escape(source['repo'])+
+             r'"\s*,\s*'+label+r':\s*"'+re.escape(requirement['value'])+r'"\s*\)')
+    if not re.search(pattern,pkg):
+        problems.append('active source requirement not found in Package.swift: '+source['identity'])
+if active_lock_path.exists():
+    package_hash=hashlib.sha256((ROOT/'Package.swift').read_bytes()).hexdigest()
+    resolved_path=ROOT/'Package.resolved'
+    resolved_bytes=resolved_path.read_bytes()
+    resolved=json.loads(resolved_bytes)
+    pins=resolved.get('pins',[])
+    by_identity={pin['identity']:pin for pin in pins}
+    if len(by_identity)!=len(pins): problems.append('duplicate package identities in Package.resolved')
+    if len(pins)!=lock['pin_count']: problems.append('unexpected Package.resolved pin count')
+    if package_hash!=lock['package_manifest_sha256']: problems.append('Package.swift hash differs from active source record')
+    if hashlib.sha256(resolved_bytes).hexdigest()!=lock['package_resolved_sha256']:
+        problems.append('Package.resolved hash differs from active source record')
+    if resolved.get('originHash')!=package_hash: problems.append('Package.resolved origin hash differs from Package.swift')
+    for key in ('swift_liquid','vapor'):
+        source=lock[key]
+        pin=by_identity.get(source['identity'])
+        if not pin or pin.get('state',{}).get('revision')!=source['commit']:
+            problems.append('active source revision differs from Package.resolved: '+source['identity'])
+        elif pin.get('location')!=source['repo']:
+            problems.append('active source URL differs from Package.resolved: '+source['identity'])
+        requirement=source.get('requirement', {})
+        if pin and requirement.get('kind')=='exactVersion' and pin.get('state',{}).get('version')!=requirement['value']:
+            problems.append('active exact version differs from Package.resolved: '+source['identity'])
 for t in ['.product(name: "Liquid", package: "Swift-Liquid")','.product(name: "Vapor", package: "vapor")']:
     if t not in pkg: problems.append('required product missing: '+t)
 for t in ['.package(url: "https://github.com/vapor/leaf', 'OpenAPIKit','FoundationModels','.target(name: "Liquid",']:

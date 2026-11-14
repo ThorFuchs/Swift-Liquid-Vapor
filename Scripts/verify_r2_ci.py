@@ -23,6 +23,7 @@ assert workflow['permissions'] == {'contents': 'read'}
 assert set(workflow['jobs']) == {'swift-6-4-vapor-5'}
 job = workflow['jobs']['swift-6-4-vapor-5']
 assert job['runs-on'] == ['self-hosted', 'macOS', 'ARM64', 'swift-6.4']
+assert all('${{ runner.' not in value for value in job.get('env', {}).values()), 'Runner context is not available at job-level env'
 expression = job['if'].strip().removeprefix('${{').removesuffix('}}').strip()
 keys = ['vars.R2_TRUSTED_RUNNER_ENABLED', 'github.ref_protected', 'github.event_name', 'github.ref']
 for key in keys:

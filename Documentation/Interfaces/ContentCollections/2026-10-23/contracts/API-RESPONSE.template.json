@@ -1,0 +1,1063 @@
+{
+  "profile": "scc-liquid-vapor-owner-api-response-v1",
+  "status": "OWNER_RESPONSE_COMPLETE_RICH_IMPLEMENTATION_BLOCKED",
+  "actualCheckoutRevision": "2bdfb66df1884d36050aedf62b06209983d43436",
+  "selectedLiquidRevision": "fb81cf4ff01f1bf098ceb5fff65638b1271294e0",
+  "selectedVaporRevision": "88754c79b3bb298e2ff2765b092691aae8c757b1",
+  "operations": [
+    {
+      "operation": "admit exact root and partial bundle",
+      "owner": "Liquid + LiquidVapor",
+      "actualPublicSymbol": "LiquidTemplateRegistry.init(_:limits:); resolve(_:)",
+      "exactSignature": "public init(_ entries: [Entry], limits: Limits = .default) throws; public func resolve(_ requestedName: String) throws -> Resolved?",
+      "inputAndOutputTypes": {
+        "input": "Ordered Entry(Content.raw/parsed), Limits; bounded String request",
+        "output": "LiquidTemplateRegistry / Resolved(name, entryIndex, content)"
+      },
+      "typedFailures": [
+        "LiquidTemplateRegistry.AdmissionError.invalidLimits",
+        "LiquidTemplateRegistry.AdmissionError.duplicateName",
+        "LiquidTemplateRegistry.AdmissionError.limitExceeded",
+        "CancellationError"
+      ],
+      "admissionAndLimits": "Registry names:4096 entries,262144 total bytes,1024 per query by default; separate engine source admission. Initial Content names <=256ASCII bytes with stricter path/suffix policy.",
+      "sourceURL": null,
+      "externalConsumerCommand": null,
+      "evidenceIDs": [
+        "PUBLIC_API_INVENTORY.json",
+        "MISSING_CORE_DECLARATIONS.json",
+        "API-ADR.md"
+      ],
+      "state": "CORE_IMPLEMENTED_LOCAL_ADAPTER_BLOCKED",
+      "remainingBlocker": "Core exact constructors/resolver exist locally. Adapter exact root bundle/renderer remain absent at frozen dependency pin; require explicit candidate/pin approval and exact root+nested implementation.",
+      "immutableSourceReference": "core-source.git.bundle@f1626c3617188d9ea2f368f249d9bfb70d254b8d:Sources/Liquid/LiquidTemplateRegistry.swift"
+    },
+    {
+      "operation": "admit rich immutable environment and closed values",
+      "owner": "Liquid",
+      "actualPublicSymbol": null,
+      "exactSignature": null,
+      "inputAndOutputTypes": {
+        "input": null,
+        "output": null,
+        "reason": "Actual owning public declarations do not exist; no placeholder type is accepted."
+      },
+      "typedFailures": [],
+      "admissionAndLimits": "Finite tree/metadata/representation/alias construction and invocation accounting required; current contextValues is insufficient.",
+      "sourceURL": null,
+      "externalConsumerCommand": null,
+      "evidenceIDs": [
+        "PUBLIC_API_INVENTORY.json",
+        "MISSING_CORE_DECLARATIONS.json",
+        "API-ADR.md"
+      ],
+      "state": "BLOCKED_UPSTREAM",
+      "remainingBlocker": "CORE-RICH-01/03/05/06; no rich value/environment exists."
+    },
+    {
+      "operation": "select explicit standard/extended syntax",
+      "owner": "Liquid",
+      "actualPublicSymbol": null,
+      "exactSignature": null,
+      "inputAndOutputTypes": {
+        "input": null,
+        "output": null,
+        "reason": "Actual owning public declarations do not exist; no placeholder type is accepted."
+      },
+      "typedFailures": [],
+      "admissionAndLimits": "Closed explicit profile/version; ordinary dollar keys cannot acquire system meaning.",
+      "sourceURL": null,
+      "externalConsumerCommand": null,
+      "evidenceIDs": [
+        "PUBLIC_API_INVENTORY.json",
+        "MISSING_CORE_DECLARATIONS.json",
+        "API-ADR.md"
+      ],
+      "state": "BLOCKED_UPSTREAM",
+      "remainingBlocker": "CORE-RICH-02; syntaxMode strict2 is not an extension selector."
+    },
+    {
+      "operation": "inspect exact complete dependency graph",
+      "owner": "Liquid",
+      "actualPublicSymbol": "LiquidEngine.inspectDependencies(template:registry:syntaxMode:analysisLimits:); inspectDependencies(_:registry:syntaxMode:analysisLimits:)",
+      "exactSignature": "public func inspectDependencies(template: String, registry: LiquidTemplateRegistry, syntaxMode: LiquidSyntaxMode = .lax, analysisLimits: LiquidDependencyLimits = .default) throws -> LiquidDependencyInspection\npublic func inspectDependencies(_ template: LiquidTemplate, registry: LiquidTemplateRegistry, syntaxMode: LiquidSyntaxMode = .lax, analysisLimits: LiquidDependencyLimits = .default) throws -> LiquidDependencyInspection",
+      "inputAndOutputTypes": {
+        "input": "Raw/parsed root plus LiquidTemplateRegistry and analysis capacities",
+        "output": "LiquidDependencyInspection"
+      },
+      "typedFailures": [
+        "LiquidTemplateRegistry.AdmissionError",
+        "LiquidError",
+        "CancellationError"
+      ],
+      "admissionAndLimits": "Whole source admission but graph traversal is root-reachable: inspect each supplied source as a root to reject unreachable dynamic/missing/cyclic references; bound total graph calls/work.",
+      "sourceURL": null,
+      "externalConsumerCommand": null,
+      "evidenceIDs": [
+        "PUBLIC_API_INVENTORY.json",
+        "MISSING_CORE_DECLARATIONS.json",
+        "API-ADR.md"
+      ],
+      "state": "CORE_IMPLEMENTED_LOCAL_PROFILE_BLOCKED",
+      "remainingBlocker": "Local ordinary exact graph exists. Selected adapter dependency and rich syntax preflight remain blocked.",
+      "immutableSourceReference": "core-source.git.bundle@f1626c3617188d9ea2f368f249d9bfb70d254b8d:Sources/Liquid/LiquidDependencyInspection.swift"
+    },
+    {
+      "operation": "render admitted rich environment into a buffered View",
+      "owner": "LiquidVapor",
+      "actualPublicSymbol": null,
+      "exactSignature": null,
+      "inputAndOutputTypes": {
+        "input": null,
+        "output": null,
+        "reason": "Actual owning public declarations do not exist; no placeholder type is accepted."
+      },
+      "typedFailures": [],
+      "admissionAndLimits": "Buffered complete output; explicit final UTF8 byte cap and checked String/Data/response retention; no partial successful View.",
+      "sourceURL": null,
+      "externalConsumerCommand": null,
+      "evidenceIDs": [
+        "PUBLIC_API_INVENTORY.json",
+        "MISSING_CORE_DECLARATIONS.json",
+        "API-ADR.md"
+      ],
+      "state": "BLOCKED_UPSTREAM_AND_ADAPTER",
+      "remainingBlocker": "CORE-RICH-04 then explicitly approved dependency migration and additive typed handler/service. Existing ViewRenderer witness remains Encodable-oriented."
+    },
+    {
+      "operation": "preserve known unavailable representation failures",
+      "owner": "Liquid + LiquidVapor",
+      "actualPublicSymbol": null,
+      "exactSignature": null,
+      "inputAndOutputTypes": {
+        "input": null,
+        "output": null,
+        "reason": "Actual owning public declarations do not exist; no placeholder type is accepted."
+      },
+      "typedFailures": [],
+      "admissionAndLimits": "Bounded typed reason; no silent empty/missing fallback, raw source or error disclosure.",
+      "sourceURL": null,
+      "externalConsumerCommand": null,
+      "evidenceIDs": [
+        "PUBLIC_API_INVENTORY.json",
+        "MISSING_CORE_DECLARATIONS.json",
+        "API-ADR.md"
+      ],
+      "state": "BLOCKED_UPSTREAM",
+      "remainingBlocker": "CORE-RICH-03; no representation-unavailable public error carrier exists to preserve."
+    },
+    {
+      "operation": "coordinate cancellation and response ownership",
+      "owner": "Host + LiquidVapor",
+      "actualPublicSymbol": "LiquidVaporRenderer.renderLiquid(_:context:); render(_:_:)",
+      "exactSignature": "Both async throws -> View; Task.checkCancellation before work and around private finalizeView(String)",
+      "inputAndOutputTypes": {
+        "input": "Ordinary context",
+        "output": "Owned Data-backed View, not an HTTP-completion or lease token"
+      },
+      "typedFailures": [
+        "CancellationError",
+        "LiquidVaporError",
+        "LiquidError",
+        "Original thrown host error"
+      ],
+      "admissionAndLimits": "OutputBytes bounds engine result; Data copy shares no unified projection/engine ledger; no streaming or RSS/time/disconnect guarantee.",
+      "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporRenderer.swift",
+      "externalConsumerCommand": "python3 Scripts/ci_r1.py --package-path Development/R1-Consumer --profile <owned-profile> --logs <owned-logs> --label ordinary-consumer test -c debug --jobs 2 --disable-automatic-resolution",
+      "evidenceIDs": [
+        "PUBLIC_API_INVENTORY.json",
+        "MISSING_CORE_DECLARATIONS.json",
+        "API-ADR.md"
+      ],
+      "state": "IMPLEMENTED_TESTED_ORDINARY_ONLY_RICH_LIFETIME_BLOCKED",
+      "remainingBlocker": "Existing Task cancellation/output buffering works for ordinary values. Actual Content owner retention and HTTP response completion/disconnect evidence remain blocked."
+    },
+    {
+      "operation": "serve verified publication resources",
+      "owner": "Content + Host",
+      "actualPublicSymbol": null,
+      "exactSignature": null,
+      "inputAndOutputTypes": {
+        "input": null,
+        "output": null,
+        "reason": "Actual owning public declarations do not exist; no placeholder type is accepted."
+      },
+      "typedFailures": [],
+      "admissionAndLimits": "8MiB/resource,32MiB aggregate; authorization before lookup; full verified GET/HEAD; Content owns issuance/media/retirement.",
+      "sourceURL": null,
+      "externalConsumerCommand": null,
+      "evidenceIDs": [
+        "PUBLIC_API_INVENTORY.json",
+        "MISSING_CORE_DECLARATIONS.json",
+        "API-ADR.md"
+      ],
+      "state": "DESIGN_ONLY_CONTENT_AND_HOST_BLOCKED",
+      "remainingBlocker": "Actual sealed publication map/readers/pins/media receipts absent from this work. No resource endpoint or fake accepted handle is added."
+    }
+  ],
+  "requirementsResponse": [
+    {
+      "id": "LVIR-01",
+      "status": "IMPLEMENTED_SOURCE_REVIEWED",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "Adapter/core graphs retain ownership; Content package graph not executed here.",
+      "owner": "Joint",
+      "implementationStage": "API",
+      "actualPublicAPI": [
+        {
+          "symbol": "LiquidVaporRenderer.render(_:_:)",
+          "signature": "public func render<E: Encodable>(_ name: String, _ context: E) async throws -> View",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporRenderer.swift",
+          "input": "String, E: Encodable",
+          "output": "Vapor.View"
+        },
+        {
+          "symbol": "LiquidVaporRenderer.renderLiquid(_:context:)",
+          "signature": "public func renderLiquid(_ name: String, context: LiquidObject) async throws -> View",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporRenderer.swift",
+          "input": "String, Liquid.LiquidObject",
+          "output": "Vapor.View"
+        }
+      ],
+      "requestedContract": "Liquid stays dependency-free. LiquidVapor remains the existing integration product with Liquid and Vapor dependencies. ContentCollectionsLiquid remains a separate Content-owned distribution. No mandatory Content/JSON dependency is added to Liquid or LiquidVapor.",
+      "acceptanceCases": [
+        "LVIC-001"
+      ]
+    },
+    {
+      "id": "LVIR-02",
+      "status": "RECONCILED_LOCAL_CONSOLIDATION",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "No re-pin selected. R4 main retained as runtime; local core consolidation supersedes deleted temporary U-series checkouts.",
+      "owner": "LiquidVapor",
+      "implementationStage": "API",
+      "actualPublicAPI": [
+        {
+          "symbol": "LiquidVaporTemplates.init(_:syntaxMode:limits:maxTemplates:maxNameUTF8Bytes:)",
+          "signature": "public init(_ sources: [Source], syntaxMode: LiquidSyntaxMode = .lax, limits: LiquidLimits = .default, maxTemplates: Int = 512, maxNameUTF8Bytes: Int = 1024) throws",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporTemplates.swift",
+          "input": "Ordered Source declarations; stored as [String: LiquidTemplate]",
+          "output": "LiquidVaporTemplates; NOT an exact root/partial bundle"
+        },
+        {
+          "symbol": "LiquidTemplateRegistry.init(_:limits:); resolve(_:)",
+          "signature": "public init(_ entries: [Entry], limits: Limits = .default) throws; public func resolve(_ requestedName: String) throws -> Resolved?",
+          "sourceURL": null,
+          "immutableSourceReference": "core-source.git.bundle@f1626c3617188d9ea2f368f249d9bfb70d254b8d:Sources/Liquid/LiquidTemplateRegistry.swift",
+          "input": "Ordered Entry(Content.raw/parsed), Limits; bounded String request",
+          "output": "LiquidTemplateRegistry / Resolved(name, entryIndex, content)",
+          "availability": "Consolidated local Liquid only; absent at adapter pin"
+        }
+      ],
+      "requestedContract": "Identify the active checkout/revision and all relevant concurrent work; compare this request to the current R4 checkpoint. Keep the current exact Liquid/Vapor pins until a deliberate coordinated migration is selected and evidenced.",
+      "acceptanceCases": [
+        "LVIC-002"
+      ]
+    },
+    {
+      "id": "LVIR-03",
+      "status": "BLOCKED_UPSTREAM",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "CORE-RICH-01/04; no real admitted environment or rich async route.",
+      "owner": "LiquidVapor",
+      "implementationStage": "ADAPTER",
+      "actualPublicAPI": [],
+      "requestedContract": "Accept the actual upstream admitted rich environment through a public async throwing route, preserving wrappers and exact entries. Do not route it through Encodable, JSON text, a String dictionary or an ordinary LiquidObject conversion. The current renderLiquid route remains ordinary-only.",
+      "acceptanceCases": [
+        "LVIC-003",
+        "LVIC-004"
+      ]
+    },
+    {
+      "id": "LVIR-04",
+      "status": "CORE_LOCAL_ONLY_ADAPTER_BLOCKED",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "Core exact is recovered and consolidated. Adapter root/partial representation still dictionary-based; no pin change authorized.",
+      "owner": "Swift-Liquid + LiquidVapor",
+      "implementationStage": "EXACT",
+      "actualPublicAPI": [
+        {
+          "symbol": "LiquidTemplateRegistry.init(_:limits:); resolve(_:)",
+          "signature": "public init(_ entries: [Entry], limits: Limits = .default) throws; public func resolve(_ requestedName: String) throws -> Resolved?",
+          "sourceURL": null,
+          "immutableSourceReference": "core-source.git.bundle@f1626c3617188d9ea2f368f249d9bfb70d254b8d:Sources/Liquid/LiquidTemplateRegistry.swift",
+          "input": "Ordered Entry(Content.raw/parsed), Limits; bounded String request",
+          "output": "LiquidTemplateRegistry / Resolved(name, entryIndex, content)",
+          "availability": "Consolidated local Liquid only; absent at adapter pin"
+        },
+        {
+          "symbol": "LiquidEngine.render(_:context:registry:) [and seven other registry families]",
+          "signature": "public func render(_ template: LiquidTemplate, context: LiquidObject = [:], registry: LiquidTemplateRegistry) async throws -> String",
+          "sourceURL": null,
+          "immutableSourceReference": "core-source.git.bundle@f1626c3617188d9ea2f368f249d9bfb70d254b8d:Sources/Liquid/LiquidEngine.swift",
+          "input": "Parsed LiquidTemplate, ordinary LiquidObject, LiquidTemplateRegistry",
+          "output": "String; no rich environment",
+          "availability": "Consolidated local Liquid only; not selected adapter dependency"
+        }
+      ],
+      "requestedContract": "Use one upstream exact registry throughout nested include/render and a corresponding exact root bundle in the adapter. Resolve exact base then .liquid suffix on genuine miss only. Carry stored spelling through inspection, cycle identity and provenance.",
+      "acceptanceCases": [
+        "LVIC-005",
+        "LVIC-006",
+        "LVIC-007",
+        "LVIC-008",
+        "LVIC-048"
+      ]
+    },
+    {
+      "id": "LVIR-05",
+      "status": "CORE_LOCAL_ONLY_ADAPTER_BLOCKED",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "Ordered exact core names coexist; legacy bundle rejects aliases and canonical runtime queries still alias.",
+      "owner": "Swift-Liquid + LiquidVapor",
+      "implementationStage": "EXACT",
+      "actualPublicAPI": [
+        {
+          "symbol": "LiquidTemplateRegistry.init(_:limits:); resolve(_:)",
+          "signature": "public init(_ entries: [Entry], limits: Limits = .default) throws; public func resolve(_ requestedName: String) throws -> Resolved?",
+          "sourceURL": null,
+          "immutableSourceReference": "core-source.git.bundle@f1626c3617188d9ea2f368f249d9bfb70d254b8d:Sources/Liquid/LiquidTemplateRegistry.swift",
+          "input": "Ordered Entry(Content.raw/parsed), Limits; bounded String request",
+          "output": "LiquidTemplateRegistry / Resolved(name, entryIndex, content)",
+          "availability": "Consolidated local Liquid only; absent at adapter pin"
+        },
+        {
+          "symbol": "LiquidVaporTemplates.init(_:syntaxMode:limits:maxTemplates:maxNameUTF8Bytes:)",
+          "signature": "public init(_ sources: [Source], syntaxMode: LiquidSyntaxMode = .lax, limits: LiquidLimits = .default, maxTemplates: Int = 512, maxNameUTF8Bytes: Int = 1024) throws",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporTemplates.swift",
+          "input": "Ordered Source declarations; stored as [String: LiquidTemplate]",
+          "output": "LiquidVaporTemplates; NOT an exact root/partial bundle"
+        }
+      ],
+      "requestedContract": "Construct registries directly from ordered entries with finite counts/name/source/query bytes. Reject exact duplicates before insertion; preserve canonically equivalent distinct spellings. Retain legacy dictionary semantics through additive APIs.",
+      "acceptanceCases": [
+        "LVIC-005",
+        "LVIC-006"
+      ]
+    },
+    {
+      "id": "LVIR-06",
+      "status": "BLOCKED_UPSTREAM",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "CORE-RICH-02; no separate extension profile.",
+      "owner": "Swift-Liquid",
+      "implementationStage": "CORE",
+      "actualPublicAPI": [],
+      "requestedContract": "Standard syntax rejects dot-dollar. Extended profile parses a distinct system segment. strict2 is not an extension switch. Ordinary bracket dollar keys and Unicode data members retain ordinary lookup.",
+      "acceptanceCases": [
+        "LVIC-009",
+        "LVIC-010"
+      ]
+    },
+    {
+      "id": "LVIR-07",
+      "status": "BLOCKED_UPSTREAM",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "CORE-RICH-01/03; five qualified system properties unavailable.",
+      "owner": "Swift-Liquid",
+      "implementationStage": "CORE",
+      "actualPublicAPI": [],
+      "requestedContract": "Supply value, descriptor, plain, htmlText and html through typed admitted immutable values and explicit availability/context. Vocabulary is closed/versioned; markdown remains a separate optional extension.",
+      "acceptanceCases": [
+        "LVIC-004",
+        "LVIC-011"
+      ]
+    },
+    {
+      "id": "LVIR-08",
+      "status": "BLOCKED_UPSTREAM",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "CORE-RICH-05; publish and execute the entire matrix before any rich claim.",
+      "owner": "Swift-Liquid",
+      "implementationStage": "CORE",
+      "actualPublicAPI": [],
+      "requestedContract": "Primary printing/truthiness/comparison/filter inputs retain ordinary semantics. Admitted selection/pass-through preserves existing wrappers; value-changing operations lose qualification. Publish and execute the complete operation matrix; value extraction cannot recreate trust.",
+      "acceptanceCases": [
+        "LVIC-012",
+        "LVIC-013",
+        "LVIC-014",
+        "LVIC-015",
+        "LVIC-016"
+      ]
+    },
+    {
+      "id": "LVIR-09",
+      "status": "BLOCKED_UPSTREAM",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "CORE-RICH-03/04; current typed errors do not represent unavailable system products.",
+      "owner": "Swift-Liquid + LiquidVapor",
+      "implementationStage": "CORE",
+      "actualPublicAPI": [],
+      "requestedContract": "Known unsupplied representation access throws with bounded notRequested/unavailable/optionalFailure diagnostics. Unknown system names are rejected. Neither rich failures nor operational errors become missing, null, empty output or ordinary fallback.",
+      "acceptanceCases": [
+        "LVIC-011",
+        "LVIC-017"
+      ]
+    },
+    {
+      "id": "LVIR-10",
+      "status": "BLOCKED_CONTENT_OWNER",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "Real Content projection/JSONNumber policy and exposure reports required; Vapor does no extra numeric conversion.",
+      "owner": "ContentCollectionsLiquid",
+      "implementationStage": "CONTENT",
+      "actualPublicAPI": [
+        {
+          "symbol": "LiquidVaporRenderer.renderLiquid(_:context:)",
+          "signature": "public func renderLiquid(_ name: String, context: LiquidObject) async throws -> View",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporRenderer.swift",
+          "input": "String, Liquid.LiquidObject",
+          "output": "Vapor.View"
+        }
+      ],
+      "requestedContract": "Project through actual public JSONNumber APIs under an explicit exact-native, uniform decimal-text or opt-in finite-rounded policy. LiquidVapor consumes the resulting type without a second conversion. Do not promise arbitrary-decimal Liquid arithmetic.",
+      "acceptanceCases": [
+        "LVIC-018"
+      ]
+    },
+    {
+      "id": "LVIR-11",
+      "status": "PARTIAL_ORDINARY_METERS_ONLY",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "CORE-RICH-06 plus host outer ledger needed; no shared RSS/time guarantee.",
+      "owner": "Joint",
+      "implementationStage": "CORE",
+      "actualPublicAPI": [
+        {
+          "symbol": "LiquidVaporRenderer.render(_:_:)",
+          "signature": "public func render<E: Encodable>(_ name: String, _ context: E) async throws -> View",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporRenderer.swift",
+          "input": "String, E: Encodable",
+          "output": "Vapor.View"
+        },
+        {
+          "symbol": "LiquidEngine.render(_:context:templates:)",
+          "signature": "public func render(_ template: LiquidTemplate, context: LiquidObject = [:], templates: [String: LiquidTemplate] = [:]) async throws -> String",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid/blob/fb81cf4ff01f1bf098ceb5fff65638b1271294e0/Sources/Liquid/LiquidEngine.swift",
+          "input": "LiquidTemplate, LiquidObject, [String: LiquidTemplate]",
+          "output": "String"
+        },
+        {
+          "symbol": "LiquidTemplateRegistry.init(_:limits:); resolve(_:)",
+          "signature": "public init(_ entries: [Entry], limits: Limits = .default) throws; public func resolve(_ requestedName: String) throws -> Resolved?",
+          "sourceURL": null,
+          "immutableSourceReference": "core-source.git.bundle@f1626c3617188d9ea2f368f249d9bfb70d254b8d:Sources/Liquid/LiquidTemplateRegistry.swift",
+          "input": "Ordered Entry(Content.raw/parsed), Limits; bounded String request",
+          "output": "LiquidTemplateRegistry / Resolved(name, entryIndex, content)",
+          "availability": "Consolidated local Liquid only; absent at adapter pin"
+        }
+      ],
+      "requestedContract": "Admit primary values, keys/text, descriptor/representation occurrences, aliases, system lookup work, template/name/source bytes and output with checked arithmetic and finite per-stage capacities. Engine invocation counters cover its own work; independent meters are not a unified RSS/time guarantee.",
+      "acceptanceCases": [
+        "LVIC-019",
+        "LVIC-020"
+      ]
+    },
+    {
+      "id": "LVIR-12",
+      "status": "IMPLEMENTED_TESTED_ORDINARY_ONLY",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "Rich operation, retained owners and transport disconnect remain unqualified.",
+      "owner": "Swift-Liquid + LiquidVapor",
+      "implementationStage": "ADAPTER/HOST",
+      "actualPublicAPI": [
+        {
+          "symbol": "LiquidVaporRenderer.renderLiquid(_:context:); render(_:_:)",
+          "signature": "Both async throws -> View; Task.checkCancellation before work and around private finalizeView(String)",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporRenderer.swift",
+          "input": "Ordinary context",
+          "output": "Owned Data-backed View, not an HTTP-completion or lease token"
+        }
+      ],
+      "requestedContract": "Check cancellation through owner loops/suspensions and before/after output conversion. Limits, cancellation and late render failure return no successful partial View or fallback. Distinguish Swift task cancellation from actual transport disconnect evidence.",
+      "acceptanceCases": [
+        "LVIC-008",
+        "LVIC-021",
+        "LVIC-022"
+      ]
+    },
+    {
+      "id": "LVIR-13",
+      "status": "DESIGN_ONLY",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "Future host must inspect each supplied entry as a root, not just reachable graph from one root; strict bundle refusal not implemented.",
+      "owner": "Host",
+      "implementationStage": "EXACT/HOST",
+      "actualPublicAPI": [
+        {
+          "symbol": "LiquidEngine.inspectDependencies(template:registry:syntaxMode:analysisLimits:); inspectDependencies(_:registry:syntaxMode:analysisLimits:)",
+          "signature": "public func inspectDependencies(template: String, registry: LiquidTemplateRegistry, syntaxMode: LiquidSyntaxMode = .lax, analysisLimits: LiquidDependencyLimits = .default) throws -> LiquidDependencyInspection\npublic func inspectDependencies(_ template: LiquidTemplate, registry: LiquidTemplateRegistry, syntaxMode: LiquidSyntaxMode = .lax, analysisLimits: LiquidDependencyLimits = .default) throws -> LiquidDependencyInspection",
+          "sourceURL": null,
+          "immutableSourceReference": "core-source.git.bundle@f1626c3617188d9ea2f368f249d9bfb70d254b8d:Sources/Liquid/LiquidDependencyInspection.swift",
+          "input": "Raw/parsed root plus LiquidTemplateRegistry and analysis capacities",
+          "output": "LiquidDependencyInspection",
+          "availability": "Consolidated local Liquid only; not selected adapter dependency"
+        }
+      ],
+      "requestedContract": "Use actual public inspection for root and all partials, including unused sources. Initial Content host rejects dynamic/missing/cyclic partials and installs no custom filters. Inspection is neither a field allowlist nor HTML placement proof.",
+      "acceptanceCases": [
+        "LVIC-023",
+        "LVIC-024"
+      ]
+    },
+    {
+      "id": "LVIR-14",
+      "status": "DESIGN_ONLY",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "Actual attestation producer/admission over exact source/settings/policies is not implemented.",
+      "owner": "Host",
+      "implementationStage": "HOST",
+      "actualPublicAPI": [],
+      "requestedContract": "Review exact immutable root/partial source bytes and resolved inventory, syntax/extension profile, Liquid and adapter revisions, exposure/numeric/visibility/placement/publication policies, fixed clock and access partition. Changed dependencies invalidate the attestation and any later cache key.",
+      "acceptanceCases": [
+        "LVIC-025"
+      ]
+    },
+    {
+      "id": "LVIR-15",
+      "status": "BLOCKED_UPSTREAM",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "Ordinary byte-output witness is not qualified-slot provenance; CORE-RICH-01/03/04 required.",
+      "owner": "Swift-Liquid + LiquidVapor + Host",
+      "implementationStage": "CORE/ADAPTER",
+      "actualPublicAPI": [],
+      "requestedContract": "Already qualified htmlText and DIV-flow fragments retain exact UTF-8 payload at reviewed compatible sites, without extra escape, escape_once or decode. Ordinary strings have no qualification even if bytes match.",
+      "acceptanceCases": [
+        "LVIC-026",
+        "LVIC-027"
+      ]
+    },
+    {
+      "id": "LVIR-16",
+      "status": "DESIGN_ONLY",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "Host-reviewed immutable placement attestation absent; no generic checker promised.",
+      "owner": "Host",
+      "implementationStage": "HOST",
+      "actualPublicAPI": [],
+      "requestedContract": "Host admits trusted reviewed placement attestations. Qualified htmlText supports text nodes and html fragments DIV-flow content only. Reject unsupported attribute/JS/CSS/raw-text/foreign/table placements during trusted bundle admission. Do not claim a universal automatic context checker.",
+      "acceptanceCases": [
+        "LVIC-024",
+        "LVIC-027",
+        "LVIC-028"
+      ]
+    },
+    {
+      "id": "LVIR-17",
+      "status": "PARTIAL_ORDINARY_CONFIGURATION",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "Fixed referenceTime/strictFilters usable now; rich throwing route/admitted profile absent.",
+      "owner": "Host",
+      "implementationStage": "HOST",
+      "actualPublicAPI": [
+        {
+          "symbol": "LiquidEngine.render(_:context:templates:)",
+          "signature": "public func render(_ template: LiquidTemplate, context: LiquidObject = [:], templates: [String: LiquidTemplate] = [:]) async throws -> String",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid/blob/fb81cf4ff01f1bf098ceb5fff65638b1271294e0/Sources/Liquid/LiquidEngine.swift",
+          "input": "LiquidTemplate, LiquidObject, [String: LiquidTemplate]",
+          "output": "String"
+        },
+        {
+          "symbol": "LiquidVaporRenderer.renderLiquid(_:context:)",
+          "signature": "public func renderLiquid(_ name: String, context: LiquidObject) async throws -> View",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporRenderer.swift",
+          "input": "String, Liquid.LiquidObject",
+          "output": "Vapor.View"
+        }
+      ],
+      "requestedContract": "Select strictFilters true, an explicit fixed referenceTime and one recorded syntax/extension profile. Use the throwing rich route and buffer complete output before success headers. Ambient clock/request data cannot enter silently.",
+      "acceptanceCases": [
+        "LVIC-022",
+        "LVIC-029"
+      ]
+    },
+    {
+      "id": "LVIR-18",
+      "status": "BLOCKED_CONTENT_OWNER",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "No actual accepted generation/exposure/publication owners supplied.",
+      "owner": "Content + Host",
+      "implementationStage": "CONTENT",
+      "actualPublicAPI": [],
+      "requestedContract": "Authorize, capture one generation, prepare complete exposure/publication dependencies and project before render. No reader, scope, source grant, continuation loader, Compiler or I/O callback reaches Liquid. Active replacement does not change the captured request.",
+      "acceptanceCases": [
+        "LVIC-030",
+        "LVIC-031"
+      ]
+    },
+    {
+      "id": "LVIR-19",
+      "status": "BLOCKED_CONTENT_OWNER",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "Data-backed View owns copied output only; actual generation/publication response-owner retention not implemented.",
+      "owner": "Content + Host",
+      "implementationStage": "CONTENT/HOST",
+      "actualPublicAPI": [
+        {
+          "symbol": "LiquidVaporRenderer.renderLiquid(_:context:); render(_:_:)",
+          "signature": "Both async throws -> View; Task.checkCancellation before work and around private finalizeView(String)",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporRenderer.swift",
+          "input": "Ordinary context",
+          "output": "Owned Data-backed View, not an HTTP-completion or lease token"
+        }
+      ],
+      "requestedContract": "Prepared projection retains its source owners after parent scope close. Host retains required owners until response completion/cancellation; output ownership must cover String/Data copies. Rendering library is not required to understand Content pin IDs or invent a lease protocol.",
+      "acceptanceCases": [
+        "LVIC-020",
+        "LVIC-031",
+        "LVIC-032"
+      ]
+    },
+    {
+      "id": "LVIR-20",
+      "status": "IMPLEMENTED_TESTED_ORDINARY_ONLY",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "Shared ordinary renderer is Sendable with invocation-local state; rich backing and finite host admission remain blocked.",
+      "owner": "LiquidVapor + Host",
+      "implementationStage": "ADAPTER/HOST",
+      "actualPublicAPI": [
+        {
+          "symbol": "LiquidVaporRenderer.render(_:_:)",
+          "signature": "public func render<E: Encodable>(_ name: String, _ context: E) async throws -> View",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporRenderer.swift",
+          "input": "String, E: Encodable",
+          "output": "Vapor.View"
+        },
+        {
+          "symbol": "LiquidVaporRenderer.renderLiquid(_:context:)",
+          "signature": "public func renderLiquid(_ name: String, context: LiquidObject) async throws -> View",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporRenderer.swift",
+          "input": "String, Liquid.LiquidObject",
+          "output": "Vapor.View"
+        }
+      ],
+      "requestedContract": "Share only checked Sendable immutable engine/bundle/environment backing. Mutable budgets/builders remain invocation-owned; concurrency is explicitly finite. for(Request) does not expose or retain an ambient Request in templates.",
+      "acceptanceCases": [
+        "LVIC-033"
+      ]
+    },
+    {
+      "id": "LVIR-21",
+      "status": "DEVELOPMENT_EXAMPLE_ONLY",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "R4 complete fresh-app policy is reference evidence, not automatic/global production sanitization. NoOp drops benign logs; other sinks need host review.",
+      "owner": "Host",
+      "implementationStage": "HOST",
+      "actualPublicAPI": [
+        {
+          "symbol": "HostErrorPolicy.pipeline(reviewed:metadata:export:) [development-only]",
+          "signature": "public static func pipeline(reviewed: [any Middleware], metadata: @escaping @Sendable (Request, Int) -> ApprovedFailureMetadata, export: @escaping @Sendable (PublicErrorEvent) -> Void) -> Middlewares",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Development/R2-HostPolicy/Sources/R2HostPolicy/HostErrorPolicy.swift",
+          "input": "Complete explicit reviewed host stack, typed metadata and isolated exporter",
+          "output": "Middlewares; no automatic installation or preservation"
+        }
+      ],
+      "requestedContract": "Preserve native typed errors at the library boundary. Host chooses a complete reviewed middleware/logging policy, bounded public envelopes and isolated typed diagnostics. Do not copy raw Error descriptions, source text, headers or credentials into responses/logs.",
+      "acceptanceCases": [
+        "LVIC-034",
+        "LVIC-035"
+      ]
+    },
+    {
+      "id": "LVIR-22",
+      "status": "BLOCKED_CONTENT_OWNER",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "Compiler/Storage must issue and verify actual sealed publication map.",
+      "owner": "Content Compiler/Storage + Host",
+      "implementationStage": "CONTENT/HOST",
+      "actualPublicAPI": [],
+      "requestedContract": "Content plans the map after resource admission and before dependent representation qualification/seal, then Storage verifies it. Vapor host consumes exact entries; it does not invent publication identity, remap sealed URLs or qualify media.",
+      "acceptanceCases": [
+        "LVIC-036",
+        "LVIC-042"
+      ]
+    },
+    {
+      "id": "LVIR-23",
+      "status": "DESIGN_ONLY",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "Actual authorized descriptor/byte providers and buffered resource route not implemented.",
+      "owner": "Host",
+      "implementationStage": "HOST",
+      "actualPublicAPI": [],
+      "requestedContract": "Authorize partition first; select exact generation/resource/revision/descriptor; fully prepare and verify bounded bytes before success headers. HEAD performs the same preparation and emits no body. Corrupt required bytes fail before success.",
+      "acceptanceCases": [
+        "LVIC-037",
+        "LVIC-038",
+        "LVIC-039",
+        "LVIC-042"
+      ]
+    },
+    {
+      "id": "LVIR-24",
+      "status": "BLOCKED_CONTENT_OWNER",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "Need real publication lifetime/retirement owners; no digest-as-capability or current-generation fallback.",
+      "owner": "Content + Host",
+      "implementationStage": "CONTENT/HOST",
+      "actualPublicAPI": [],
+      "requestedContract": "Protect the published generation before HTML delivery for the declared publication/cache lifetime. Digest URLs are not authorization or pins. In-flight owners release exactly once on success/cancel; retired explicit generations never substitute the active one.",
+      "acceptanceCases": [
+        "LVIC-032",
+        "LVIC-037",
+        "LVIC-040"
+      ]
+    },
+    {
+      "id": "LVIR-25",
+      "status": "DESIGN_ONLY",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "Resource profile documented, actual GET/HEAD/ETag/Range policy not executed.",
+      "owner": "Host",
+      "implementationStage": "HOST",
+      "actualPublicAPI": [],
+      "requestedContract": "Use fixed admitted media/length/disposition/nosniff and S12 ETag profile, identity bytes and private no-store by default. Initial range/304/compression/streaming remain unsupported; permitted Range behavior is full verified 200, never improvised 206.",
+      "acceptanceCases": [
+        "LVIC-038",
+        "LVIC-041",
+        "LVIC-042"
+      ]
+    },
+    {
+      "id": "LVIR-26",
+      "status": "IMPLEMENTED_TESTED_ORDINARY_CORE_EXACT_LOCAL",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "Adapter exact/rich route still blocked by explicit migration and rich prerequisites.",
+      "owner": "Swift-Liquid + LiquidVapor",
+      "implementationStage": "API/EXACT",
+      "actualPublicAPI": [
+        {
+          "symbol": "LiquidVaporRenderer.render(_:_:)",
+          "signature": "public func render<E: Encodable>(_ name: String, _ context: E) async throws -> View",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporRenderer.swift",
+          "input": "String, E: Encodable",
+          "output": "Vapor.View"
+        },
+        {
+          "symbol": "LiquidVaporRenderer.renderLiquid(_:context:)",
+          "signature": "public func renderLiquid(_ name: String, context: LiquidObject) async throws -> View",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporRenderer.swift",
+          "input": "String, Liquid.LiquidObject",
+          "output": "Vapor.View"
+        },
+        {
+          "symbol": "LiquidEngine.render(_:context:templates:)",
+          "signature": "public func render(_ template: LiquidTemplate, context: LiquidObject = [:], templates: [String: LiquidTemplate] = [:]) async throws -> String",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid/blob/fb81cf4ff01f1bf098ceb5fff65638b1271294e0/Sources/Liquid/LiquidEngine.swift",
+          "input": "LiquidTemplate, LiquidObject, [String: LiquidTemplate]",
+          "output": "String"
+        },
+        {
+          "symbol": "LiquidEngine.render(_:context:registry:) [and seven other registry families]",
+          "signature": "public func render(_ template: LiquidTemplate, context: LiquidObject = [:], registry: LiquidTemplateRegistry) async throws -> String",
+          "sourceURL": null,
+          "immutableSourceReference": "core-source.git.bundle@f1626c3617188d9ea2f368f249d9bfb70d254b8d:Sources/Liquid/LiquidEngine.swift",
+          "input": "Parsed LiquidTemplate, ordinary LiquidObject, LiquidTemplateRegistry",
+          "output": "String; no rich environment",
+          "availability": "Consolidated local Liquid only; not selected adapter dependency"
+        }
+      ],
+      "requestedContract": "Retain legacy render/renderLiquid and existing dictionary APIs/defaults. Exact registry affects all eight raw/parsed output/diagnostics/metrics core families, including immediate/general evaluator behavior. Rich production hosting uses only throwing success semantics.",
+      "acceptanceCases": [
+        "LVIC-043"
+      ]
+    },
+    {
+      "id": "LVIR-27",
+      "status": "BLOCKED_CONTENT_OWNER",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "No PreparedContentExposure/projector declarations supplied or emulated. Separate Content distribution only.",
+      "owner": "ContentCollectionsLiquid",
+      "implementationStage": "CONTENT",
+      "actualPublicAPI": [],
+      "requestedContract": "Adapter accepts only PreparedContentExposure, converts finite in-memory data and retains its owners/report. It depends on Content Core, Liquid and public JSON as directly needed; it has no Storage/Compiler/Vapor dependency or hidden data loader.",
+      "acceptanceCases": [
+        "LVIC-001",
+        "LVIC-045"
+      ]
+    },
+    {
+      "id": "LVIR-28",
+      "status": "PARTIAL_PUBLIC_ORDINARY_WITNESS",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "Real ordinary independent consumer exists; rich and actual Content consumer blocked.",
+      "owner": "Joint",
+      "implementationStage": "ADAPTER/CONTENT",
+      "actualPublicAPI": [
+        {
+          "symbol": "LiquidVaporRenderer.render(_:_:)",
+          "signature": "public func render<E: Encodable>(_ name: String, _ context: E) async throws -> View",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporRenderer.swift",
+          "input": "String, E: Encodable",
+          "output": "Vapor.View"
+        },
+        {
+          "symbol": "LiquidVaporRenderer.renderLiquid(_:context:)",
+          "signature": "public func renderLiquid(_ name: String, context: LiquidObject) async throws -> View",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporRenderer.swift",
+          "input": "String, Liquid.LiquidObject",
+          "output": "Vapor.View"
+        }
+      ],
+      "requestedContract": "First prove actual public Liquid and LiquidVapor APIs with a separate package. Later run an actual Content-owned prepared generation/exposure through the host. Synthetic environments/resource bytes can prove host mechanics but cannot qualify Content issuing or durability.",
+      "acceptanceCases": [
+        "LVIC-044",
+        "LVIC-045"
+      ]
+    },
+    {
+      "id": "LVIR-29",
+      "status": "EVIDENCE_RETURNED",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "Fresh observations remain distinct from old R4/U4 and known blocked TSan/minimum runtime/CI/release gates.",
+      "owner": "Joint",
+      "implementationStage": "API",
+      "actualPublicAPI": [
+        {
+          "symbol": "LiquidVaporTemplates.init(_:syntaxMode:limits:maxTemplates:maxNameUTF8Bytes:)",
+          "signature": "public init(_ sources: [Source], syntaxMode: LiquidSyntaxMode = .lax, limits: LiquidLimits = .default, maxTemplates: Int = 512, maxNameUTF8Bytes: Int = 1024) throws",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporTemplates.swift",
+          "input": "Ordered Source declarations; stored as [String: LiquidTemplate]",
+          "output": "LiquidVaporTemplates; NOT an exact root/partial bundle"
+        },
+        {
+          "symbol": "LiquidVaporRenderer.renderLiquid(_:context:)",
+          "signature": "public func renderLiquid(_ name: String, context: LiquidObject) async throws -> View",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporRenderer.swift",
+          "input": "String, Liquid.LiquidObject",
+          "output": "Vapor.View"
+        }
+      ],
+      "requestedContract": "Record final source/tree, resolver/toolchain/SDK/architecture/configuration, commands/results, source/API/fixture identities and failed attempts. R4 historic counts, blocked CI/TSan/minimum runtime and owner release holds do not transfer as new passes.",
+      "acceptanceCases": [
+        "LVIC-002",
+        "LVIC-046"
+      ]
+    },
+    {
+      "id": "LVIR-30",
+      "status": "OWNER_RESPONSE_COMPLETE",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "This response/ADR is concrete; absent symbols are explicit blockers, proposed API names are not declarations.",
+      "owner": "LiquidVapor",
+      "implementationStage": "API",
+      "actualPublicAPI": [
+        {
+          "symbol": "LiquidVaporRenderer.render(_:_:)",
+          "signature": "public func render<E: Encodable>(_ name: String, _ context: E) async throws -> View",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporRenderer.swift",
+          "input": "String, E: Encodable",
+          "output": "Vapor.View"
+        },
+        {
+          "symbol": "LiquidVaporRenderer.renderLiquid(_:context:)",
+          "signature": "public func renderLiquid(_ name: String, context: LiquidObject) async throws -> View",
+          "sourceURL": "https://github.com/ThorFuchs/Swift-Liquid-Vapor/blob/2bdfb66df1884d36050aedf62b06209983d43436/Sources/LiquidVapor/LiquidVaporRenderer.swift",
+          "input": "String, Liquid.LiquidObject",
+          "output": "Vapor.View"
+        },
+        {
+          "symbol": "LiquidTemplateRegistry.init(_:limits:); resolve(_:)",
+          "signature": "public init(_ entries: [Entry], limits: Limits = .default) throws; public func resolve(_ requestedName: String) throws -> Resolved?",
+          "sourceURL": null,
+          "immutableSourceReference": "core-source.git.bundle@f1626c3617188d9ea2f368f249d9bfb70d254b8d:Sources/Liquid/LiquidTemplateRegistry.swift",
+          "input": "Ordered Entry(Content.raw/parsed), Limits; bounded String request",
+          "output": "LiquidTemplateRegistry / Resolved(name, entryIndex, content)",
+          "availability": "Consolidated local Liquid only; absent at adapter pin"
+        },
+        {
+          "symbol": "LiquidEngine.inspectDependencies(template:registry:syntaxMode:analysisLimits:); inspectDependencies(_:registry:syntaxMode:analysisLimits:)",
+          "signature": "public func inspectDependencies(template: String, registry: LiquidTemplateRegistry, syntaxMode: LiquidSyntaxMode = .lax, analysisLimits: LiquidDependencyLimits = .default) throws -> LiquidDependencyInspection\npublic func inspectDependencies(_ template: LiquidTemplate, registry: LiquidTemplateRegistry, syntaxMode: LiquidSyntaxMode = .lax, analysisLimits: LiquidDependencyLimits = .default) throws -> LiquidDependencyInspection",
+          "sourceURL": null,
+          "immutableSourceReference": "core-source.git.bundle@f1626c3617188d9ea2f368f249d9bfb70d254b8d:Sources/Liquid/LiquidDependencyInspection.swift",
+          "input": "Raw/parsed root plus LiquidTemplateRegistry and analysis capacities",
+          "output": "LiquidDependencyInspection",
+          "availability": "Consolidated local Liquid only; not selected adapter dependency"
+        }
+      ],
+      "requestedContract": "For every required operation give the actual public symbol/signature, owner, input/output types, errors, limits, source URL and status, or a precise upstream gap. Return source-compatible migration examples and reached checks; do not present proposed names as existing APIs.",
+      "acceptanceCases": [
+        "LVIC-003",
+        "LVIC-044",
+        "LVIC-047"
+      ]
+    },
+    {
+      "id": "LVIR-31",
+      "status": "DESIGN_ONLY",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "Initial Content profile must validate root and every literal request against ASCII allowlist, cycles/missing/dynamic and placement. Generic exact registry is not authority.",
+      "owner": "Host",
+      "implementationStage": "HOST",
+      "actualPublicAPI": [],
+      "requestedContract": "Initial qualified HTML accepts only immutable host-reviewed template bundles. Request/source/descriptor/Markdown data cannot become template source or arbitrary template selection. Generic exact APIs may be broader; Content host policy stays restrictive.",
+      "acceptanceCases": [
+        "LVIC-028",
+        "LVIC-048"
+      ]
+    },
+    {
+      "id": "LVIR-32",
+      "status": "FULL_RICH_GATE_BLOCKED",
+      "actualEvidence": [
+        "PUBLIC_API_INVENTORY.json",
+        "SOURCE_RECONCILIATION.md",
+        "ACCEPTANCE_RESPONSE.json"
+      ],
+      "remainingBlocker": "No ordinary downgrade; full CORE+EXACT+ADAPTER+HOST+CONTENT acceptance still required.",
+      "owner": "Joint",
+      "implementationStage": "CONTENT",
+      "actualPublicAPI": [],
+      "requestedContract": "Ordinary rendering and exact-registry migration are useful separately scoped results. Neither completes closed-system rich hosting. No automatic downgrade, required feature exclusion, pin update, upstream edit or publication is implied by this interface request.",
+      "acceptanceCases": [
+        "LVIC-002",
+        "LVIC-017",
+        "LVIC-047"
+      ]
+    }
+  ],
+  "qualificationStages": {
+    "API": "RESPONSE_COMPLETE",
+    "CORE": "EXACT_LOCAL_QUALIFICATION_SEPARATE; RICH_BLOCKED_UPSTREAM",
+    "EXACT": "ADAPTER_BLOCKED_PIN_AND_ROOT_BUNDLE",
+    "ADAPTER": "ORDINARY_NATIVE_SCOPE_ONLY; RICH_BLOCKED",
+    "HOST": "ORDINARY_TCP_SCOPE_ONLY; RICH_RESOURCES_NOT_EXECUTED",
+    "CONTENT": "BLOCKED_PENDING_REAL_CONTENT_OWNERS"
+  },
+  "publication": "NOT_REQUESTED",
+  "sourceBinding": "actualCheckoutRevision is the inspected unchanged runtime baseline; final response/merge commit and hashes are in return SOURCE_AND_LOCK.json.",
+  "localConsolidatedLiquidRevision": "f1626c3617188d9ea2f368f249d9bfb70d254b8d",
+  "localConsolidationAuthority": "Subsequent direct user request to consolidate both repositories locally; no push, publication or adapter dependency re-pin.",
+  "actualAdapterRuntimeChanges": false,
+  "versionDecision": "ADDITIVE_PROPOSAL_NOT_RELEASED: existing LiquidVapor product; preserve old templates property/methods. Future 0.2.0 proposal only after core rich API and explicit pin approval.",
+  "historicalU4": {
+    "commit": "488a67e1cd6cd96ceaf72ca712a8817ffec6b39d",
+    "returnSHA256": "595c3a3bba55d27bb8913d59c3037f008a3dae3c12dd9c0adf25208e94171738",
+    "recoveredAndManifestVerified": true,
+    "independentConformance": "FAIL; 2756 strict matches /1858 mismatches /10 operational /488 excluded (historical, not rerun by this response)"
+  }
+}
