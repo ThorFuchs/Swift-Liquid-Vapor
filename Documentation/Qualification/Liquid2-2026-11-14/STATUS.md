@@ -55,3 +55,11 @@ pinned reader and prepared exposure remain unfinished. No Content end-to-end
 acceptance, full Vapor TSan, minimum macOS runtime, remote adapter CI, or
 publication decision is implied by the upstream release. Default Vapor error
 handling still requires a reviewed host policy.
+
+The separate GitHub-hosted qualification workflow is designed to run on pull
+requests and main using ephemeral Apple Silicon runners. It checks the full
+root graph and runs Debug, Release, Address Sanitizer and Thread Sanitizer
+as independent profiles. It does not use or change the protected-main-only
+R2 persistent-runner workflow, its opt-in, or its reviewed toolchain policy.
+An actual hosted result requires the corresponding run and source receipts;
+the workflow's presence alone is not qualification or release acceptance.

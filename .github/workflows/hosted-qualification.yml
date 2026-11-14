@@ -1,0 +1,80 @@
+name: GitHub-hosted Vapor qualification
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hosted-vapor-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  hosted-tests:
+    name: Hosted ${{ matrix.profile }}
+    runs-on: xcode-27
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [debug, release, address, thread]
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      QUALIFICATION_DIR: ${{ runner.temp }}/liquid-vapor-qualification
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Record source and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$QUALIFICATION_DIR"
+          git rev-parse HEAD | tee "$QUALIFICATION_DIR/source-commit.txt"
+          git rev-parse HEAD^{tree} | tee "$QUALIFICATION_DIR/source-tree.txt"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          uname -m | tee "$QUALIFICATION_DIR/architecture.txt"
+          test "$(uname -m)" = arm64
+          xcodebuild -version | tee "$QUALIFICATION_DIR/xcode.txt"
+          swift --version | tee "$QUALIFICATION_DIR/swift.txt"
+          grep -E 'Apple Swift version 6\.4([ .]|$)' "$QUALIFICATION_DIR/swift.txt"
+          python3 Scripts/verify_bootstrap.py | tee "$QUALIFICATION_DIR/bootstrap.txt"
+          cp Package.resolved "$QUALIFICATION_DIR/expected.Package.resolved"
+      - name: Resolve the cold graph and compare every pin
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm Package.resolved
+          swift package resolve 2>&1 | tee "$QUALIFICATION_DIR/resolve.log"
+          cp Package.resolved "$QUALIFICATION_DIR/generated.Package.resolved"
+          cmp "$QUALIFICATION_DIR/expected.Package.resolved" Package.resolved
+      - name: Run the full test profile
+        shell: bash
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          set -euo pipefail
+          case "$PROFILE" in
+            debug) options=(-c debug) ;;
+            release) options=(-c release) ;;
+            address) options=(--sanitize address) ;;
+            thread) options=(--sanitize thread) ;;
+            *) exit 2 ;;
+          esac
+          swift test "${options[@]}" --disable-automatic-resolution --jobs 2 \
+            -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors \
+            2>&1 | tee "$QUALIFICATION_DIR/tests.log"
+          grep -E 'Test run with [1-9][0-9]* tests? .*passed' "$QUALIFICATION_DIR/tests.log"
+          cmp "$QUALIFICATION_DIR/expected.Package.resolved" Package.resolved
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: hosted-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 14
+          if-no-files-found: error
+          path: ${{ runner.temp }}/liquid-vapor-qualification
