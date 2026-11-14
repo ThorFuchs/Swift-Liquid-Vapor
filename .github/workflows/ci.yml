@@ -26,8 +26,6 @@ jobs:
       # Required operator-provisioned runner variables; no default swift fallback.
       R1_XCODE_DEVELOPER_DIR: ${{ vars.R1_XCODE_DEVELOPER_DIR }}
       R1_SWIFT_TOOLCHAIN: ${{ vars.R1_SWIFT_TOOLCHAIN }}
-      PYTHONPYCACHEPREFIX: ${{ runner.temp }}/r2-${{ github.run_id }}-${{ github.run_attempt }}/python
-      R2_JOB_TEMP: ${{ runner.temp }}/r2-${{ github.run_id }}-${{ github.run_attempt }}
     defaults:
       run:
         shell: bash --noprofile --norc -euo pipefail {0}
@@ -39,6 +37,10 @@ jobs:
           path: source-${{ github.run_id }}-${{ github.run_attempt }}
           persist-credentials: false
           clean: true
+      - name: Configure job-local paths
+        run: |
+          echo "PYTHONPYCACHEPREFIX=$RUNNER_TEMP/r2-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/python" >> "$GITHUB_ENV"
+          echo "R2_JOB_TEMP=$RUNNER_TEMP/r2-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
       - name: Verify source integrity
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"

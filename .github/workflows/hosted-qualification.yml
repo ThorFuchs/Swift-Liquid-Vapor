@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [debug, release, address, thread]
+        profile: [cold, debug, release, address, thread]
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
@@ -45,6 +45,7 @@ jobs:
           python3 Scripts/verify_bootstrap.py | tee "$QUALIFICATION_DIR/bootstrap.txt"
           cp Package.resolved "$QUALIFICATION_DIR/expected.Package.resolved"
       - name: Resolve the cold graph and compare every pin
+        if: matrix.profile == 'cold'
         shell: bash
         run: |
           set -euo pipefail
@@ -53,7 +54,16 @@ jobs:
           swift package resolve 2>&1 | tee "$QUALIFICATION_DIR/resolve.log"
           cp Package.resolved "$QUALIFICATION_DIR/generated.Package.resolved"
           cmp "$QUALIFICATION_DIR/expected.Package.resolved" Package.resolved
+      - name: Resolve the reviewed lock
+        if: matrix.profile != 'cold'
+        shell: bash
+        run: |
+          set -euo pipefail
+          QUALIFICATION_DIR="$RUNNER_TEMP/liquid-vapor-qualification"
+          swift package resolve --force-resolved-versions 2>&1 | tee "$QUALIFICATION_DIR/resolve-locked.log"
+          cmp "$QUALIFICATION_DIR/expected.Package.resolved" Package.resolved
       - name: Run the full test profile
+        if: matrix.profile != 'cold'
         shell: bash
         env:
           PROFILE: ${{ matrix.profile }}

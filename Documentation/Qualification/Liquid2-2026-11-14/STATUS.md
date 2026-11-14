@@ -59,7 +59,9 @@ handling still requires a reviewed host policy.
 The separate GitHub-hosted qualification workflow is designed to run on pull
 requests and main using ephemeral Apple Silicon runners. It checks the full
 root graph and runs Debug, Release, Address Sanitizer and Thread Sanitizer
-as independent profiles. It does not use or change the protected-main-only
-R2 persistent-runner workflow, its opt-in, or its reviewed toolchain policy.
+as independent forced-lock profiles. A separate cold-resolution profile
+compares the generated lock to the reviewed lock and fails on drift. The
+protected-main-only R2 persistent-runner workflow keeps its opt-in and reviewed
+toolchain policy; its runner-local paths are set only after runner assignment.
 An actual hosted result requires the corresponding run and source receipts;
 the workflow's presence alone is not qualification or release acceptance.
