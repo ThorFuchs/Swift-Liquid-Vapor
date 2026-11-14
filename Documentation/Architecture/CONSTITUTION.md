@@ -13,7 +13,7 @@ hardening tracked separately. No public release conformance claim.
 
 **LV-005 Request isolation.** Shared renderer, compiled templates and engine are `Sendable`. Per-call Encodable boxing and runtime scopes never cross invocation boundaries; Vapor `Request`, cookies, auth, sessions and headers are not implicitly exposed.
 
-**LV-005a Render scope.** With the owner-selected `902ecad` candidate, isolated
+**LV-005a Render scope.** With Swift-Liquid 2.0.0, isolated
 `render` partials retain original host inputs while hiding caller-local
 assignments; explicit bindings are available. This deliberately differs from
 the former 1.3.1 baseline and does not authorize arbitrary template access or
@@ -31,7 +31,7 @@ make template scope a security boundary.
 
 **LV-011 Async work.** No blocking loop on Vapor's request executor, no synchronous remote/network template IO. Async operations propagate cancellation before response delivery. Future host adapters must be explicitly `Sendable` and bounded.
 
-**LV-012 Released baseline and stability.** The original qualification used Liquid 1.3.1 and Vapor 5.0.0-beta.4. The 30 October local integration explicitly selects Liquid commit `902ecadadf9bca20adc5b496ddec47f058e016a3`; it is a local unreleased candidate requiring new qualification, not Liquid 1.3.1. Vapor remains pinned to 5.0.0-beta.4. No forward compatibility promise or release approval follows.
+**LV-012 Released baseline and stability.** The original qualification used Liquid 1.3.1 and Vapor 5.0.0-beta.4; the 30 October local integration used unreleased Liquid `902ecad`. The current integration selects released Liquid 2.0.0, commit `390016a96a64a558bdc7844a0a456bf601156307`, and Vapor 5.0.0-beta.4. Each selected graph requires its own qualification; no forward compatibility promise or adapter release approval follows.
 
 **LV-013 Ownership, tests, documentation.** Source belongs to new sibling repo. Required native Swift6.4 build, Vapor route integration, tests, accuracy of version claims and issue logs. Research/shim tests are insufficient for public release.
 

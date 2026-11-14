@@ -1,12 +1,10 @@
 # Swift-Liquid-Vapor
 
-> **Local rich integration in progress — PUBLIC RELEASE HOLD.** This branch
-> selects unreleased Swift-Liquid commit `902ecad` for an additive exact-name
-> and rich rendering route. After the API compatibility fix, source-matched
-> local Debug, Release and ASan suites each passed 69 tests. The candidate is
-> not publicly reachable and real Content-issued exposure integration remains
-> open. See the [current
-> qualification record](Documentation/Qualification/Rich-Local-2026-10-30/STATUS.md).
+> **Swift-Liquid 2.0 integration — PUBLIC RELEASE HOLD.** This branch selects
+> the published Swift-Liquid 2.0.0 release for the additive exact-name and rich
+> rendering route. The local adapter graph passed 74 tests each in Debug,
+> Release and ASan; real Content-issued exposure integration remains open.
+> See the [current qualification record](Documentation/Qualification/Liquid2-2026-11-14/STATUS.md).
 
 > **R3 host composition · 2026-10-16 — PUBLIC RELEASE HOLD.** The development-only
 > [R3 dossier](Documentation/Qualification/R3/STATUS.md) supersedes R2's generic host
@@ -77,12 +75,19 @@ templates and trusted selection values; do not authorize arbitrary template
 selection through this lookup API. The public policy choice remains deferred in
 [ADR-004](Documentation/Decisions/ADR-004-PARTIAL-NAME-RELEASE-POLICY.md).
 
-**Render-scope migration:** the selected Liquid candidate makes original host
+**Render-scope migration:** Swift-Liquid 2.0 makes original host
 inputs visible inside `{% render %}` partials. Caller-local assignments remain
 isolated, and explicit partial bindings remain available. The earlier Liquid
 1.3.1 baseline hid those host inputs. Treat every reachable template as able to
 read the host values supplied for that render; do not use partial scope as an
 authorization boundary. The adapter does not automatically add request data.
+Liquid 2.0 also rejects an `include` executed inside a `render` subtree.
+
+Liquid 2.0 evaluates dynamic include names first in this adapter's ordinary
+parsed-template dictionary. Its source-dictionary APIs also parse selected
+partials lazily; this adapter's ordinary bundle remains eagerly parsed. The
+explicit exact registry retains literal-first include lookup. Neither adapter
+route implicitly installs the source-dictionary resolver or performs template I/O.
 
 ## Developer usage — Vapor 5
 
@@ -127,13 +132,13 @@ Vapor 5's `Application` is initialized with the services; the example omits appl
 
 The local integration branch selects these revisions in `Package.swift`:
 
-- Swift-Liquid unreleased local candidate `902ecadadf9bca20adc5b496ddec47f058e016a3`.
+- Swift-Liquid **2.0.0**, commit `390016a96a64a558bdc7844a0a456bf601156307`.
 - Vapor **5.0.0-beta.4**, commit `88754c79b3bb298e2ff2765b092691aae8c757b1`.
 - Tools **Swift 6.4**; Vapor 5 declares a **macOS 26.2** minimum; Linux requires a separately qualified toolchain.
 
 `Documentation/References/UPSTREAM_LOCK.json` describes the historical Liquid
-1.3.1 baseline; it is retained as historical evidence. This local candidate
-requires a task-local mirror until its revision is available to external builds.
+1.3.1 baseline; it is retained as historical evidence. The preceding local
+candidate `902ecad` and its qualification remain historical as well.
 
 The historical native tool selection and bounded reproduction commands are documented
 in `Documentation/Qualification/O0_5/TOOLCHAIN_SELECTION.md` and the return's
@@ -147,15 +152,14 @@ python3 Scripts/verify_bootstrap.py
 ```
 
 Historical Swift 6.2.1 shim evidence and the earlier partial native return remain
-separate from the successful O0.5 native logs. Current candidate sanitizer
-outcomes are recorded in the local qualification record; the R1 dossier describes
-its earlier graph. Other runtime platforms and a unified allocation ledger remain
-unqualified.
+separate from the successful O0.5 native logs. The current graph's sanitizer
+outcomes are recorded in the Liquid 2.0 integration status; the R1 dossier
+describes its earlier graph. Other runtime platforms and a unified allocation
+ledger remain unqualified.
 
 ## Status / roadmap
 
-The table records the earlier baseline, not qualification of the new candidate.
-See the [local integration status](Documentation/Qualification/Rich-Local-2026-10-30/STATUS.md)
+The table records the earlier baseline. See the [Liquid 2.0 integration status](Documentation/Qualification/Liquid2-2026-11-14/STATUS.md)
 for the current graph and test results.
 
 | Layer | Observed qualification | Remaining gate |

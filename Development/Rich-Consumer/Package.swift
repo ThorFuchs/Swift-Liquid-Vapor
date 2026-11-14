@@ -8,7 +8,7 @@ let package = Package(
     dependencies: [
         .package(name: "Swift-Liquid-Vapor", path: "../.."),
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git",
-                 revision: "902ecadadf9bca20adc5b496ddec47f058e016a3")
+                 exact: "2.0.0")
     ],
     targets: [
         .executableTarget(name: "RichConsumer", dependencies: [

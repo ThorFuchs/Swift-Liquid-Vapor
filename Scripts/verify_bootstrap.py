@@ -16,8 +16,18 @@ if len(re.findall(r'\.package\(url:', pkg)) != 2:
     problems.append('shipping manifest must have exactly two direct dependencies')
 if len(re.findall(r'\.library\(', pkg)) != 1:
     problems.append('shipping manifest must export exactly one library product')
-for sha in (lock['swift_liquid']['commit'],lock['vapor']['commit']):
-    if sha not in pkg: problems.append('pinned source revision not found in Package.swift: '+sha)
+for key in ('swift_liquid','vapor'):
+    source=lock[key]
+    requirement=source.get('requirement', {'kind':'revision','value':source['commit']})
+    kind=requirement['kind']
+    label={'revision':'revision','exactVersion':'exact'}.get(kind)
+    if not label:
+        problems.append('unsupported manifest requirement: '+str(kind))
+        continue
+    pattern=(r'\.package\(\s*url:\s*"'+re.escape(source['repo'])+
+             r'"\s*,\s*'+label+r':\s*"'+re.escape(requirement['value'])+r'"\s*\)')
+    if not re.search(pattern,pkg):
+        problems.append('active source requirement not found in Package.swift: '+source['identity'])
 if active_lock_path.exists():
     package_hash=hashlib.sha256((ROOT/'Package.swift').read_bytes()).hexdigest()
     resolved_path=ROOT/'Package.resolved'
@@ -38,6 +48,9 @@ if active_lock_path.exists():
             problems.append('active source revision differs from Package.resolved: '+source['identity'])
         elif pin.get('location')!=source['repo']:
             problems.append('active source URL differs from Package.resolved: '+source['identity'])
+        requirement=source.get('requirement', {})
+        if pin and requirement.get('kind')=='exactVersion' and pin.get('state',{}).get('version')!=requirement['value']:
+            problems.append('active exact version differs from Package.resolved: '+source['identity'])
 for t in ['.product(name: "Liquid", package: "Swift-Liquid")','.product(name: "Vapor", package: "vapor")']:
     if t not in pkg: problems.append('required product missing: '+t)
 for t in ['.package(url: "https://github.com/vapor/leaf', 'OpenAPIKit','FoundationModels','.target(name: "Liquid",']:
