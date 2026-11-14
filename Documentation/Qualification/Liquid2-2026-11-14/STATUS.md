@@ -60,7 +60,10 @@ The separate GitHub-hosted qualification workflow is designed to run on pull
 requests and main using ephemeral Apple Silicon runners. It checks the full
 root graph and runs Debug, Release, Address Sanitizer and Thread Sanitizer
 as independent forced-lock profiles. A separate cold-resolution profile
-compares the generated lock to the reviewed lock and fails on drift. The
+records all generated pin differences, checks the exact direct source identities
+and revisions, and runs the full Debug suite against the generated graph. The
+generated lock is kept as evidence, not adopted as the reviewed lock. A cold
+Debug pass does not establish Release, sanitizer, or future-graph qualification. The
 protected-main-only R2 persistent-runner workflow keeps its opt-in and reviewed
 toolchain policy; its runner-local paths are set only after runner assignment.
 An actual hosted result requires the corresponding run and source receipts;
