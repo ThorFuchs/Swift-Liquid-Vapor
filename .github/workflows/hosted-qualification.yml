@@ -44,16 +44,31 @@ jobs:
           grep -E 'Apple Swift version 6\.4([ .]|$)' "$QUALIFICATION_DIR/swift.txt"
           python3 Scripts/verify_bootstrap.py | tee "$QUALIFICATION_DIR/bootstrap.txt"
           cp Package.resolved "$QUALIFICATION_DIR/expected.Package.resolved"
-      - name: Resolve the cold graph and compare every pin
+      - name: Resolve and record the cold graph
         if: matrix.profile == 'cold'
         shell: bash
         run: |
           set -euo pipefail
           QUALIFICATION_DIR="$RUNNER_TEMP/liquid-vapor-qualification"
+          python3 -B -m unittest Scripts.test_cold_resolution
           rm Package.resolved
           swift package resolve 2>&1 | tee "$QUALIFICATION_DIR/resolve.log"
           cp Package.resolved "$QUALIFICATION_DIR/generated.Package.resolved"
-          cmp "$QUALIFICATION_DIR/expected.Package.resolved" Package.resolved
+          python3 -B Scripts/audit_cold_resolution.py \
+            "$QUALIFICATION_DIR/expected.Package.resolved" Package.resolved \
+            | tee "$QUALIFICATION_DIR/graph-differences.json"
+      - name: Test the cold graph
+        if: matrix.profile == 'cold'
+        shell: bash
+        run: |
+          set -euo pipefail
+          QUALIFICATION_DIR="$RUNNER_TEMP/liquid-vapor-qualification"
+          swift test -c debug --disable-automatic-resolution --jobs 2 \
+            -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors \
+            2>&1 | tee "$QUALIFICATION_DIR/tests.log"
+          grep -E 'Test run with [1-9][0-9]* tests? .*passed' "$QUALIFICATION_DIR/tests.log"
+          cmp "$QUALIFICATION_DIR/generated.Package.resolved" Package.resolved
+          python3 -c 'import subprocess,sys; s=subprocess.check_output(["git", "status", "--porcelain", "-z", "--untracked-files=all"]); sys.exit(0 if s in (b"", b" M Package.resolved\0") else repr(s))'
       - name: Resolve the reviewed lock
         if: matrix.profile != 'cold'
         shell: bash
