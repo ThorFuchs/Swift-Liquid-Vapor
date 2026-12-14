@@ -1,6 +1,6 @@
 # Swift-Liquid-Vapor
 
-**Liquid templates as Vapor 5 views, built on [Swift-Liquid](https://github.com/ThorFuchs/Swift-Liquid).**
+**Liquid templates as Vapor 4 views, built on [Swift-Liquid](https://github.com/ThorFuchs/Swift-Liquid).**
 
 [![CI](https://github.com/ThorFuchs/Swift-Liquid-Vapor/actions/workflows/ci.yml/badge.svg)](https://github.com/ThorFuchs/Swift-Liquid-Vapor/actions/workflows/ci.yml)
 [![Swift 6.4](https://img.shields.io/badge/Swift-6.4-F05138.svg)](https://www.swift.org)
@@ -9,7 +9,7 @@
 
 `LiquidVapor` is a Vapor `ViewRenderer` for Shopify Liquid templates. It is an opt-in companion for Vapor applications that want Liquid templates; it does not replace Leaf or change Vapor's defaults.
 
-> **Status:** pre-release, tracking Vapor 5's beta. No version has been tagged yet; the first release will be `2.0.0-beta.1`. For Vapor 4, see the [`vapor4` branch](https://github.com/ThorFuchs/Swift-Liquid-Vapor/tree/vapor4) (`1.x`). CI tests on Linux (x86_64, arm64) and builds on macOS with Swift 6.4, Swift-Liquid 3.0.0 or later and Vapor 5.0.0-beta.6. A move to Swift-Liquid 4.0, whose template contexts are [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) values, follows after that release.
+> **Status:** pre-release of the Vapor 4 line (`1.x`, branch `vapor4`). No version has been tagged yet; the first release will be `1.0.0`. For Vapor 5, use [`main`](https://github.com/ThorFuchs/Swift-Liquid-Vapor) (`2.x`). CI tests on Linux (x86_64, arm64) and builds on macOS with Swift 6.4, Swift-Liquid 3.0.0 or later and Vapor 4.122 or later. Whether this line moves to Swift-Liquid 4.0 is decided at that release ([ADR-006](Documentation/Decisions/ADR-006-RELEASE-LINES-PER-VAPOR-MAJOR.md)).
 
 ## Requirements
 
@@ -17,18 +17,18 @@
 |---|---|
 | Swift | 6.4, Swift 6 language mode |
 | Linux | Primary platform (x86_64, arm64) |
-| macOS | 27 or later (Vapor 5's own minimum) |
+| macOS | 15 or later |
 | Swift-Liquid | 3.0.0 or later 3.x |
-| Vapor | 5.0.0-beta.6 or later 5.x |
+| Vapor | 4.122 or later 4.x |
 
-iOS, tvOS, watchOS, visionOS and WebAssembly are out of scope: this is a server package. The adapter enables none of Vapor's optional package traits; your application's own Vapor dependency decides which ones are on. It resolves together with [Swift-JSON-Vapor](https://github.com/ThorFuchs/Swift-JSON-Vapor).
+iOS, tvOS, watchOS, visionOS and WebAssembly are out of scope: this is a server package. It resolves together with the `1.x` line of [Swift-JSON-Vapor](https://github.com/ThorFuchs/Swift-JSON-Vapor).
 
 ## Installation
 
-Until `2.0.0-beta.1` is tagged, depend on the `main` branch:
+Until `1.0.0` is tagged, depend on the `vapor4` branch:
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Liquid-Vapor.git", branch: "main"),
+.package(url: "https://github.com/ThorFuchs/Swift-Liquid-Vapor.git", branch: "vapor4"),
 ```
 
 After the first release:
@@ -57,15 +57,15 @@ struct Page: Encodable, Sendable {
 let templates = try LiquidVaporTemplates([
     .init("home", "<h1>{{ title | escape }}</h1>")
 ])
-let renderer = LiquidVaporRenderer(templates: templates)
-let app = try Application(services: .init(viewRenderer: .provided(renderer)))
+// In configure(_:):
+app.views.use(.liquid(templates))
 
 app.get("home") { request async throws -> View in
-    try await app.viewRenderer.for(request).render("home", Page(title: "Hello from Liquid"))
+    try await request.view.render("home", Page(title: "Hello from Liquid"))
 }
 ```
 
-Vapor 5 selects the view renderer when the application is created. Templates are parsed once into an immutable bundle; the same bundle serves `include` and `render` partials. The adapter never reads files or the network: your application supplies the template sources, for example read from disk at startup.
+`req.view` returns the renderer bound to the request's event loop; `LiquidVaporRenderer` also offers an `async` `render` directly. To pass a custom `LiquidEngine` or encoder, use `.liquid(templates, engine:encoder:)`, or install a renderer yourself with `app.views.use { app in LiquidVaporRenderer(templates: templates, eventLoop: app.eventLoopGroup.next()) }`. Templates are parsed once into an immutable bundle; the same bundle serves `include` and `render` partials. The adapter never reads files or the network: your application supplies the template sources, for example read from disk at startup.
 
 ## Context and escaping
 
@@ -83,7 +83,7 @@ Template names are not an authorization boundary. The ordinary bundle rejects am
 
 ## Example
 
-[`Examples/VaporServer`](Examples/VaporServer) is a small Vapor 5 server with a layout, a partial and explicit escaping. Run it from its directory:
+[`Examples/VaporServer`](Examples/VaporServer) is a small Vapor 4 server with a layout, a partial and explicit escaping. Run it from its directory:
 
 ```sh
 cd Examples/VaporServer

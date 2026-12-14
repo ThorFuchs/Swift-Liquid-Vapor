@@ -38,12 +38,12 @@ struct R1ResourceTests {
         let engine = LiquidEngine()
         let output = try await engine.render(try templates.template(named: "root"), context: object, templates: templates.compiled)
         let view = try await LiquidVaporRenderer(engine: engine, templates: templates).render("root", model)
-        #expect(Data(output.utf8) == view.data)
-        #expect(view.data.count == text.utf8.count)
+        #expect(Data(output.utf8) == view.bytes)
+        #expect(view.bytes.count == text.utf8.count)
         let after = highWaterBytes()
         let record = ["model_value_utf8_bytes": text.utf8.count, "model_key_utf8_bytes": 5,
                       "source_utf8_bytes": source.utf8.count, "registry_plus_root_source_charge": source.utf8.count * 2,
-                      "output_utf8_bytes": view.data.count, "process_lifetime_peak_before_bytes": before,
+                      "output_utf8_bytes": view.bytes.count, "process_lifetime_peak_before_bytes": before,
                       "process_lifetime_peak_after_bytes": after]
         print("R1_MEMORY " + String(decoding: try JSONEncoder().encode(record), as: UTF8.self))
         // These source, model, object, output String and View Data are deliberately live here.
@@ -67,7 +67,7 @@ struct R1ResourceTests {
             if delta < 0 {
                 await #expect(throws: (any Error).self) { try await renderer.render("root", Model(value: text)) }
             } else {
-                #expect(try await renderer.render("root", Model(value: text)).data == Data(text.utf8))
+                #expect(try await renderer.render("root", Model(value: text)).bytes == Data(text.utf8))
             }
             let sourceLimit = source.utf8.count * 2 + delta
             if delta < 0 {

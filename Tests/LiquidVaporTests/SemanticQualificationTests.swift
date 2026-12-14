@@ -39,7 +39,7 @@ struct SemanticQualificationTests {
         let expected = try await renderer.engine.render(
             try bundle.template(named: "root"), context: context, templates: bundle.compiled)
         let view = try await renderer.renderLiquid("root", context: context)
-        #expect(String(decoding: view.data, as: UTF8.self) == expected)
+        #expect(String(decoding: view.bytes, as: UTF8.self) == expected)
         // Original host inputs remain visible; caller-local assignments do not.
         #expect(expected == "parent:V:caller|child:V:")
     }
@@ -57,7 +57,7 @@ struct SemanticQualificationTests {
             try bundle.template(named: "html"), context: context, templates: bundle.compiled)
         let view = try await LiquidVaporRenderer(engine: engine, templates: bundle).renderLiquid(
             "html", context: context)
-        #expect(String(decoding: view.data, as: UTF8.self) == expected)
+        #expect(String(decoding: view.bytes, as: UTF8.self) == expected)
         #expect(expected.contains("<i>&\"'</i>"))
         #expect(expected.contains("&lt;"))
     }
@@ -138,7 +138,7 @@ struct SemanticQualificationTests {
                 group.addTask {
                     do {
                         let view = try await renderer.render("root", Model(value: i == 0 ? "fail" : "user\(i)"))
-                        return String(decoding: view.data, as: UTF8.self)
+                        return String(decoding: view.bytes, as: UTF8.self)
                     } catch HostFailure.sentinel { return "expected-failure" }
                 }
             }

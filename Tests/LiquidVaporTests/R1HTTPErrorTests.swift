@@ -47,7 +47,9 @@ struct R1HTTPErrorTests {
         let proposed = mode == "proposed-production"
         let environment: Environment = mode == "development" ? .development : mode == "testing" ? .testing : .production
         let store = R1LogStore()
-        let logger = Logger(label: "r1-errors") { _ in R1LogHandler(store: store) }
+        // Vapor 4's HTTP server logs decoded request heads, headers included, at trace level.
+        // The proposed production policy therefore also runs its logger at debug or above.
+        let logger = Logger(label: "r1-errors") { _ in R1LogHandler(store: store, logLevel: proposed ? .debug : .trace) }
         let templates = try LiquidVaporTemplates([
             .init("value", "prefix{{ value }}suffix"),
             .init("strict", "prefix{{ value | absent_filter }}suffix"),
@@ -69,17 +71,17 @@ struct R1HTTPErrorTests {
                                                templates: try .init([.init("small", "12345")]))
         let outputLimited = LiquidVaporRenderer(engine: .init(limits: .init(outputBytes: 4)),
                                                templates: try .init([.init("small", "12345")]))
-        try await withApp(environment: environment, logger: logger, services: .init(viewRenderer: .provided(renderer))) { app in
+        try await withApp(environment: environment, logger: logger, renderer: renderer) { app in
             if proposed {
                 // Maintainer-review fixture only: replace the default error/logging middleware.
                 // The shipping library and public example do not install this policy.
                 app.middleware = .init()
                 app.middleware.use(ErrorMiddleware { _, _ in
-                    Response(status: .internalServerError, headers: [.contentType: "application/json; charset=utf-8"],
+                    Response(status: .internalServerError, headers: ["Content-Type": "application/json; charset=utf-8"],
                              body: .init(string: "{\"error\":true,\"reason\":\"Internal Server Error\"}"))
                 })
             }
-            app.middleware.use(app.sessionsMiddleware)
+            app.middleware.use(app.sessions.middleware)
             let names = ["missing", "strict", "partial", "host", "cancel", "encoding", "overflow", "nonfinite",
                          "date", "data", "decimal", "wrong-kind", "source-capacity", "output-capacity", "abort"]
             for name in names {
@@ -88,9 +90,9 @@ struct R1HTTPErrorTests {
                     req.session.data["secret"] = Self.secrets[4]
                     guard req.auth.get(Principal.self)?.secret == Self.secrets[3],
                           req.session.data["secret"] == Self.secrets[4],
-                          req.headers[.authorization] == Self.secrets[0],
-                          req.headers[.cookie]?.contains(Self.secrets[1]) == true,
-                          req.headers[.userAgent] == Self.secrets[2] else { throw R1SecretError() }
+                          req.headers.first(name: .authorization) == Self.secrets[0],
+                          req.headers.first(name: .cookie)?.contains(Self.secrets[1]) == true,
+                          req.headers.first(name: .userAgent) == Self.secrets[2] else { throw R1SecretError() }
                     switch name {
                     case "encoding": return try await renderer.render("value", ThrowingModel())
                     case "overflow": return try await renderer.render("value", Model(value: UInt64.max))
@@ -101,9 +103,9 @@ struct R1HTTPErrorTests {
                     case "wrong-kind": return try await renderer.render("value", [Self.secrets[5]])
                     case "source-capacity": return try await sourceLimited.render("small", Model(value: Self.secrets[5]))
                     case "output-capacity": return try await outputLimited.render("small", Model(value: Self.secrets[5]))
-                    case "abort": throw Abort(.internalServerError, headers: [.init("X-Host-Detail")!: Self.secrets[6]], reason: Self.secrets[6])
+                    case "abort": throw Abort(.internalServerError, headers: ["X-Host-Detail": Self.secrets[6]], reason: Self.secrets[6])
                     case "cancel": return try await Task { try await renderer.render(name, Model(value: Self.secrets[5])) }.value
-                    default: return try await app.viewRenderer.for(req).render(name, Model(value: Self.secrets[5]))
+                    default: return try await req.view.render(name, Model(value: Self.secrets[5]))
                     }
                 }
             }
@@ -133,7 +135,7 @@ struct R1HTTPErrorTests {
                     var safeBody = body
                     for secret in Self.secrets { safeBody = safeBody.replacingOccurrences(of: secret, with: "[REDACTED]") }
                     let record: [String: String] = ["mode": mode, "release_configuration": String(environment.isRelease), "case": name, "status": "500",
-                        "content_type": response.headers[.contentType] ?? "", "redacted_body": safeBody,
+                        "content_type": response.headers.first(name: .contentType) ?? "", "redacted_body": safeBody,
                         "body_leak": String(bodyLeak), "header_leak": String(headerLeak),
                         "header_names": response.headers.map { String(describing: $0.name) }.sorted().joined(separator: ",")]
                     print("R1_HTTP " + String(decoding: try JSONEncoder().encode(record), as: UTF8.self))

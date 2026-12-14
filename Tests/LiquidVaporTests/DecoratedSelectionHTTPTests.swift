@@ -20,7 +20,7 @@ struct DecoratedSelectionHTTPTests {
             .init("root", "{% assign found = items | where: 'our' | first %}{{ found.$descriptor.title }}|{{ found.$htmlText }}")
         ], syntaxMode: .strict2, extensionProfile: .closedSystemV1)
         let renderer = LiquidVaporExactRenderer(templates: templates)
-        try await withApp(services: .init(viewRenderer: .provided(renderer))) { app in
+        try await withApp(renderer: renderer) { app in
             app.get("selection") { _ async throws -> View in
                 try await renderer.renderRich("root", environment: environment)
             }

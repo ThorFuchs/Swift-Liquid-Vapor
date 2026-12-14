@@ -14,7 +14,7 @@ struct Liquid2CompatibilityTests {
         ])
         let view = try await LiquidVaporExactRenderer(templates: bundle)
             .renderLiquid("root", context: ["target": "actual"])
-        #expect(view.data == Data("literal".utf8))
+        #expect(view.bytes == Data("literal".utf8))
     }
 
     @Test func ordinaryParsedBundleEvaluatesDynamicIncludeName() async throws {
@@ -25,7 +25,7 @@ struct Liquid2CompatibilityTests {
         ])
         let view = try await LiquidVaporRenderer(templates: bundle)
             .renderLiquid("root", context: ["target": "actual"])
-        #expect(view.data == Data("dynamic".utf8))
+        #expect(view.bytes == Data("dynamic".utf8))
     }
 
     @Test func includeInsideRenderSubtreeFailsWithoutPartialView() async throws {
@@ -48,6 +48,6 @@ struct Liquid2CompatibilityTests {
             engine: .init(referenceTime: Date(timeIntervalSince1970: 1_007_044_400)),
             templates: bundle)
         let view = try await renderer.renderRich("root", environment: LiquidSystemEnvironment([]))
-        #expect(view.data == Data("1007044400".utf8))
+        #expect(view.bytes == Data("1007044400".utf8))
     }
 }

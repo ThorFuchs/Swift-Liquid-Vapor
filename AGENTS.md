@@ -1,6 +1,6 @@
 # Working in Swift-Liquid-Vapor
 
-`LiquidVapor` is a small opt-in adapter: Shopify Liquid templates from [Swift-Liquid](https://github.com/ThorFuchs/Swift-Liquid) as Vapor 5 views. It is meant as a contribution to the Swift on Server community, an option next to Leaf, not a replacement.
+`LiquidVapor` is a small opt-in adapter. This is the Vapor 4 line (branch `vapor4`, `1.x`): Shopify Liquid templates from [Swift-Liquid](https://github.com/ThorFuchs/Swift-Liquid) as Vapor 4 views. It is meant as a contribution to the Swift on Server community, an option next to Leaf, not a replacement.
 
 ## Build and test
 
@@ -15,8 +15,8 @@ A change is done when its tests exist, `swift test` passes and CI is green on Li
 
 - **Package boundary:** one library product, `LiquidVapor`; direct dependencies are Swift-Liquid and Vapor only. A new dependency needs an ADR.
 - **Versions:** depend on version ranges (`from:`), not exact pins, so consumers can resolve together with their other packages (for example Swift-JSON-Vapor).
-- **Platforms:** Linux first, macOS as supported by Vapor 5 (macOS 27). No iOS, tvOS, watchOS, visionOS or WebAssembly.
-- **Vapor traits:** the adapter enables none of Vapor's optional traits (`traits: []`); applications choose their own.
+- **Platforms:** Linux first, macOS 15. No iOS, tvOS, watchOS, visionOS or WebAssembly.
+- **Same tests on both lines:** `Tests/LiquidVaporTests/Vapor4TestSupport.swift` maps the Vapor 5 test helpers (`withApp`, `app.testing`, `View.bytes`) to Vapor 4, so ported tests stay close to `main`.
 - **Liquid semantics:** this is an adapter, not a Liquid engine. Output, escaping, numbers and errors are Swift-Liquid's. Output is not HTML-escaped automatically; templates use `| escape`.
 - **No implicit data or I/O:** request data never reaches templates unless the application encodes it; the adapter never reads files or the network. Templates are an explicit, immutable bundle.
 - **Errors:** native Liquid errors, adapter admission errors and cancellation stay distinct. A failed render never returns a partial view.

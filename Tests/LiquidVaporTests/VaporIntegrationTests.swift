@@ -26,21 +26,20 @@ private actor HTTPRendezvous {
     }
 }
 
-@Suite("Vapor 5 app initialization and HTTP integration")
+@Suite("Vapor 4 app initialization and HTTP integration")
 struct VaporIntegrationTests {
     struct User: Encodable, Sendable { let name: String }
     struct Principal: Authenticatable { let secret: String }
     struct Value<T: Encodable & Sendable>: Encodable, Sendable { let value: T }
 
-    @Test func appServiceConfigurationRendersViews() async throws {
+    @Test func viewsProviderRendersViews() async throws {
         let templates = try LiquidVaporTemplates([
             .init("hello", "<p>Hello {{ name | escape }}!</p>")
         ])
-        let renderer = LiquidVaporRenderer(templates: templates)
-        let services = Application.ServiceConfiguration(viewRenderer: .provided(renderer))
-        try await withApp(services: services) { app in
+        try await withApp { app in
+            app.views.use(.liquid(templates))
             app.get("hello") { req async throws -> View in
-                try await app.viewRenderer.for(req).render("hello", User(name: "<Ada>"))
+                try await req.view.render("hello", User(name: "<Ada>"))
             }
             try await app.testing { client in
                 let response = try await client.get("/hello")
@@ -64,27 +63,24 @@ struct VaporIntegrationTests {
             if value == .string("host-error") { throw HTTPFixtureFailure.host }
             return value
         }])
-        let services = Application.ServiceConfiguration(
-            viewRenderer: .provided(LiquidVaporRenderer(engine: engine, templates: templates)))
-        try await withApp(services: services) { app in
-            app.middleware.use(app.sessionsMiddleware)
+        try await withApp(renderer: LiquidVaporRenderer(engine: engine, templates: templates)) { app in
+            app.middleware.use(app.sessions.middleware)
             app.get("isolated", ":name") { req async throws -> View in
                 let name = req.parameters.get("name") ?? "missing"
                 req.auth.login(Principal(secret: "auth-private-\(name)"))
                 req.session.data["secret"] = "session-private-\(name)"
                 guard req.auth.get(Principal.self)?.secret == "auth-private-\(name)",
                       req.session.data["secret"] == "session-private-\(name)",
-                      req.headers[.authorization] == "Bearer authorization-private-\(name)",
-                      req.headers[.userAgent] == "header-private-\(name)",
-                      req.headers[.cookie]?.contains("cookie-private-\(name)") == true else {
+                      req.headers.first(name: .authorization) == "Bearer authorization-private-\(name)",
+                      req.headers.first(name: .userAgent) == "header-private-\(name)",
+                      req.headers.first(name: .cookie)?.contains("cookie-private-\(name)") == true else {
                     throw HTTPFixtureFailure.missingRequestSecret
                 }
-                return try await app.viewRenderer.for(req).render("isolated", User(name: name))
+                return try await req.view.render("isolated", User(name: name))
             }
             var options = LiveTestOptions()
-            options.clientOptions.configuration = .init()
             // All 17 requests must reach the server-side filter before any can finish.
-            options.clientOptions.configuration?.connectionPool.concurrentHTTP1ConnectionsPerHostSoftLimit = 32
+            options.maximumConnections = 32
             try await app.testing(live ? .running : .inMemory, options: options) { client in
                 let values = try await withThrowingTaskGroup(of: String.self, returning: Set<String>.self) { group in
                     for i in 0..<17 {
@@ -123,9 +119,9 @@ struct VaporIntegrationTests {
     @Test func rawEscapedUnicodeAndSuffixBytesOverHTTP() async throws {
         let templates = try LiquidVaporTemplates([.init("unicode.liquid", "{{ value }}|{{ value | escape }}")])
         let renderer = LiquidVaporRenderer(templates: templates)
-        try await withApp(services: .init(viewRenderer: .provided(renderer))) { app in
+        try await withApp(renderer: renderer) { app in
             app.get("unicode") { req async throws -> View in
-                try await app.viewRenderer.for(req).render("unicode", Value(value: "<b>é e\u{301}👋&</b>"))
+                try await req.view.render("unicode", Value(value: "<b>é e\u{301}👋&</b>"))
             }
             try await app.testing(.running) { client in
                 let response = try await client.get("/unicode")
@@ -159,35 +155,35 @@ struct VaporIntegrationTests {
             engine: .init(limits: .init(sourceBytes: 9)), templates: try .init([.init("small", "12345")]))
         let outputLimited = LiquidVaporRenderer(
             engine: .init(limits: .init(outputBytes: 4)), templates: try .init([.init("small", "12345")]))
-        try await withApp(services: .init(viewRenderer: .provided(renderer))) { app in
+        try await withApp(renderer: renderer) { app in
             for name in ["missing", "strict", "partial", "host", "cancel"] {
                 app.get([.constant(name)]) { req async throws -> View in
                     if name == "cancel" {
                         // Cancel the render operation without cancelling the in-memory test's caller task.
                         return try await Task {
-                            try await app.viewRenderer.for(req).render(name, Value(value: "untrusted"))
+                            try await req.view.render(name, Value(value: "untrusted"))
                         }.value
                     }
-                    return try await app.viewRenderer.for(req).render(name, Value(value: "untrusted"))
+                    return try await req.view.render(name, Value(value: "untrusted"))
                 }
             }
             app.get("overflow") { req async throws -> View in
-                try await app.viewRenderer.for(req).render("value", Value(value: UInt64.max))
+                try await req.view.render("value", Value(value: UInt64.max))
             }
             app.get("nonfinite") { req async throws -> View in
-                try await app.viewRenderer.for(req).render("value", Value(value: Double.infinity))
+                try await req.view.render("value", Value(value: Double.infinity))
             }
             app.get("date") { req async throws -> View in
-                try await app.viewRenderer.for(req).render("value", Value(value: Date(timeIntervalSince1970: 0)))
+                try await req.view.render("value", Value(value: Date(timeIntervalSince1970: 0)))
             }
             app.get("data") { req async throws -> View in
-                try await app.viewRenderer.for(req).render("value", Value(value: Data([1, 2, 3])))
+                try await req.view.render("value", Value(value: Data([1, 2, 3])))
             }
             app.get("decimal") { req async throws -> View in
-                try await app.viewRenderer.for(req).render("value", Value(value: Decimal(1)))
+                try await req.view.render("value", Value(value: Decimal(1)))
             }
             app.get("wrong-kind") { req async throws -> View in
-                try await app.viewRenderer.for(req).render("value", ["array-root"])
+                try await req.view.render("value", ["array-root"])
             }
             app.get("source-capacity") { _ async throws -> View in
                 try await sourceLimited.render("small", User(name: "x"))

@@ -6,7 +6,7 @@ import Vapor
 
 @testable import LiquidVapor
 
-@Suite("Vapor 5 ViewRenderer adapter")
+@Suite("Vapor 4 ViewRenderer adapter")
 struct RendererTests {
     struct Model: Encodable, Sendable { let name: String }
 
@@ -14,21 +14,23 @@ struct RendererTests {
         let bundle = try LiquidVaporTemplates([.init("hello", "Hello {{ name | escape }}!")])
         let renderer = LiquidVaporRenderer(templates: bundle)
         let response = try await renderer.render("hello", Model(name: "<Ada>"))
-        #expect(String(decoding: response.data, as: UTF8.self) == "Hello &lt;Ada&gt;!")
+        #expect(String(decoding: response.bytes, as: UTF8.self) == "Hello &lt;Ada&gt;!")
     }
 
     @Test func doesNotImplicitlyEscapeLiquidOutput() async throws {
         let bundle = try LiquidVaporTemplates([.init("raw", "{{ name }}")])
         let view = try await LiquidVaporRenderer(templates: bundle).render("raw", Model(name: "<b>Ada</b>"))
-        #expect(String(decoding: view.data, as: UTF8.self) == "<b>Ada</b>")
+        #expect(String(decoding: view.bytes, as: UTF8.self) == "<b>Ada</b>")
     }
 
     @Test func requestScopedMethodUsesImmutableRendererWithoutLeakingRequest() async throws {
         let bundle = try LiquidVaporTemplates([.init("hello", "Hi {{ name }}")])
         let renderer = LiquidVaporRenderer(templates: bundle)
-        let requestScoped: any ViewRenderer = renderer.for(Request())
-        let response = try await requestScoped.render("hello", Model(name: "Ada"))
-        #expect(String(decoding: response.data, as: UTF8.self) == "Hi Ada")
+        try await withApp { app in
+            let requestScoped: any ViewRenderer = renderer.for(Request(application: app, on: app.eventLoopGroup.next()))
+            let response = try await requestScoped.render("hello", Model(name: "Ada"))
+            #expect(String(decoding: response.bytes, as: UTF8.self) == "Hi Ada")
+        }
     }
 
     @Test func concurrentIndependentRequests() async throws {
@@ -39,7 +41,7 @@ struct RendererTests {
             for i in 0..<16 {
                 group.addTask {
                     let view = try await renderer.render("hello", Model(name: "user\(i)"))
-                    return String(decoding: view.data, as: UTF8.self)
+                    return String(decoding: view.bytes, as: UTF8.self)
                 }
             }
             for try await value in group { seen.insert(value) }
