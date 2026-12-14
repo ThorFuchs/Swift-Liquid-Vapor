@@ -14,7 +14,12 @@ struct R1ResourceTests {
     struct Model: Encodable { let value: String }
     private func highWaterBytes() -> Int {
         var usage = rusage()
-        #expect(getrusage(RUSAGE_SELF, &usage) == 0)
+        #if canImport(Darwin)
+        let who = RUSAGE_SELF
+        #else
+        let who = __rusage_who_t(RUSAGE_SELF.rawValue) // Glibc imports RUSAGE_SELF as an enum case.
+        #endif
+        #expect(getrusage(who, &usage) == 0)
         // Lifetime process peak, not live retained size. Darwin reports bytes, Linux kibibytes.
         #if canImport(Darwin)
         return Int(usage.ru_maxrss)
