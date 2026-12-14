@@ -22,12 +22,12 @@ struct R1NamingTests {
                 let renderer = LiquidVaporRenderer(templates: bundle)
                 for root in [alias, "literal", "dynamic", "isolated"] {
                     let view = try await renderer.render(root, Selection(selected: alias))
-                    #expect(view.data == Data("chosen".utf8))
+                    #expect(view.bytes == Data("chosen".utf8))
                     let record: [String: String] = [
                         "declared": declared + suffix, "lookup": alias, "root": root,
                         "declared_utf8": Data((declared + suffix).utf8).base64EncodedString(),
                         "lookup_utf8": Data(alias.utf8).base64EncodedString(),
-                        "output_utf8": view.data.base64EncodedString(),
+                        "output_utf8": view.bytes.base64EncodedString(),
                     ]
                     print("R1_UNICODE " + String(decoding: try JSONEncoder().encode(record), as: UTF8.self))
                 }

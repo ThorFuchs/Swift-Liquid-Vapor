@@ -2,18 +2,17 @@
 // SPDX-License-Identifier: Apache-2.0
 import PackageDescription
 
+// Vapor 4 line (1.x). The Vapor 5 line (2.x) lives on `main`.
 let package = Package(
     name: "Swift-Liquid-Vapor",
-    // Vapor 5 requires macOS 27; Linux is the primary platform.
-    platforms: [.macOS(.v27)],
+    // Swift-Liquid and Vapor 4 run on macOS 15; Linux is the primary platform.
+    platforms: [.macOS(.v15)],
     products: [
         .library(name: "LiquidVapor", targets: ["LiquidVapor"])
     ],
     dependencies: [
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "3.0.0"),
-        // The adapter needs none of Vapor's optional traits. Applications keep
-        // Vapor's default traits through their own Vapor dependency.
-        .package(url: "https://github.com/vapor/vapor.git", from: "5.0.0-beta.6", traits: [])
+        .package(url: "https://github.com/vapor/vapor.git", from: "4.122.0")
     ],
     targets: [
         .target(name: "LiquidVapor", dependencies: [

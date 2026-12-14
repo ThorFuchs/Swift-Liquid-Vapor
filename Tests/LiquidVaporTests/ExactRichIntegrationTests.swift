@@ -51,7 +51,7 @@ struct ExactRichIntegrationTests {
                                  ("K", "letter"), ("K", "kelvin"),
                                  ("card", "base"), ("card.liquid", "suffix")] {
             let view = try await renderer.render(name, Model(name: "unused"))
-            #expect(view.data == Data(expected.utf8))
+            #expect(view.bytes == Data(expected.utf8))
         }
         #expect(throws: LiquidVaporError.emptyTemplateName) { try bundle.template(named: "") }
         #expect(throws: (any Error).self) {
@@ -73,7 +73,7 @@ struct ExactRichIntegrationTests {
         ], extensionProfile: .closedSystemV1)
         let renderer = LiquidVaporExactRenderer(templates: bundle)
         let view = try await renderer.renderRich("root", environment: rich())
-        #expect(view.data == Data("A &amp;amp; B|Title".utf8))
+        #expect(view.bytes == Data("A &amp;amp; B|Title".utf8))
         await #expect(throws: LiquidSystemError.self) {
             try await renderer.renderRich("unavailable", environment: rich())
         }
@@ -99,10 +99,12 @@ struct ExactRichIntegrationTests {
         let bundle = try LiquidVaporExactTemplates([.init("greeting.liquid", "Hello {{ name | escape }}")])
         let renderer = LiquidVaporExactRenderer(templates: bundle)
         let direct = try await renderer.renderLiquid("greeting", context: ["name": .string("<Ada>")])
-        #expect(direct.data == Data("Hello &lt;Ada&gt;".utf8))
-        let witness: any ViewRenderer = renderer.for(Request())
-        let encoded = try await witness.render("greeting", Model(name: "<Ada>"))
-        #expect(encoded.data == direct.data)
+        #expect(direct.bytes == Data("Hello &lt;Ada&gt;".utf8))
+        try await withApp { app in
+            let witness: any ViewRenderer = renderer.for(Request(application: app, on: app.eventLoopGroup.next()))
+            let encoded = try await witness.render("greeting", Model(name: "<Ada>"))
+            #expect(encoded.bytes == direct.bytes)
+        }
     }
 
     @Test func richPartialSeesHostInputButNotCallerAssignment() async throws {
@@ -112,7 +114,7 @@ struct ExactRichIntegrationTests {
         ], extensionProfile: .closedSystemV1)
         let renderer = LiquidVaporExactRenderer(templates: bundle)
         let view = try await renderer.renderRich("root", environment: rich())
-        #expect(view.data == Data("Title||passed".utf8))
+        #expect(view.bytes == Data("Title||passed".utf8))
     }
 
     @Test func suspendedFilterCancellationRemainsTerminal() async throws {
@@ -147,12 +149,12 @@ struct ExactRichIntegrationTests {
             .init("failure", "before{{ article.$plain }}after")
         ], extensionProfile: .closedSystemV1)
         let renderer = LiquidVaporExactRenderer(templates: bundle)
-        try await withApp(services: .init(viewRenderer: .provided(renderer))) { app in
+        try await withApp(renderer: renderer) { app in
             app.get("rich", ":value") { request async throws -> View in
                 let value = request.parameters.get("value") ?? "missing"
                 let index = value.dropFirst("value".count)
-                guard request.headers[.authorization] == "Bearer private-token-\(index)",
-                      request.headers[.cookie] == "session=private-cookie-\(index)" else {
+                guard request.headers.first(name: .authorization) == "Bearer private-token-\(index)",
+                      request.headers.first(name: .cookie) == "session=private-cookie-\(index)" else {
                     throw RichHTTPFixtureError.missingHeaders
                 }
                 try await rendezvous.arrive()
@@ -162,8 +164,7 @@ struct ExactRichIntegrationTests {
                 try await renderer.renderRich("failure", environment: rich())
             }
             var options = LiveTestOptions()
-            options.clientOptions.configuration = .init()
-            options.clientOptions.configuration?.connectionPool.concurrentHTTP1ConnectionsPerHostSoftLimit = 32
+            options.maximumConnections = 32
             try await app.testing(.running, options: options) { client in
                 try await withThrowingTaskGroup(of: Void.self) { group in
                     for index in 0..<16 {

@@ -1,6 +1,6 @@
 # LiquidVapor example server
 
-A small Vapor 5 server that renders Liquid templates with `LiquidVapor`. It depends on the adapter in this repository by path. Run it from this directory, because it reads [`Templates/`](Templates) once at startup.
+A small Vapor 4 server that renders Liquid templates with `LiquidVapor`. It depends on the adapter in this repository by path. Run it from this directory, because it reads [`Templates/`](Templates) once at startup.
 
 ```sh
 swift run LiquidVaporExample          # 127.0.0.1:8080; set LIQUIDVAPOR_PORT to change the port

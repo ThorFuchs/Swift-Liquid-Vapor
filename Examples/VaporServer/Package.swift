@@ -4,10 +4,10 @@ import PackageDescription
 
 let package = Package(
     name: "LiquidVaporExample",
-    platforms: [.macOS(.v27)],
+    platforms: [.macOS(.v15)],
     dependencies: [
         .package(path: "../.."),
-        .package(url: "https://github.com/vapor/vapor.git", from: "5.0.0-beta.6"),
+        .package(url: "https://github.com/vapor/vapor.git", from: "4.122.0"),
     ],
     targets: [
         .executableTarget(name: "LiquidVaporExample", dependencies: [

@@ -14,17 +14,41 @@ public struct LiquidVaporExactRenderer: ViewRenderer, Sendable {
     public let engine: LiquidEngine
     public let templates: LiquidVaporExactTemplates
     public let encoder: LiquidVaporContextEncoder
+    /// The event loop that completes the `EventLoopFuture` returned by Vapor 4's
+    /// `ViewRenderer` requirement. `for(_:)` rebinds it to the request's loop.
+    public let eventLoop: any EventLoop
 
     public init(engine: LiquidEngine = .init(), templates: LiquidVaporExactTemplates,
-                encoder: LiquidVaporContextEncoder = .init()) {
+                encoder: LiquidVaporContextEncoder = .init(),
+                eventLoop: any EventLoop = MultiThreadedEventLoopGroup.singleton.next()) {
         self.engine = engine
         self.templates = templates
         self.encoder = encoder
+        self.eventLoop = eventLoop
     }
 
-    public func `for`(_ request: Request) -> any ViewRenderer { self }
+    public func `for`(_ request: Request) -> any ViewRenderer {
+        Self(engine: engine, templates: templates, encoder: encoder, eventLoop: request.eventLoop)
+    }
 
-    /// The ordinary Vapor witness accepts standard-profile Encodable models.
+    /// Vapor 4's `ViewRenderer` requirement for standard-profile Encodable models.
+    public func render<E: Encodable>(_ name: String, _ context: E) -> EventLoopFuture<View> {
+        guard templates.extensionProfile == .standard else {
+            return eventLoop.makeFailedFuture(LiquidVaporExactError.incompatibleTemplateProfile)
+        }
+        let values: LiquidObject
+        do {
+            values = try encoder.encode(context)
+        } catch {
+            return eventLoop.makeFailedFuture(error)
+        }
+        let renderer = self
+        return eventLoop.makeFutureWithTask {
+            try await renderer.renderLiquid(name, context: values)
+        }
+    }
+
+    /// The async entry point accepts standard-profile Encodable models.
     public func render<E: Encodable>(_ name: String, _ context: E) async throws -> View {
         try Task.checkCancellation()
         guard templates.extensionProfile == .standard else { throw LiquidVaporExactError.incompatibleTemplateProfile }
