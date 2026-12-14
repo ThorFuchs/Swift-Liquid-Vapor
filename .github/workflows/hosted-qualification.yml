@@ -23,9 +23,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # thread runs in the macOS job: the Swift 6.4.2 Linux toolchain rejects
-        # swift-collections 1.6.0 (RigidDeque) under -sanitize=thread.
-        profile: [cold, debug, release, address]
+        # thread is red on every host since 2026-11-14: Swift 6.4 rejects the locked
+        # swift-collections 1.6.0 (RigidDeque+Consumption.swift:207, "lifetime-dependent
+        # variable 'self' escapes its scope") under -sanitize=thread.
+        profile: [cold, debug, release, address, thread]
     steps:
       - name: Install qualification tools
         run: |
@@ -97,6 +98,7 @@ jobs:
             release) options=(-c release) ;;
             # Same scope as the Darwin ASan gate: LeakSanitizer is on only on Linux.
             address) options=(--sanitize address); export ASAN_OPTIONS=detect_leaks=0 ;;
+            thread) options=(--sanitize thread) ;;
             *) exit 2 ;;
           esac
           swift test "${options[@]}" --disable-automatic-resolution --jobs 2 \
@@ -115,8 +117,7 @@ jobs:
 
   macos-build:
     # macOS is a supported platform: build the package and its tests against the
-    # reviewed lock with the same strict flags. The tests run on Linux, except the
-    # thread profile, which the Linux toolchain cannot compile (see above).
+    # reviewed lock with the same strict flags. The tests run on Linux.
     name: Hosted macOS build
     runs-on: xcode-27
     timeout-minutes: 60
@@ -147,14 +148,4 @@ jobs:
             -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors
           swift build -c release --disable-automatic-resolution --jobs 2 \
             -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors
-          test -z "$(git status --porcelain)"
-      - name: Thread Sanitizer profile
-        shell: bash
-        run: |
-          set -euo pipefail
-          swift test --sanitize thread --disable-automatic-resolution --jobs 2 \
-            -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors \
-            2>&1 | tee "$RUNNER_TEMP/thread.log"
-          grep -E 'Test run with [1-9][0-9]* tests? .*passed' "$RUNNER_TEMP/thread.log"
-          cmp "$RUNNER_TEMP/expected.Package.resolved" Package.resolved
           test -z "$(git status --porcelain)"
