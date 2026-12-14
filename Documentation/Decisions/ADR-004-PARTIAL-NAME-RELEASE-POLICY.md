@@ -5,7 +5,7 @@ normalization or upstream registry change is implemented in this wave.
 
 R2 superseding recommendation: **B for future stable release**, A only if the
 owner explicitly approves an earlier trusted-name beta. See the decision-ready
-[R2 policy](../Qualification/R2/UNICODE_POLICY_DECISION.md). The historical R1
+R2 policy (`Documentation/Qualification/R2/UNICODE_POLICY_DECISION.md` at the tag `archive/pre-lean-2026-12`). The historical R1
 recommendation below is retained as history, not an approved current choice.
 
 The pinned Swift-Liquid dictionary API can resolve canonically equivalent Unicode

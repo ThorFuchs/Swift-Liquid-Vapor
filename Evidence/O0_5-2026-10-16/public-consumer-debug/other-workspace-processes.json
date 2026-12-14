@@ -1,8 +1,0 @@
-{
-  "utc": "2026-10-16T01:30:45.674961+00:00",
-  "guard_scope": "workspace",
-  "other_swiftpm": [
-    "49077 /Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift-build"
-  ],
-  "other_paths_omitted": true
-}

@@ -1,0 +1,1 @@
+<li>{{ product.name | escape }}: {{ product.price | escape }}{% if product.tags.size > 0 %} ({{ product.tags | join: ", " | escape }}){% endif %}</li>

@@ -1,9 +1,0 @@
-{
-  "utc": "2026-10-16T01:23:59.098780+00:00",
-  "guard_scope": "workspace",
-  "other_swiftpm": [
-    "36231 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build",
-    "38642 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build"
-  ],
-  "other_paths_omitted": true
-}

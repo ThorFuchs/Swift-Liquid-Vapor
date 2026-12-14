@@ -1,6 +1,0 @@
-Swift version 6.2.1 (swift-6.2.1-RELEASE)
-Target: x86_64-unknown-linux-gnu
-PASS composed/accent: SwiftStringEquals=true scalarExactEquals=false legacyAlias=true exactMap=2
-PASS kelvin/ascii: SwiftStringEquals=true scalarExactEquals=false legacyAlias=true exactMap=2
-PASS suffix/fallback: exact base miss, explicit exact suffix hit
-3 standalone reference checks PASS (not a native Liquid/Vapor conformance run)

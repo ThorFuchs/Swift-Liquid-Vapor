@@ -1,0 +1,8 @@
+{% capture content %}
+<h1>{{ title | escape }}</h1>
+<ul>
+{% for product in products %}
+  {% render "product", product: product %}
+{% endfor %}
+</ul>
+{% endcapture %}{% include "layout" %}

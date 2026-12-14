@@ -1,6 +1,0 @@
-{
-  "utc": "2026-10-16T01:03:03.255535+00:00",
-  "user_reply": "I\u2019ll pause the other SwiftPM jobs",
-  "meaning": "User will pause other jobs; no authorization inferred to kill processes or message other chats",
-  "runner": "Continues checking host process identities before launching; does not assume a reply means processes have stopped"
-}

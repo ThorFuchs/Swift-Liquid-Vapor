@@ -4,16 +4,16 @@ import PackageDescription
 
 let package = Package(
     name: "Swift-Liquid-Vapor",
-    platforms: [.macOS("26.2")],
+    // Vapor 5 requires macOS 27; Linux is the primary platform.
+    platforms: [.macOS(.v27)],
     products: [
         .library(name: "LiquidVapor", targets: ["LiquidVapor"])
     ],
     dependencies: [
-        // Reviewed, exact upstream commits. See Documentation/References/UPSTREAM_LOCK.json.
-        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git",
-                 exact: "2.0.0"),
-        .package(url: "https://github.com/vapor/vapor.git",
-                 revision: "88754c79b3bb298e2ff2765b092691aae8c757b1")
+        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "3.0.0"),
+        // The adapter needs none of Vapor's optional traits. Applications keep
+        // Vapor's default traits through their own Vapor dependency.
+        .package(url: "https://github.com/vapor/vapor.git", from: "5.0.0-beta.6", traits: [])
     ],
     targets: [
         .target(name: "LiquidVapor", dependencies: [

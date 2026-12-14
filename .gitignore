@@ -1,29 +1,9 @@
 .DS_Store
 .build/
+**/.build/
 .swiftpm/
+**/.swiftpm/
+*.xcworkspace/xcuserdata/
 DerivedData/
-Package.resolved.tmp
-*.xcuserstate
-*.profraw
-*.profdata
-.coverage/
-Return/
-*.log
-# R2 raw receipts are immutable review assets in the final return ZIP.
-# Keep concise source/command provenance and a complete raw-receipt hash index.
-Evidence/R2-2026-10-16/*
-!Evidence/R2-2026-10-16/INDEX.json
-!Evidence/R2-2026-10-16/FINAL_NATIVE_VERIFICATION.json
-!Evidence/R2-2026-10-16/RECEIPTS.sha256
-# R3 immutable native assets are carried in the return ZIP, with a tracked hash index.
-Evidence/R3-2026-10-16/*
-!Evidence/R3-2026-10-16/INDEX.json
-!Evidence/R3-2026-10-16/FINAL_NATIVE_VERIFICATION.json
-!Evidence/R3-2026-10-16/RECEIPTS.sha256
-
-# R4 compact private receipts are included in the return with a tracked index.
-Evidence/R4-2026-10-16/*
-!Evidence/R4-2026-10-16/R4_BASELINE.json
-!Evidence/R4-2026-10-16/FINAL_NATIVE_VERIFICATION.json
-!Evidence/R4-2026-10-16/INDEX.json
-!Evidence/R4-2026-10-16/RECEIPTS.sha256
+*.doccarchive/
+Package.resolved
