@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
+#if canImport(Darwin)
 import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#endif
 import Foundation
 import Liquid
 import LiquidVapor
@@ -10,8 +14,18 @@ struct R1ResourceTests {
     struct Model: Encodable { let value: String }
     private func highWaterBytes() -> Int {
         var usage = rusage()
-        #expect(getrusage(RUSAGE_SELF, &usage) == 0)
-        return Int(usage.ru_maxrss) // Darwin reports bytes; lifetime process peak, not live retained size.
+        #if canImport(Darwin)
+        let who = RUSAGE_SELF
+        #else
+        let who = __rusage_who_t(RUSAGE_SELF.rawValue) // Glibc imports RUSAGE_SELF as an enum case.
+        #endif
+        #expect(getrusage(who, &usage) == 0)
+        // Lifetime process peak, not live retained size. Darwin reports bytes, Linux kibibytes.
+        #if canImport(Darwin)
+        return Int(usage.ru_maxrss)
+        #else
+        return Int(usage.ru_maxrss) * 1024
+        #endif
     }
 
     @Test func controlledBufferedWorkload() async throws {
