@@ -1,6 +1,0 @@
-{
-  "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor/.build/core-qualification/.build",
-  "reason": "reclaim only prior task-generated native core build products before disk-constrained isolated graph probes; original source and receipts retained",
-  "bytes_before": 1208320000,
-  "bytes_after": 1425408000
-}

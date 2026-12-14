@@ -2,56 +2,49 @@
 
 **Liquid templates as Vapor 5 views, built on [Swift-Liquid](https://github.com/ThorFuchs/Swift-Liquid).**
 
-[![Hosted qualification](https://github.com/ThorFuchs/Swift-Liquid-Vapor/actions/workflows/hosted-qualification.yml/badge.svg)](https://github.com/ThorFuchs/Swift-Liquid-Vapor/actions/workflows/hosted-qualification.yml)
+[![CI](https://github.com/ThorFuchs/Swift-Liquid-Vapor/actions/workflows/ci.yml/badge.svg)](https://github.com/ThorFuchs/Swift-Liquid-Vapor/actions/workflows/ci.yml)
 [![Swift 6.4](https://img.shields.io/badge/Swift-6.4-F05138.svg)](https://www.swift.org)
 [![Platforms: Linux | macOS](https://img.shields.io/badge/platforms-Linux%20%7C%20macOS-lightgrey.svg)](#requirements)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-`LiquidVapor` is a Vapor 5 `ViewRenderer` for Shopify Liquid templates. It is an opt-in
-companion for Vapor applications that want Liquid templates; it does not replace Leaf or
-change Vapor's defaults.
+`LiquidVapor` is a Vapor `ViewRenderer` for Shopify Liquid templates. It is an opt-in companion for Vapor applications that want Liquid templates; it does not replace Leaf or change Vapor's defaults.
 
-> **Status: being rebuilt, no release.** The code on `main` targets Swift-Liquid 2.0.0 and
-> a pinned Vapor 5 beta. It is being rebuilt on Swift-Liquid 4.0, whose template contexts
-> are [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) values, together with
-> [Swift-JSON-Vapor](https://github.com/ThorFuchs/Swift-JSON-Vapor). Do not depend on it
-> in production yet.
+> **Status:** pre-release, tracking Vapor 5's beta. No version has been tagged yet; the first release will be `2.0.0-beta.1`. For Vapor 4, see the [`vapor4` branch](https://github.com/ThorFuchs/Swift-Liquid-Vapor/tree/vapor4) (`1.x`). CI tests on Linux (x86_64, arm64) and builds on macOS with Swift 6.4, Swift-Liquid 3.0.0 or later and Vapor 5.0.0-beta.6. A move to Swift-Liquid 4.0, whose template contexts are [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) values, follows after that release.
 
-This is a separate package so that neither Swift-Liquid nor Vapor depends on it: Vapor,
-SwiftNIO and their platform floor stay out of Swift-Liquid's dependency graph.
+## Requirements
 
-## What it does
+| | |
+|---|---|
+| Swift | 6.4, Swift 6 language mode |
+| Linux | Primary platform (x86_64, arm64) |
+| macOS | 27 or later (Vapor 5's own minimum) |
+| Swift-Liquid | 3.0.0 or later 3.x |
+| Vapor | 5.0.0-beta.6 or later 5.x |
 
-- Conforms to Vapor 5's `ViewRenderer: Sendable` using `render(_:_: ) async throws -> View` and `for(_ request:)`.
-- Uses `Application.ServiceConfiguration(viewRenderer: .provided(renderer))` **at app initialization**, not the legacy Vapor 4 `app.views.use(...)` API.
-- Reuses immutable `LiquidTemplate` objects in an explicitly supplied, compiled template bundle; no filesystem, network, or automatic cache.
-- Offers an isolated `LiquidVaporContextEncoder` for trusted `Encodable` application models; requires keyed roots, rejects duplicate exact keys, out-of-Int integers, nonfinite floating-point numbers, `Date`/`Data`/`Decimal` without explicit policy, and enforces finite structural limits.
-- Preserves **Shopify Liquid escaping semantics**. Vapor returns `text/html`, but raw Liquid interpolation does **not** become automatically HTML-escaped. Use `| escape` for untrusted HTML-visible data.
-- Makes no automatic `Request` objects/headers/cookies/session data template-accessible; developers explicitly encode desired context.
-- Native Liquid engine errors, quota failures, unexpected custom filter errors, and `CancellationError` propagate. No success response on a failed render.
+iOS, tvOS, watchOS, visionOS and WebAssembly are out of scope: this is a server package. The adapter enables none of Vapor's optional package traits; your application's own Vapor dependency decides which ones are on. It resolves together with [Swift-JSON-Vapor](https://github.com/ThorFuchs/Swift-JSON-Vapor).
 
-Template declarations reject ambiguous names, but runtime root/include/render
-lookups use canonical-equivalent Swift String dictionary identity. ASCII names
-alone do not prevent non-ASCII aliases such as Kelvin sign and K. Use trusted
-templates and trusted selection values; do not authorize arbitrary template
-selection through this lookup API. The public policy choice remains deferred in
-[ADR-004](Documentation/Decisions/ADR-004-PARTIAL-NAME-RELEASE-POLICY.md).
+## Installation
 
-**Render-scope migration:** Swift-Liquid 2.0 makes original host
-inputs visible inside `{% render %}` partials. Caller-local assignments remain
-isolated, and explicit partial bindings remain available. The earlier Liquid
-1.3.1 baseline hid those host inputs. Treat every reachable template as able to
-read the host values supplied for that render; do not use partial scope as an
-authorization boundary. The adapter does not automatically add request data.
-Liquid 2.0 also rejects an `include` executed inside a `render` subtree.
+Until `2.0.0-beta.1` is tagged, depend on the `main` branch:
 
-Liquid 2.0 evaluates dynamic include names first in this adapter's ordinary
-parsed-template dictionary. Its source-dictionary APIs also parse selected
-partials lazily; this adapter's ordinary bundle remains eagerly parsed. The
-explicit exact registry retains literal-first include lookup. Neither adapter
-route implicitly installs the source-dictionary resolver or performs template I/O.
+```swift
+.package(url: "https://github.com/ThorFuchs/Swift-Liquid-Vapor.git", branch: "main"),
+```
 
-## Usage with Vapor 5
+After the first release:
+
+```swift
+.package(url: "https://github.com/ThorFuchs/Swift-Liquid-Vapor.git", from: "2.0.0-beta.1"),   // Vapor 5
+.package(url: "https://github.com/ThorFuchs/Swift-Liquid-Vapor.git", from: "1.0.0"),          // Vapor 4
+```
+
+Then add the product to your target:
+
+```swift
+.product(name: "LiquidVapor", package: "Swift-Liquid-Vapor"),
+```
+
+## Render Liquid views
 
 ```swift
 import LiquidVapor
@@ -65,68 +58,61 @@ let templates = try LiquidVaporTemplates([
     .init("home", "<h1>{{ title | escape }}</h1>")
 ])
 let renderer = LiquidVaporRenderer(templates: templates)
-let services = Application.ServiceConfiguration(
-    viewRenderer: .provided(renderer)
-)
-let app = try Application(.development, services: services)
+let app = try Application(services: .init(viewRenderer: .provided(renderer)))
 
 app.get("home") { request async throws -> View in
-    try await app.viewRenderer.for(request).render(
-        "home", Page(title: "Hello from Liquid")
-    )
+    try await app.viewRenderer.for(request).render("home", Page(title: "Hello from Liquid"))
 }
 ```
 
-Vapor 5's `Application` is initialized with the services; the example omits application run/shutdown setup. See `Examples/MinimalVapor5.swift.example` and the `VaporIntegrationTests` test using `withApp` from VaporTesting.
+Vapor 5 selects the view renderer when the application is created. Templates are parsed once into an immutable bundle; the same bundle serves `include` and `render` partials. The adapter never reads files or the network: your application supplies the template sources, for example read from disk at startup.
 
-### Exact templates
+## Context and escaping
 
-For the additive `LiquidVaporExactTemplates` and `LiquidVaporExactRenderer`,
-use `.standard` for ordinary Encodable/`LiquidObject` rendering, or explicitly
-select `.closedSystemV1` and call `renderRich(_:environment:)` with an admitted
-`LiquidSystemEnvironment`. This generic core environment does not certify Content
-issuance, trusted HTML placement or response-owner lifetime. It is not an
-automatic request projection and is not a replacement for host error policy.
-An unavailable system property throws; a failed render never returns a partial
-successful view. A profile mismatch throws `LiquidVaporExactError` without
-adding a case to the existing `LiquidVaporError` enum. Exact identity is not a
-template authorization policy.
+- `LiquidVaporContextEncoder` turns an `Encodable` model into a Liquid context. The root must be keyed. Duplicate keys, integers outside `Int`, non-finite numbers and `Date`, `Data` or `Decimal` without an explicit strategy are errors, not silent conversions. Model size and depth are bounded.
+- Applications that already build a `LiquidObject` call `renderLiquid(_:context:)`.
+- Request data, headers, cookies and session data never reach a template unless you encode them.
+- Liquid output is **not** HTML-escaped automatically, even though Vapor answers `text/html`. Use `| escape` for every value that is not trusted HTML.
+- Liquid errors, adapter errors and cancellation propagate unchanged. A failed render never produces a partial view.
 
-## Requirements
+## Exact templates
 
-| Requirement | Supported |
-|---|---|
-| Swift | 6.4, Swift 6 language mode |
-| Linux | x86_64; the full test profiles run in CI in the `swift:6.4.2-noble` container |
-| macOS | 26.2 and later (Vapor 5's minimum); built in CI |
-| iOS, WebAssembly | not supported (Vapor is server-only) |
-| Dependencies | Swift-Liquid `exact: "2.0.0"` and Vapor 5 at revision `88754c7` (5.0.0-beta.4) until the 4.0 rebuild; see [Package.swift](Package.swift) |
+`LiquidVaporExactTemplates` and `LiquidVaporExactRenderer` keep template names' exact UTF-8 spelling in a `LiquidTemplateRegistry`. Use `.standard` for ordinary `Encodable` or `LiquidObject` rendering, or select `.closedSystemV1` and call `renderRich(_:environment:)` with a `LiquidSystemEnvironment`. A profile mismatch throws `LiquidVaporExactError`.
 
-## Qualification history
+Template names are not an authorization boundary. The ordinary bundle rejects ambiguous declarations, but its lookups use Swift `String` identity, so canonically equivalent names (for example `K` and the Kelvin sign) select the same template. Choose templates only from trusted values; see [ADR-004](Documentation/Decisions/ADR-004-PARTIAL-NAME-RELEASE-POLICY.md).
 
-The package was developed against explicit qualification gates. Their records stay in the
-repository as history; they describe earlier dependency graphs, not a release:
+## Example
 
-- [Liquid 2.0 integration](Documentation/Qualification/Liquid2-2026-11-14/STATUS.md): 74 tests each in Debug, Release and ASan
-- [R3 host composition](Documentation/Qualification/R3/STATUS.md), [R2 release policy](Documentation/Qualification/R2/STATUS.md), [R1 baseline](Documentation/Qualification/R1/STATUS.md)
-- [Development host policy example](Development/R2-HostPolicy/README.md): a reviewed middleware stack for error and logging disclosure
-- [Content Collections interface](Documentation/Interfaces/ContentCollections/2026-10-29/END-TO-END-COORDINATION.md)
+[`Examples/VaporServer`](Examples/VaporServer) is a small Vapor 5 server with a layout, a partial and explicit escaping. Run it from its directory:
 
-Default Vapor error responses and logging need a host policy before public deployment; the
-adapter does not install middleware.
+```sh
+cd Examples/VaporServer
+swift run LiquidVaporExample          # listens on 127.0.0.1:8080, set LIQUIDVAPOR_PORT to change
+curl localhost:8080/products
+```
 
-## Contents
+## Versioning
 
-- `Sources/LiquidVapor`: typed encoder, compiled template bundle and Vapor renderer.
-- `Tests/LiquidVaporTests`: Swift Testing contracts, including VaporTesting end-to-end route fixture.
-- `Documentation/Architecture`: semantic constitution, source/storage, encoding, async/rendering, security, limits.
-- `Documentation/Decisions`: ADRs and rejected coupling decisions.
-- `Documentation/Qualification`: acceptance matrix, executable gates, return schema.
-- `Documentation/References`: upstream pins and source-API references.
-- `Examples`: reference application snippet.
-- `Scripts`: packet integrity and static dependency audit.
-- `Evidence`: executed native O0.5 receipts and separately labeled historical evidence.
+The package follows [Semantic Versioning](https://semver.org), and its major version tracks the Vapor major, as in Swift-JSON-Vapor:
+
+| Adapter | Vapor | Branch | Platforms |
+|---|---|---|---|
+| 2.x | 5 | `main` | Linux, macOS 27+ |
+| 1.x | 4 | `vapor4` | Linux, macOS 15+ |
+
+While Vapor 5 is in beta, `main` releases `2.0.0-beta.N`, and a new beta may break the API. `2.0.0` follows Vapor 5.0.0's final release. Changes are listed in [CHANGELOG.md](CHANGELOG.md); decisions in [`Documentation/Decisions`](Documentation/Decisions).
+
+## Development
+
+```sh
+swift build
+swift test
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+
+The earlier qualification records (O0–R4 evidence, return packets, control documents, scripts) were removed from `main`. They remain available at the tag `archive/pre-lean-2026-12`.
 
 ## License
 
-Apache-2.0. Upstreams are third-party packages fetched through SwiftPM; no Swift-Liquid or Vapor source is copied into this package. See `NOTICE` and `THIRD_PARTY_NOTICES.md`.
+Apache-2.0. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

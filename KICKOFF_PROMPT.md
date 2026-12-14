@@ -1,5 +1,0 @@
-# Paste this into the new Codex session
-
-Bootstrap the new independent **Swift-Liquid-Vapor** repository from this ZIP. Read `AGENTS.md`, then `CODEX_KICKOFF.md` and the architecture constitution. Preserve the dependency-free Swift-Liquid core; build only the Vapor 5 adapter. Pinned upstreams: Swift-Liquid 1.3.1 (`fb81cf4...`) and Vapor 5 beta.4 (`88754c7...`), with Swift 6.4.
-
-Run `swift package resolve`, actual Debug/Release builds and `swift test`, including the `VaporTesting.withApp` integration test. Fix compiler/API mismatches without weakening the checked Encodable bridge, source-name admission, cancellation or HTML escaping contracts. Compare the first tests against actual Liquid and Vapor, not the local source-signature shims. Keep all explicit limits and known limitations documented. Start O0 then O1; do not add filesystem/network loaders, Vapor4 support, new Liquid syntax, alternate JSON engines or a SwiftUI app. Return an evidence-bearing ZIP with code diff, precise commits, tools, tests, failures, residual risks and next gate. Never modify Swift-Liquid or Vapor upstream without separate authorization.

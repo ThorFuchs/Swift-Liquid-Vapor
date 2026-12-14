@@ -1,8 +1,0 @@
-{
-  "utc": "2026-10-16T00:40:51.866131+00:00",
-  "own_root_resolve_pid": 36639,
-  "swiftpm_processes": [
-    "36639 36631    02:43  31.8  21440 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package",
-    "44229 44165    00:34   0.0 103616 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build"
-  ]
-}

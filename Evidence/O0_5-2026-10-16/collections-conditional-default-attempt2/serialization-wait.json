@@ -1,9 +1,0 @@
-[
-  {
-    "utc": "2026-10-16T00:49:51.255410+00:00",
-    "elapsed_seconds": 0.06,
-    "active": [
-      "61032 /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build"
-    ]
-  }
-]

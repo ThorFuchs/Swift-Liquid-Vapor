@@ -1,9 +1,0 @@
-{
-  "status": "BLOCKED",
-  "remote": null,
-  "run_id": null,
-  "run_url": null,
-  "runner_group_verified": false,
-  "reason": "No configured Git remote; no approved runner or external run",
-  "actions_performed": []
-}
