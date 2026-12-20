@@ -13,7 +13,7 @@ All notable changes to this package are listed here. The package follows [Semant
 
 ### Changed
 
-- Depend on Swift-Liquid `from: "4.0.0"`, Swift-JSON `from: "1.14.0"` and Vapor `from: "5.0.0-beta.7"` instead of `exact: "2.0.0"` and a beta.4 revision. `Package.resolved` is no longer committed. With Swift-JSON-Vapor, both packages must use the same Swift-JSON major (Swift-JSON-Vapor `2.0.0-beta.1` or `1.x`; `2.0.0-beta.2` needs Swift-JSON 2).
+- Depend on Swift-Liquid `from: "4.0.0"`, Swift-JSON `"1.14.0"..<"3.0.0"` and Vapor `from: "5.0.0-beta.7"` instead of `exact: "2.0.0"` and a beta.4 revision. `Package.resolved` is no longer committed. The adapter builds and passes its tests on Swift-JSON 1.x and 2.x; Swift-Liquid's range decides which major resolves, which matters when an application also uses Swift-JSON-Vapor.
 - `LiquidVaporContextEncoder` is a thin layer over Swift-Liquid 4's `LiquidObject(encoding:)` ([ADR-007](Documentation/Decisions/ADR-007-CONTEXT-THROUGH-LIQUID-JSON-BRIDGE.md), supersedes ADR-002). It takes Swift-JSON `JSONCodingOptions` and a `LiquidJSONNumberPolicy` instead of its own `Limits`. Liquid integers are `Int64`. Encoding failures are `LiquidJSONError` or the model's own error. Dates become ISO 8601 text and `Data` becomes Base64 by default instead of being rejected.
 - The adapter enables none of Vapor's optional package traits.
 - Linux (x86_64, arm64) is the primary platform; macOS 27 or later is supported. CI runs on GitHub-hosted runners.

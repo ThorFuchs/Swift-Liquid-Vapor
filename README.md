@@ -19,10 +19,10 @@
 | Linux | Primary platform (x86_64, arm64) |
 | macOS | 27 or later (Vapor 5's own minimum) |
 | Swift-Liquid | 4.0.0 or later 4.x |
-| Swift-JSON | 1.14.0 or later 1.x (Swift-Liquid's own requirement) |
+| Swift-JSON | 1.14.0 or later, up to 2.x; Swift-Liquid's range decides which major resolves |
 | Vapor | 5.0.0-beta.7 or later 5.x |
 
-iOS, tvOS, watchOS, visionOS and WebAssembly are out of scope: this is a server package. The adapter enables none of Vapor's optional package traits; your application's own Vapor dependency decides which ones are on. Together with [Swift-JSON-Vapor](https://github.com/ThorFuchs/Swift-JSON-Vapor), both packages must use the same Swift-JSON major: Swift-JSON-Vapor `2.0.0-beta.1` and the `1.x` line resolve with this release; Swift-JSON-Vapor `2.0.0-beta.2` needs Swift-JSON 2, which Swift-Liquid 4.0 does not accept yet.
+iOS, tvOS, watchOS, visionOS and WebAssembly are out of scope: this is a server package. The adapter enables none of Vapor's optional package traits; your application's own Vapor dependency decides which ones are on. Together with [Swift-JSON-Vapor](https://github.com/ThorFuchs/Swift-JSON-Vapor), both packages must resolve to the same Swift-JSON major. This adapter accepts Swift-JSON 1.x and 2.x; Swift-Liquid 4.0.0 and 4.0.1 accept only 1.x, so Swift-JSON-Vapor releases on Swift-JSON 2 combine with this package once a Swift-Liquid release accepts Swift-JSON 2.
 
 ## Installation
 
