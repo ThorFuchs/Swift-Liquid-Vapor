@@ -18,4 +18,4 @@ Vapor 4 is the stable, widely deployed version; Vapor 5 is in beta. Swift-JSON-V
 
 - Applications pick the line with their Vapor version, `from: "1.0.0"` or `from: "2.0.0-beta.1"`, as with Swift-JSON-Vapor.
 - The small Vapor-specific code exists twice. When Vapor 4 reaches end of life, `vapor4` stops receiving fixes.
-- The move to Swift-Liquid 4.0 changes how contexts are built. On `main` it lands within the `2.0.0-beta.N` series; on `vapor4` it needs a new major or stays out of `1.x`, decided when Swift-Liquid 4.0 is released.
+- The move to Swift-Liquid 4.0 changes how contexts are built. On `main` it lands within the `2.0.0-beta.N` series; on `vapor4` it needs a new major or stays out of `1.x`, decided when Swift-Liquid 4.0 is released. Decided at that release (2026-12-20): neither line had a tag yet, so both start on Swift-Liquid 4.0 (`2.0.0-beta.1` and `1.0.0`) with the same context encoder ([ADR-007](ADR-007-CONTEXT-THROUGH-LIQUID-JSON-BRIDGE.md)).

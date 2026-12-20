@@ -7,7 +7,7 @@ let package = Package(
     platforms: [.macOS(.v15)],
     dependencies: [
         .package(path: "../.."),
-        .package(url: "https://github.com/vapor/vapor.git", from: "4.122.0"),
+        .package(url: "https://github.com/vapor/vapor.git", from: "4.122.4"),
     ],
     targets: [
         .executableTarget(name: "LiquidVaporExample", dependencies: [

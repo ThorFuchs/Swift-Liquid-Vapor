@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
+import JSON
 import Liquid
 import Testing
+import Vapor
 
 @testable import LiquidVapor
 
-@Suite("Checked Encodable to LiquidObject conversion")
+/// The adapter's contract on top of Swift-Liquid's JSON bridge (ADR-007). The
+/// conversion itself is tested in Swift-Liquid and Swift-JSON.
+@Suite("Encodable models become Liquid contexts through Liquid's JSON bridge")
 struct ContextEncodingTests {
     struct Customer: Encodable {
         let id: Int
@@ -14,11 +18,13 @@ struct ContextEncodingTests {
         let roles: [String]
         let score: Double
     }
+    struct Box<T: Encodable>: Encodable { let value: T }
 
-    @Test func ordinaryModel() throws {
+    @Test func ordinaryModelKeepsMemberOrder() throws {
         let encoded = try LiquidVaporContextEncoder().encode(
             Customer(id: 42, name: "Ada", active: true, roles: ["admin", "author"], score: 0.5)
         )
+        #expect(encoded.entries.map(\.key) == ["id", "name", "active", "roles", "score"])
         #expect(encoded["id"] == .integer(42))
         #expect(encoded["name"] == .string("Ada"))
         #expect(encoded["active"] == .bool(true))
@@ -29,39 +35,57 @@ struct ContextEncodingTests {
     @Test func nestedCollections() throws {
         struct Inner: Encodable { let tags: [String: [Int]] }
         let encoded = try LiquidVaporContextEncoder().encode(Inner(tags: ["first": [1, 2]]))
-        #expect(
-            encoded["tags"]
-                == .object(
-                    LiquidObject([
-                        .init("first", .array([.integer(1), .integer(2)]))
-                    ])))
+        #expect(encoded["tags"] == .object(LiquidObject([.init("first", .array([.integer(1), .integer(2)]))])))
     }
 
     @Test func rejectsNonObjectRoot() {
-        #expect(throws: LiquidVaporError.modelNotKeyed) {
-            try LiquidVaporContextEncoder().encode([1, 2, 3])
+        #expect(throws: LiquidJSONError.self) { try LiquidVaporContextEncoder().encode([1, 2, 3]) }
+    }
+
+    @Test func integersAreExactInt64() throws {
+        let encoder = LiquidVaporContextEncoder()
+        #expect(try encoder.encode(Box(value: Int64.min))["value"] == .integer(.min))
+        #expect(try encoder.encode(Box(value: UInt64(Int64.max)))["value"] == .integer(.max))
+        let error = #expect(throws: LiquidJSONError.self) { try encoder.encode(Box(value: UInt64.max)) }
+        #expect(error?.pointer == "/value")
+    }
+
+    @Test func nearestDoublePolicyIsOptIn() throws {
+        let value = try LiquidVaporContextEncoder(numbers: .nearestDouble).encode(Box(value: UInt64.max))["value"]
+        #expect(value == .number(Double(UInt64.max)))
+    }
+
+    @Test func rejectsNonfiniteNumbers() {
+        for value in [Double.infinity, -.infinity, .nan] {
+            #expect(throws: (any Error).self) { try LiquidVaporContextEncoder().encode(Box(value: value)) }
         }
     }
 
-    @Test func rejectsOverflowingUnsignedInteger() {
-        struct Item: Encodable { let value: UInt64 }
-        #expect(throws: LiquidVaporError.modelNumberOutOfRange("value")) {
-            try LiquidVaporContextEncoder().encode(Item(value: .max))
+    @Test func datesDefaultToISO8601TextThatTheDateFilterReads() throws {
+        let encoded = try LiquidVaporContextEncoder().encode(Box(value: Date(timeIntervalSince1970: 0)))
+        guard case .string(let text) = encoded["value"] else {
+            Issue.record("Expected ISO 8601 text, got \(String(describing: encoded["value"]))")
+            return
         }
+        #expect(text.hasPrefix("1970-01-01T00:00:00"))
     }
 
-    @Test func rejectsNonfiniteDouble() {
-        struct Item: Encodable { let value: Double }
-        #expect(throws: LiquidVaporError.nonfiniteModelNumber("value")) {
-            try LiquidVaporContextEncoder().encode(Item(value: .infinity))
-        }
+    @Test func renderedDatesWorkWithTheDateFilter() async throws {
+        let templates = try LiquidVaporTemplates([.init("page", "{{ value | date: '%Y-%m-%d %H:%M' }}")])
+        let view = try await LiquidVaporRenderer(templates: templates)
+            .render("page", Box(value: Date(timeIntervalSince1970: 86_400 + 3_660)))
+        #expect(String(buffer: view.data) == "1970-01-02 01:01")
     }
 
-    @Test func rejectsFoundationDateUnlessStrategyDefined() {
-        struct Item: Encodable { let date: Date }
-        #expect(throws: LiquidVaporError.unsupportedModelType("Date requires an explicit application strategy")) {
-            try LiquidVaporContextEncoder().encode(Item(date: Date(timeIntervalSince1970: 0)))
-        }
+    @Test func dataDefaultsToBase64() throws {
+        let encoded = try LiquidVaporContextEncoder().encode(Box(value: Data("hi".utf8)))
+        #expect(encoded["value"] == .string("aGk="))
+    }
+
+    @Test func optionsAreForwarded() throws {
+        let options = JSONCodingOptions(dateStrategy: .secondsSince1970)
+        let encoded = try LiquidVaporContextEncoder(options: options).encode(Box(value: Date(timeIntervalSince1970: 60)))
+        #expect(encoded["value"] == .integer(60) || encoded["value"] == .number(60))
     }
 
     @Test func missingOptionalIsNotExplicitNil() throws {
@@ -79,58 +103,24 @@ struct ContextEncodingTests {
         #expect(value["explicitNull"] == .null)
     }
 
-    @Test func duplicateEncodedKeysAreRejected() {
-        struct Duplicate: Encodable {
-            enum Key: String, CodingKey { case value }
-            func encode(to encoder: any Encoder) throws {
-                var keyed = encoder.container(keyedBy: Key.self)
-                try keyed.encode("one", forKey: .value)
-                try keyed.encode("two", forKey: .value)
-            }
-        }
-        #expect(throws: LiquidVaporError.duplicateModelKey("value")) {
-            try LiquidVaporContextEncoder().encode(Duplicate())
-        }
+    @Test func modelErrorsPassThrough() {
+        struct Sentinel: Error, Equatable {}
+        struct Throwing: Encodable { func encode(to encoder: any Encoder) throws { throw Sentinel() } }
+        #expect(throws: Sentinel()) { try LiquidVaporContextEncoder().encode(Throwing()) }
     }
 
-    @Test func unicodeScalarDistinctKeysSurviveEncoding() throws {
-        struct Keys: Encodable {
-            struct Key: CodingKey {
-                let stringValue: String
-                var intValue: Int? { nil }
-                init(_ value: String) { stringValue = value }
-                init?(stringValue: String) { self.init(stringValue) }
-                init?(intValue: Int) { return nil }
-            }
-            func encode(to encoder: any Encoder) throws {
-                var keyed = encoder.container(keyedBy: Key.self)
-                try keyed.encode(1, forKey: .init("é"))
-                try keyed.encode(2, forKey: .init("e\u{301}"))
-            }
-        }
-        let result = try LiquidVaporContextEncoder().encode(Keys())
-        #expect(result.entries.count == 2)
-        #expect(result["é"] == 1)
-        #expect(result["e\u{301}"] == 2)
-        #expect(!result.entries[0].key.utf8.elementsEqual(result.entries[1].key.utf8))
+    @Test func limitsComeFromTheCodingOptions() {
+        var limits = JSONLimits.balanced
+        limits[.stringBytes] = 3
+        let encoder = LiquidVaporContextEncoder(options: .init(limits: limits))
+        #expect(throws: LiquidJSONError.self) { try encoder.encode(Box(value: "long")) }
     }
 
-    @Test func finiteNodeAndStringQuotas() {
-        struct Item: Encodable { let name: String }
-        #expect(throws: LiquidVaporError.modelStringCapacityExceeded) {
-            try LiquidVaporContextEncoder(limits: .init(maxUTF8Bytes: 3)).encode(Item(name: "long"))
+    @Test func cancelledConversion() async {
+        let task = Task {
+            withUnsafeCurrentTask { $0?.cancel() }
+            return try LiquidVaporContextEncoder().encode(Box(value: 1))
         }
-        #expect(throws: LiquidVaporError.modelValueCapacityExceeded) {
-            try LiquidVaporContextEncoder(limits: .init(maxNodes: 1)).encode(Item(name: "a"))
-        }
-    }
-
-    @Test func invalidLimits() {
-        #expect(throws: LiquidVaporError.invalidEncodingConfiguration) {
-            try LiquidVaporContextEncoder(limits: .init(maxNodes: 0)).encode(
-                Customer(
-                    id: 0, name: "X", active: true, roles: [], score: 0.0
-                ))
-        }
+        await #expect(throws: CancellationError.self) { try await task.value }
     }
 }

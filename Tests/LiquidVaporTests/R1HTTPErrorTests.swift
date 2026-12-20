@@ -83,7 +83,7 @@ struct R1HTTPErrorTests {
             }
             app.middleware.use(app.sessions.middleware)
             let names = ["missing", "strict", "partial", "host", "cancel", "encoding", "overflow", "nonfinite",
-                         "date", "data", "decimal", "wrong-kind", "source-capacity", "output-capacity", "abort"]
+                         "wrong-kind", "source-capacity", "output-capacity", "abort"]
             for name in names {
                 app.get([.constant(name)]) { req async throws -> View in
                     req.auth.login(Principal(secret: Self.secrets[3]))
@@ -97,9 +97,6 @@ struct R1HTTPErrorTests {
                     case "encoding": return try await renderer.render("value", ThrowingModel())
                     case "overflow": return try await renderer.render("value", Model(value: UInt64.max))
                     case "nonfinite": return try await renderer.render("value", Model(value: Double.infinity))
-                    case "date": return try await renderer.render("value", Model(value: Date(timeIntervalSince1970: 0)))
-                    case "data": return try await renderer.render("value", Model(value: Data(Self.secrets[5].utf8)))
-                    case "decimal": return try await renderer.render("value", Model(value: Decimal(1)))
                     case "wrong-kind": return try await renderer.render("value", [Self.secrets[5]])
                     case "source-capacity": return try await sourceLimited.render("small", Model(value: Self.secrets[5]))
                     case "output-capacity": return try await outputLimited.render("small", Model(value: Self.secrets[5]))
