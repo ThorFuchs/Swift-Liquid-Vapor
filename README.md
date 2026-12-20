@@ -9,7 +9,7 @@
 
 `LiquidVapor` is a Vapor `ViewRenderer` for Shopify Liquid templates. It is an opt-in companion for Vapor applications that want Liquid templates; it does not replace Leaf or change Vapor's defaults.
 
-> **Status:** pre-release, tracking Vapor 5's beta. No version has been tagged yet; the first release will be `2.0.0-beta.1`. For Vapor 4, see the [`vapor4` branch](https://github.com/ThorFuchs/Swift-Liquid-Vapor/tree/vapor4) (`1.x`). CI tests on Linux (x86_64, arm64) and builds on macOS with Swift 6.4, Swift-Liquid 3.0.0 or later and Vapor 5.0.0-beta.6. A move to Swift-Liquid 4.0, whose template contexts are [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) values, follows after that release.
+> **Status:** `2.0.0-beta.1`, tracking Vapor 5's beta. For Vapor 4, see the [`vapor4` branch](https://github.com/ThorFuchs/Swift-Liquid-Vapor/tree/vapor4) (`1.x`). CI tests on Linux (x86_64, arm64) and builds on macOS with Swift 6.4, Swift-Liquid 4.0.0 or later and Vapor 5.0.0-beta.7.
 
 ## Requirements
 
@@ -18,20 +18,13 @@
 | Swift | 6.4, Swift 6 language mode |
 | Linux | Primary platform (x86_64, arm64) |
 | macOS | 27 or later (Vapor 5's own minimum) |
-| Swift-Liquid | 3.0.0 or later 3.x |
-| Vapor | 5.0.0-beta.6 or later 5.x |
+| Swift-Liquid | 4.0.0 or later 4.x |
+| Swift-JSON | 1.14.0 or later 1.x (Swift-Liquid's own requirement) |
+| Vapor | 5.0.0-beta.7 or later 5.x |
 
-iOS, tvOS, watchOS, visionOS and WebAssembly are out of scope: this is a server package. The adapter enables none of Vapor's optional package traits; your application's own Vapor dependency decides which ones are on. It resolves together with [Swift-JSON-Vapor](https://github.com/ThorFuchs/Swift-JSON-Vapor).
+iOS, tvOS, watchOS, visionOS and WebAssembly are out of scope: this is a server package. The adapter enables none of Vapor's optional package traits; your application's own Vapor dependency decides which ones are on. Together with [Swift-JSON-Vapor](https://github.com/ThorFuchs/Swift-JSON-Vapor), both packages must use the same Swift-JSON major: Swift-JSON-Vapor `2.0.0-beta.1` and the `1.x` line resolve with this release; Swift-JSON-Vapor `2.0.0-beta.2` needs Swift-JSON 2, which Swift-Liquid 4.0 does not accept yet.
 
 ## Installation
-
-Until `2.0.0-beta.1` is tagged, depend on the `main` branch:
-
-```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Liquid-Vapor.git", branch: "main"),
-```
-
-After the first release:
 
 ```swift
 .package(url: "https://github.com/ThorFuchs/Swift-Liquid-Vapor.git", from: "2.0.0-beta.1"),   // Vapor 5
@@ -69,7 +62,7 @@ Vapor 5 selects the view renderer when the application is created. Templates are
 
 ## Context and escaping
 
-- `LiquidVaporContextEncoder` turns an `Encodable` model into a Liquid context. The root must be keyed. Duplicate keys, integers outside `Int`, non-finite numbers and `Date`, `Data` or `Decimal` without an explicit strategy are errors, not silent conversions. Model size and depth are bounded.
+- `LiquidVaporContextEncoder` turns an `Encodable` model into a Liquid context with Swift-Liquid's JSON bridge (`LiquidObject(encoding:)`, [ADR-007](Documentation/Decisions/ADR-007-CONTEXT-THROUGH-LIQUID-JSON-BRIDGE.md)). The model must encode as an object. Integers must fit `Int64` and non-finite numbers are errors (`LiquidJSONError` with the value's JSON Pointer), not silent conversions. Dates become ISO 8601 text that Liquid's `date` filter reads, `Data` becomes Base64. Pass your own Swift-JSON `JSONCodingOptions` (limits, date and data strategy) or number policy to change that: `LiquidVaporRenderer(templates: templates, encoder: .init(options: options))`.
 - Applications that already build a `LiquidObject` call `renderLiquid(_:context:)`.
 - Request data, headers, cookies and session data never reach a template unless you encode them.
 - Liquid output is **not** HTML-escaped automatically, even though Vapor answers `text/html`. Use `| escape` for every value that is not trusted HTML.

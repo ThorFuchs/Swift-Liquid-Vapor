@@ -10,19 +10,23 @@ let package = Package(
         .library(name: "LiquidVapor", targets: ["LiquidVapor"])
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "3.0.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.0"),
+        // Named directly because the public API exposes Swift-JSON's coding options.
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "1.14.0"),
         // The adapter needs none of Vapor's optional traits. Applications keep
         // Vapor's default traits through their own Vapor dependency.
-        .package(url: "https://github.com/vapor/vapor.git", from: "5.0.0-beta.6", traits: [])
+        .package(url: "https://github.com/vapor/vapor.git", from: "5.0.0-beta.7", traits: [])
     ],
     targets: [
         .target(name: "LiquidVapor", dependencies: [
             .product(name: "Liquid", package: "Swift-Liquid"),
+            .product(name: "JSON", package: "Swift-JSON"),
             .product(name: "Vapor", package: "vapor")
         ]),
         .testTarget(name: "LiquidVaporTests", dependencies: [
             "LiquidVapor",
             .product(name: "Liquid", package: "Swift-Liquid"),
+            .product(name: "JSON", package: "Swift-JSON"),
             .product(name: "Vapor", package: "vapor"),
             .product(name: "VaporTesting", package: "vapor")
         ], resources: [.copy("Fixtures")])
