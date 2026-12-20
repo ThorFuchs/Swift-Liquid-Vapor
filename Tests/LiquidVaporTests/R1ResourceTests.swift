@@ -5,6 +5,7 @@ import Darwin
 import Glibc
 #endif
 import Foundation
+import JSON
 import Liquid
 import LiquidVapor
 import Testing
@@ -57,9 +58,11 @@ struct R1ResourceTests {
         let source = "{{ value }}"
         let templates = try LiquidVaporTemplates([.init("root", source)])
         for delta in [-1, 0, 1] {
-            let encoder = LiquidVaporContextEncoder(limits: .init(maxUTF8Bytes: 5 + byteCount + delta))
+            var limits = JSONLimits.balanced
+            limits[.stringBytes] = UInt64(byteCount + delta)
+            let encoder = LiquidVaporContextEncoder(options: .init(limits: limits))
             if delta < 0 {
-                #expect(throws: LiquidVaporError.modelStringCapacityExceeded) { try encoder.encode(Model(value: text)) }
+                #expect(throws: LiquidJSONError.self) { try encoder.encode(Model(value: text)) }
             } else {
                 #expect(try encoder.encode(Model(value: text))["value"] == .string(text))
             }
