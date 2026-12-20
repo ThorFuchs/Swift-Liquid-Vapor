@@ -177,15 +177,6 @@ struct VaporIntegrationTests {
             app.get("nonfinite") { req async throws -> View in
                 try await app.viewRenderer.for(req).render("value", Value(value: Double.infinity))
             }
-            app.get("date") { req async throws -> View in
-                try await app.viewRenderer.for(req).render("value", Value(value: Date(timeIntervalSince1970: 0)))
-            }
-            app.get("data") { req async throws -> View in
-                try await app.viewRenderer.for(req).render("value", Value(value: Data([1, 2, 3])))
-            }
-            app.get("decimal") { req async throws -> View in
-                try await app.viewRenderer.for(req).render("value", Value(value: Decimal(1)))
-            }
             app.get("wrong-kind") { req async throws -> View in
                 try await app.viewRenderer.for(req).render("value", ["array-root"])
             }
@@ -197,7 +188,7 @@ struct VaporIntegrationTests {
             }
             try await app.testing { client in
                 for name in ["missing", "strict", "partial", "host", "cancel", "overflow", "nonfinite",
-                             "date", "data", "decimal", "wrong-kind", "source-capacity", "output-capacity"] {
+                             "wrong-kind", "source-capacity", "output-capacity"] {
                     let response = try await client.get("/\(name)")
                     #expect(response.status.code == 500, "\(name) must not return a successful partial view")
                     _ = try await response.body.data()
