@@ -4,6 +4,12 @@ All notable changes to this package are listed here. The package follows [Semant
 
 ## Unreleased
 
+## 1.1.0 (2026-12-21)
+
+### Changed
+
+- Accept Swift-JSON `"1.14.0"..<"3.0.0"` instead of 1.x only, and require Swift-Liquid `from: "4.0.2"`, the first Swift-Liquid release that admits Swift-JSON 2. The adapter now resolves together with Swift-JSON-Vapor 1.1.0 (Swift-JSON 2) as well as 1.0.0 (Swift-JSON 1.x). No API or rendering change; CI tests Swift-JSON 2 and 1.14.0.
+
 ## 1.0.0 (2026-12-20)
 
 ### Added
