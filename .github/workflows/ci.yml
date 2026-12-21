@@ -40,6 +40,25 @@ jobs:
         working-directory: Examples/VaporServer
         run: swift build
 
+  swift-json-1:
+    name: Linux x86_64 / Swift-JSON 1.x
+    # The manifest admits Swift-JSON 1.14.0..<3.0.0 and a fresh resolve picks 2.x above.
+    # This job pins the 1.x floor so applications still on Swift-JSON 1.x stay covered.
+    runs-on: ubuntu-24.04
+    container: swift:6.4-noble
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Resolve Swift-JSON 1.14.0
+        run: |
+          swift package resolve
+          swift package resolve swift-json --version 1.14.0
+          grep -A4 '"identity" : "swift-json"' Package.resolved | grep -F '"version" : "1.14.0"'
+      - name: Build and test (debug)
+        run: swift test --force-resolved-versions
+
   macos:
     name: macOS
     # The xcode-27 image has few runners. The adapter has no platform-specific code,

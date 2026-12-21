@@ -9,7 +9,7 @@
 
 `LiquidVapor` is a Vapor `ViewRenderer` for Shopify Liquid templates. It is an opt-in companion for Vapor applications that want Liquid templates; it does not replace Leaf or change Vapor's defaults.
 
-> **Status:** `1.0.0`, the Vapor 4 line (`1.x`, branch `vapor4`). For Vapor 5, use [`main`](https://github.com/ThorFuchs/Swift-Liquid-Vapor) (`2.x`). CI tests on Linux (x86_64, arm64) and builds on macOS with Swift 6.4, Swift-Liquid 4.0.0 or later and Vapor 4.122.4 or later.
+> **Status:** `1.1.0`, the Vapor 4 line (`1.x`, branch `vapor4`). For Vapor 5, use [`main`](https://github.com/ThorFuchs/Swift-Liquid-Vapor) (`2.x`). CI tests on Linux (x86_64, arm64) and builds on macOS with Swift 6.4, Swift-Liquid 4.0.2 or later and Vapor 4.122.4 or later, on Swift-JSON 2.x and 1.14.0.
 
 ## Requirements
 
@@ -18,17 +18,17 @@
 | Swift | 6.4, Swift 6 language mode |
 | Linux | Primary platform (x86_64, arm64) |
 | macOS | 15 or later |
-| Swift-Liquid | 4.0.0 or later 4.x |
-| Swift-JSON | 1.14.0 or later 1.x (Swift-Liquid's own requirement) |
+| Swift-Liquid | 4.0.2 or later 4.x |
+| Swift-JSON | 1.14.0 or later, up to 2.x; both majors are tested |
 | Vapor | 4.122.4 or later 4.x |
 
-iOS, tvOS, watchOS, visionOS and WebAssembly are out of scope: this is a server package. It resolves together with the `1.x` line of [Swift-JSON-Vapor](https://github.com/ThorFuchs/Swift-JSON-Vapor); both use Swift-JSON 1.x.
+iOS, tvOS, watchOS, visionOS and WebAssembly are out of scope: this is a server package. It resolves together with the `1.x` line of [Swift-JSON-Vapor](https://github.com/ThorFuchs/Swift-JSON-Vapor) on either Swift-JSON major: Swift-JSON-Vapor 1.1.0 (Swift-JSON 2) or 1.0.0 (Swift-JSON 1.x).
 
 ## Installation
 
 ```swift
 .package(url: "https://github.com/ThorFuchs/Swift-Liquid-Vapor.git", from: "2.0.0-beta.1"),   // Vapor 5
-.package(url: "https://github.com/ThorFuchs/Swift-Liquid-Vapor.git", from: "1.0.0"),          // Vapor 4
+.package(url: "https://github.com/ThorFuchs/Swift-Liquid-Vapor.git", from: "1.1.0"),          // Vapor 4
 ```
 
 Then add the product to your target:
