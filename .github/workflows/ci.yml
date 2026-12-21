@@ -55,7 +55,7 @@ jobs:
         run: |
           swift package resolve
           swift package resolve swift-json --version 1.14.0
-          grep -A4 '"identity" : "swift-json"' Package.resolved | grep -F '"version" : "1.14.0"'
+          grep -A6 '"identity" : "swift-json"' Package.resolved | grep -F '"version" : "1.14.0"'
       - name: Build and test (debug)
         run: swift test --force-resolved-versions
 
