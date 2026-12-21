@@ -9,7 +9,7 @@
 
 `LiquidVapor` is a Vapor `ViewRenderer` for Shopify Liquid templates. It is an opt-in companion for Vapor applications that want Liquid templates; it does not replace Leaf or change Vapor's defaults.
 
-> **Status:** `2.0.0-beta.1`, tracking Vapor 5's beta. For Vapor 4, see the [`vapor4` branch](https://github.com/ThorFuchs/Swift-Liquid-Vapor/tree/vapor4) (`1.x`). CI tests on Linux (x86_64, arm64) and builds on macOS with Swift 6.4, Swift-Liquid 4.0.0 or later and Vapor 5.0.0-beta.7.
+> **Status:** `2.0.0-beta.1`, tracking Vapor 5's beta. For Vapor 4, see the [`vapor4` branch](https://github.com/ThorFuchs/Swift-Liquid-Vapor/tree/vapor4) (`1.x`). CI tests on Linux (x86_64, arm64) and builds on macOS with Swift 6.4, Swift-Liquid 4.0.2 or later and Vapor 5.0.0-beta.7, on Swift-JSON 2.x and 1.14.0.
 
 ## Requirements
 
@@ -18,11 +18,11 @@
 | Swift | 6.4, Swift 6 language mode |
 | Linux | Primary platform (x86_64, arm64) |
 | macOS | 27 or later (Vapor 5's own minimum) |
-| Swift-Liquid | 4.0.0 or later 4.x |
-| Swift-JSON | 1.14.0 or later, up to 2.x; Swift-Liquid's range decides which major resolves |
+| Swift-Liquid | 4.0.2 or later 4.x |
+| Swift-JSON | 1.14.0 or later, up to 2.x; both majors are tested |
 | Vapor | 5.0.0-beta.7 or later 5.x |
 
-iOS, tvOS, watchOS, visionOS and WebAssembly are out of scope: this is a server package. The adapter enables none of Vapor's optional package traits; your application's own Vapor dependency decides which ones are on. Together with [Swift-JSON-Vapor](https://github.com/ThorFuchs/Swift-JSON-Vapor), both packages must resolve to the same Swift-JSON major. This adapter accepts Swift-JSON 1.x and 2.x; Swift-Liquid 4.0.0 and 4.0.1 accept only 1.x, so Swift-JSON-Vapor releases on Swift-JSON 2 combine with this package once a Swift-Liquid release accepts Swift-JSON 2.
+iOS, tvOS, watchOS, visionOS and WebAssembly are out of scope: this is a server package. The adapter enables none of Vapor's optional package traits; your application's own Vapor dependency decides which ones are on. Together with [Swift-JSON-Vapor](https://github.com/ThorFuchs/Swift-JSON-Vapor), both packages must resolve to the same Swift-JSON major. This adapter and Swift-Liquid 4.0.2 accept Swift-JSON 1.x and 2.x, so it combines with Swift-JSON-Vapor 2.0.0-beta.3 (Swift-JSON 2) as well as with releases on Swift-JSON 1.x.
 
 ## Installation
 

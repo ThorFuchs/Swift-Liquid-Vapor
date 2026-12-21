@@ -10,9 +10,9 @@ let package = Package(
         .library(name: "LiquidVapor", targets: ["LiquidVapor"])
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.2"),
         // Named directly because the public API exposes Swift-JSON's coding options.
-        // Both majors work; Swift-Liquid's own range decides which one resolves.
+        // Both majors work (CI tests 2.x and 1.14.0); Swift-Liquid 4.0.2 admits both.
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", "1.14.0"..<"3.0.0"),
         // The adapter needs none of Vapor's optional traits. Applications keep
         // Vapor's default traits through their own Vapor dependency.
