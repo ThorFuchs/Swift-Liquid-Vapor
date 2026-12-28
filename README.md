@@ -62,7 +62,7 @@ app.get("home") { request async throws -> View in
 
 ## Context and escaping
 
-- `LiquidVaporContextEncoder` turns an `Encodable` model into a Liquid context with Swift-Liquid's JSON bridge (`LiquidObject(encoding:)`, [ADR-007](Documentation/Decisions/ADR-007-CONTEXT-THROUGH-LIQUID-JSON-BRIDGE.md)). The model must encode as an object. Integers must fit `Int64` and non-finite numbers are errors (`LiquidJSONError` with the value's JSON Pointer), not silent conversions. Dates become ISO 8601 text that Liquid's `date` filter reads, `Data` becomes Base64. Pass your own Swift-JSON `JSONCodingOptions` (limits, date and data strategy) or number policy to change that: `LiquidVaporRenderer(templates: templates, encoder: .init(options: options))`.
+- `LiquidVaporContextEncoder` turns an `Encodable` model into a Liquid context with Swift-Liquid's JSON bridge (`LiquidObject(encoding:)`, [ADR-007](Documentation/Decisions/ADR-007-CONTEXT-THROUGH-LIQUID-JSON-BRIDGE.md)). The model must encode as an object. Integers must fit `Int64` and non-finite numbers are errors (a Liquid JSON conversion failure with the value's JSON Pointer), not silent conversions. Dates become ISO 8601 text that Liquid's `date` filter reads, `Data` becomes Base64. Pass your own Swift-JSON `JSONCodingOptions` (limits, date and data strategy) or number policy to change that: `LiquidVaporRenderer(templates: templates, encoder: .init(options: options))`.
 - Applications that already build a `LiquidObject` call `renderLiquid(_:context:)`.
 - Request data, headers, cookies and session data never reach a template unless you encode them.
 - Liquid output is **not** HTML-escaped automatically, even though Vapor answers `text/html`. Use `| escape` for every value that is not trusted HTML.

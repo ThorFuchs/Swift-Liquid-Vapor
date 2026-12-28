@@ -32,9 +32,9 @@ public struct LiquidVaporContextEncoder: Sendable {
     }
 
     /// Encodes `value` and converts it into a Liquid object.
-    /// - Throws: `LiquidJSONError` (also when the model does not encode as an
-    ///   object, naming the JSON Pointer of a rejected number), the model's own
-    ///   error, or `CancellationError`.
+    /// - Throws: A Liquid JSON conversion failure (also when the model does not
+    ///   encode as an object, naming the JSON Pointer of a rejected number), the
+    ///   model's own error, or `CancellationError`.
     public func encode<T: Encodable>(_ value: T) throws -> LiquidObject {
         try Task.checkCancellation()
         let object = try LiquidObject(encoding: value, options: options, numbers: numbers)
