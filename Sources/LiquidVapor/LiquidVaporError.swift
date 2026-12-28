@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
 
-/// Adapter-only errors for template bundles. Native Liquid (including
-/// `LiquidJSONError` from context encoding), Vapor, model and cancellation
-/// failures pass through unchanged.
+/// Adapter-only errors for template bundles. Native Liquid failures (including
+/// JSON conversion failures from context encoding), Vapor, model and
+/// cancellation failures pass through unchanged.
 public enum LiquidVaporError: Error, Sendable, Equatable, CustomStringConvertible {
     case emptyTemplateName
     case invalidTemplateName(String)
