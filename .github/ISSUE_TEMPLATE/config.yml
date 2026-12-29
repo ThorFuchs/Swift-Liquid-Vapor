@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/ThorFuchs/Swift-Liquid-Vapor/security/advisories/new
+    about: Use private vulnerability reporting for anything security-sensitive.
+  - name: Problem in Swift-Liquid itself (parsing, filters, tags, output)
+    url: https://github.com/ThorFuchs/Swift-Liquid/issues
+    about: Report it to Swift-Liquid when it also happens without Vapor.
+  - name: Documentation
+    url: https://github.com/ThorFuchs/Swift-Liquid-Vapor#readme
+    about: Installation, usage and an example server.

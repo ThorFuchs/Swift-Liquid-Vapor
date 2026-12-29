@@ -28,7 +28,7 @@ iOS, tvOS, watchOS, visionOS and WebAssembly are out of scope: this is a server 
 
 ```swift
 .package(url: "https://github.com/ThorFuchs/Swift-Liquid-Vapor.git", from: "2.0.0-beta.1"),   // Vapor 5
-.package(url: "https://github.com/ThorFuchs/Swift-Liquid-Vapor.git", from: "1.0.0"),          // Vapor 4
+.package(url: "https://github.com/ThorFuchs/Swift-Liquid-Vapor.git", from: "1.1.0"),          // Vapor 4
 ```
 
 Then add the product to your target:
@@ -102,7 +102,7 @@ swift build
 swift test
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). Questions and help: [SUPPORT.md](SUPPORT.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md). Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 The earlier qualification records (O0–R4 evidence, return packets, control documents, scripts) were removed from `main`. They remain available at the tag `archive/pre-lean-2026-12`.
 
