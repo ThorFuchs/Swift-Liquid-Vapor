@@ -4,7 +4,7 @@ Thank you for helping. Bug reports, documentation fixes and focused improvements
 
 ## Report a problem
 
-Open a GitHub issue with:
+Open a [GitHub issue](https://github.com/ThorFuchs/Swift-Liquid-Vapor/issues/new/choose) with:
 - the package versions from `Package.resolved` (Swift-Liquid, Vapor);
 - your OS, architecture and `swift --version`;
 - a minimal template and model that reproduce the problem, and what you expected.

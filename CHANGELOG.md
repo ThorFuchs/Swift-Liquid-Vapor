@@ -4,6 +4,9 @@ All notable changes to this package are listed here. The package follows [Semant
 
 ## Unreleased
 
+- Issue forms, pull request template, support and conduct documents.
+- README: the Vapor 4 line installs from `1.1.0`.
+
 ## 2.0.0-beta.1 (2026-12-21)
 
 ### Added
