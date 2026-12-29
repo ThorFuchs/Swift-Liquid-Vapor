@@ -1,4 +1,10 @@
-# Swift-Liquid-Vapor
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Documentation/Identity/dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="Documentation/Identity/light.svg">
+    <img alt="Swift Liquid Vapor" src="Documentation/Identity/light.png" width="100%">
+  </picture>
+</h1>
 
 **Liquid templates as Vapor 5 views, built on [Swift-Liquid](https://github.com/ThorFuchs/Swift-Liquid).**
 
@@ -10,6 +16,8 @@
 `LiquidVapor` is a Vapor `ViewRenderer` for Shopify Liquid templates. It is an opt-in companion for Vapor applications that want Liquid templates; it does not replace Leaf or change Vapor's defaults.
 
 > **Status:** `2.0.0-beta.1`, tracking Vapor 5's beta. For Vapor 4, see the [`vapor4` branch](https://github.com/ThorFuchs/Swift-Liquid-Vapor/tree/vapor4) (`1.x`). CI tests on Linux (x86_64, arm64) and builds on macOS with Swift 6.4, Swift-Liquid 4.0.2 or later and Vapor 5.0.0-beta.7, on Swift-JSON 2.x and 1.14.0.
+
+[Example server](Examples/VaporServer) · [Changelog](CHANGELOG.md) · [Hummingbird sibling](https://github.com/ThorFuchs/Swift-Liquid-Hummingbird)
 
 ## Requirements
 

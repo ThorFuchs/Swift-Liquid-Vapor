@@ -1,0 +1,19 @@
+{
+  "repository": "Swift-Liquid-Vapor",
+  "name": "Liquid Vapor",
+  "title": "Swift Liquid Vapor: Liquid templates as Vapor views",
+  "description": "Liquid templates as Vapor views. Parsed once at startup, rendered with your Codable models.",
+  "family": "liquid",
+  "mark": "M16 5.5C20 11 24 16 24 20.300A8 8 0 0 1 8 20.300C8 16 12 11 16 5.500zM12.200 20.500C12.200 22.700 13.800 24.300 16 24.500",
+  "nav": [["#get-started", "Get started"], ["#how", "How it behaves"], ["#documentation", "Documentation"]],
+  "docs": {
+    "command": ["Documentation/Site/build-docs.sh"],
+    "archives": ".build/docs",
+    "modules": ["LiquidVapor"]
+  },
+  "outputs": {
+    "page": ["python3", "Documentation/Site/Example/ask.py", "/"],
+    "typo": ["python3", "Documentation/Site/Example/ask.py", "/typo"]
+  },
+  "prereleases": true
+}

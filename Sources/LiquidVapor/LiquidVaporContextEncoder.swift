@@ -8,7 +8,7 @@ import Liquid
 /// The conversion is Swift-Liquid's own JSON bridge, `LiquidObject(encoding:)`:
 /// Swift-JSON's `JSONValueEncoder` builds the value without reflection, and
 /// Liquid converts it under a number policy (ADR-007). The model must encode
-/// as an object. With the default ``LiquidJSONNumberPolicy/standard`` policy,
+/// as an object. With the default `LiquidJSONNumberPolicy.standard` policy,
 /// integers must fit `Int64` and non-finite numbers are errors; nothing is
 /// rounded or dropped silently. Model size and depth are bounded by
 /// `options.limits`.

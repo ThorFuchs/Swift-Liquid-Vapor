@@ -1,0 +1,105 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Vapor 5 beta · Swift 6.4 · Linux and macOS</p>
+      <h1 id="hero-title">Liquid templates as Vapor views.</h1>
+      <p class="lead">Swift Liquid Vapor is a view renderer for Vapor 5. It turns <a href="https://thorfuchs.github.io/Swift-Liquid/">Liquid</a> templates and your Swift models into HTML pages. Your routes call <code>render</code> as they do with any other renderer.</p>
+      <p class="actions">
+        <a class="button primary" href="#get-started">Get started</a>
+        <a class="button" href="#documentation">Documentation</a>
+      </p>
+      <dl class="release-facts" aria-label="Documented source">
+        <div><dt>Version</dt><dd>{{version_link}}</dd></div>
+        <div><dt>Commit</dt><dd><a href="{{repo_url}}/tree/{{sha}}"><code>{{sha_short}}</code></a></dd></div>
+        <div><dt>Licence</dt><dd><a href="{{repo_url}}/blob/{{sha}}/LICENSE">Apache 2.0</a></dd></div>
+      </dl>
+    </div>
+    <figure class="hero-art">
+      <svg viewBox="0 0 560 330" role="img" aria-label="A Liquid template and your Swift model become the page that Vapor sends.">
+        <path class="art-line" d="M250 88H300V130M250 242H300V200M390 165H424"/>
+        <rect class="art-box" x="10" y="34" width="240" height="108" rx="12"/>
+        <text class="art-label" x="30" y="62">Template</text>
+        <text x="30" y="92">&lt;h1&gt;{{ title</text>
+        <text x="30" y="118">  | escape }}&lt;/h1&gt;</text>
+        <rect class="art-box" x="10" y="188" width="240" height="108" rx="12"/>
+        <text class="art-label" x="30" y="216">Swift model</text>
+        <text x="30" y="246">Page(title:</text>
+        <text x="30" y="272">  "Tea &amp; cake")</text>
+        <rect class="art-fill" x="270" y="130" width="120" height="70" rx="12"/><text class="art-on" x="330" y="170" text-anchor="middle">Renderer</text>
+        <rect class="art-soft" x="424" y="112" width="126" height="106" rx="12"/>
+        <text class="art-label" x="440" y="140">Response</text>
+        <text x="440" y="170">200 OK</text>
+        <text x="440" y="196">text/html</text>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt" id="get-started" aria-labelledby="start-title">
+  <div class="wrap">
+    <h2 id="start-title">Get started</h2>
+    <p class="section-lead">This is a complete server. It was built and started for this page, and the answers below are its own.</p>
+    <div class="steps">
+      <div>
+        <h3>1. Add the package</h3>
+        {{code|install|Package.swift|.package(url: "{{repo_url}}.git", from: "{{version}}")
+
+// in your target
+.product(name: "LiquidVapor", package: "Swift-Liquid-Vapor")}}
+        <h3>2. Write a template</h3>
+        <p>A page and a part that it renders for every product.</p>
+        {{file|products|Templates/products.liquid|Example/Templates/products.liquid}}
+        {{file|product|Templates/product.liquid|Example/Templates/product.liquid}}
+      </div>
+      <div>
+        <h3>3. Render it from a route</h3>
+        {{file|server|main.swift|Example/Sources/Server/main.swift}}
+      </div>
+    </div>
+    <div class="pair">
+      <div>
+        <h3>The page</h3>
+        <p>The name with <code>&lt;cake&gt;</code> arrives as text, because the template uses <code>| escape</code>. Other headers are left out here.</p>
+      </div>
+      {{output|page-out|Answer of {{version}}|page}}
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title">How it behaves</h2>
+    <div class="table-wrap">
+    <table class="facts-table">
+      <thead><tr><th scope="col">Topic</th><th scope="col">What you get</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Templates</th><td>You pass the text of each template at the start. All of them are parsed once. The adapter itself never reads files.</td></tr>
+        <tr><th scope="row">Data</th><td>Any <code>Encodable</code> model that encodes as an object. A number that doesn't fit is an error, not a changed value.</td></tr>
+        <tr><th scope="row">Requests</th><td>A template sees only what your route passes. Headers, cookies and sessions never get in on their own.</td></tr>
+        <tr><th scope="row">Escaping</th><td>Liquid doesn't escape HTML on its own. Write <code>| escape</code> for every value that isn't trusted HTML.</td></tr>
+        <tr><th scope="row">Dates</th><td>Dates become ISO 8601 text, which the <code>date</code> filter of Liquid reads.</td></tr>
+        <tr><th scope="row">Vapor 4</th><td>Version 1.x is for Vapor 4. It lives on the <a href="{{repo_url}}/tree/vapor4">branch vapor4</a>.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="pair">
+      <div>
+        <h3>A mistake never sends half a page</h3>
+        <p>The route <code>/typo</code> in the example asks for a template that doesn't exist. Rendering throws, and Vapor answers with an error instead of the page. It names the reason while you develop, and hides it in the release environment.</p>
+      </div>
+      {{output|typo-out|Answer of {{version}}|typo}}
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="documentation" aria-labelledby="docs-title">
+  <div class="wrap">
+    <h2 id="docs-title">Documentation</h2>
+    <ul class="modules">
+      <li><a class="name" href="LiquidVapor/documentation/liquidvapor/">LiquidVapor</a><p>Every public type.</p></li>
+      <li><a class="name" href="{{repo_url}}/tree/{{sha}}/Examples/VaporServer">Example server</a><p>A small site with a layout and a part for each product.</p></li>
+      <li><a class="name" href="https://thorfuchs.github.io/Swift-Liquid/">Swift Liquid</a><p>The template language: tags, filters, numbers and limits.</p></li>
+    </ul>
+    <p class="note">This is an independent package. It isn't part of the Vapor project. It is an option next to Leaf, not a replacement. For Hummingbird, see <a href="https://thorfuchs.github.io/Swift-Liquid-Hummingbird/">Swift Liquid Hummingbird</a>. For exact JSON in the same app, see <a href="https://thorfuchs.github.io/Swift-JSON-Vapor/">Swift JSON Vapor</a>.</p>
+  </div>
+</section>

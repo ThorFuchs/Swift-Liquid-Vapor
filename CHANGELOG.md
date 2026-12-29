@@ -4,6 +4,8 @@ All notable changes to this package are listed here. The package follows [Semant
 
 ## Unreleased
 
+- Source of a website with a start page and the API reference, and a first guide in the documentation.
+- README: banner.
 - Issue forms, pull request template, support and conduct documents.
 - README: the Vapor 4 line installs from `1.1.0`.
 
