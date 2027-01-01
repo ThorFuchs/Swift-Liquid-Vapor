@@ -9,6 +9,7 @@
 **Liquid templates as Vapor 5 views, built on [Swift-Liquid](https://github.com/ThorFuchs/Swift-Liquid).**
 
 [![CI](https://github.com/ThorFuchs/Swift-Liquid-Vapor/actions/workflows/ci.yml/badge.svg)](https://github.com/ThorFuchs/Swift-Liquid-Vapor/actions/workflows/ci.yml)
+[![Documentation](https://github.com/ThorFuchs/Swift-Liquid-Vapor/actions/workflows/website.yml/badge.svg?branch=main)](https://thorfuchs.github.io/Swift-Liquid-Vapor/)
 [![Swift 6.4](https://img.shields.io/badge/Swift-6.4-F05138.svg)](https://www.swift.org)
 [![Platforms: Linux | macOS](https://img.shields.io/badge/platforms-Linux%20%7C%20macOS-lightgrey.svg)](#requirements)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -17,7 +18,7 @@
 
 > **Status:** `2.0.0-beta.1`, tracking Vapor 5's beta. For Vapor 4, see the [`vapor4` branch](https://github.com/ThorFuchs/Swift-Liquid-Vapor/tree/vapor4) (`1.x`). CI tests on Linux (x86_64, arm64) and builds on macOS with Swift 6.4, Swift-Liquid 4.0.2 or later and Vapor 5.0.0-beta.7, on Swift-JSON 2.x and 1.14.0.
 
-[Example server](Examples/VaporServer) · [Changelog](CHANGELOG.md) · [Hummingbird sibling](https://github.com/ThorFuchs/Swift-Liquid-Hummingbird)
+[Website](https://thorfuchs.github.io/Swift-Liquid-Vapor/) · [Documentation](https://thorfuchs.github.io/Swift-Liquid-Vapor/LiquidVapor/documentation/liquidvapor/) · [Example server](Examples/VaporServer) · [Changelog](CHANGELOG.md) · [Hummingbird sibling](https://github.com/ThorFuchs/Swift-Liquid-Hummingbird)
 
 ## Requirements
 
