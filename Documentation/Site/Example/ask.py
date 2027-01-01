@@ -5,6 +5,7 @@
     python3 Documentation/Site/Example/ask.py / /typo
 """
 import http.client
+import os
 from pathlib import Path
 import socket
 import subprocess
@@ -19,7 +20,10 @@ binaries = subprocess.run(["swift", "build", "--show-bin-path"], cwd=EXAMPLE, ch
 with socket.socket() as probe:
     probe.bind(("127.0.0.1", 0))
     port = probe.getsockname()[1]
-server = subprocess.Popen([Path(binaries.stdout.strip()) / "Server", str(port)], cwd=EXAMPLE, stdout=sys.stderr)
+# Vapor lets HOSTNAME and PORT override the address in main.swift, and containers set HOSTNAME.
+environment = {name: value for name, value in os.environ.items() if name not in ("HOSTNAME", "PORT")}
+server = subprocess.Popen([Path(binaries.stdout.strip()) / "Server", str(port)],
+                          cwd=EXAMPLE, env=environment, stdout=sys.stderr)
 try:
     for _ in range(100):
         try:
